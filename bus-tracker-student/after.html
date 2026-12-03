@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coast Bus Helper</title>
+<meta name="theme-color" content="#0b7a3e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="after.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">← back to the original</a>
+  <h1><span aria-hidden="true">🚌</span> Coast Bus Helper</h1>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="vHome" class="view" aria-labelledby="hHome">
+    <h2 id="hHome" class="sr">Home</h2>
+    <p class="lead">Find the right bus.</p>
+    <p class="lead">Worthing to Brighton, Chichester and more.</p>
+    <button class="big green" data-go="vTimes">🕒 Timetables</button>
+    <p class="explain">See the times for your town.</p>
+    <button class="big blue" data-go="vMap">🗺 Live Map</button>
+    <p class="explain">See where the buses are.</p>
+    <button class="big orange" data-go="vPlan">🧭 Plan My Journey</button>
+    <p class="explain">Pick where you start and where you go.</p>
+    <div class="notice">
+      <p><b>Live bus data is not connected yet.</b></p>
+      <p>Times in this app are examples.</p>
+      <p>Check real times before you travel.</p>
+    </div>
+    <a class="big outline" href="https://www.stagecoachbus.com/" target="_blank" rel="noopener">Real times: Stagecoach website ↗</a>
+  </section>
+
+  <!-- TIMETABLES -->
+  <section id="vTimes" class="view" hidden aria-labelledby="hTimes">
+    <h2 id="hTimes">Timetables</h2>
+    <p class="step">1. Choose your town.</p>
+    <div id="townBtns" class="chips"></div>
+    <div id="ttCard" class="card" hidden>
+      <p class="badge">EXAMPLE – not real times</p>
+      <h3 id="ttTitle"></h3>
+      <table class="tt">
+        <caption class="sr">Example timetable</caption>
+        <thead><tr><th scope="col">Going</th><th scope="col">Example times</th></tr></thead>
+        <tbody id="ttBody"></tbody>
+      </table>
+      <a id="ttReal" class="big orange" href="https://www.stagecoachbus.com/timetables" target="_blank" rel="noopener">Real timetable on Stagecoach ↗</a>
+    </div>
+  </section>
+
+  <!-- LIVE MAP -->
+  <section id="vMap" class="view" hidden aria-labelledby="hMap">
+    <h2 id="hMap">Live Map</h2>
+    <div class="notice">
+      <p><b>Live data is not connected.</b></p>
+      <p>This is a sample map.</p>
+      <p>The bus on it is pretend.</p>
+    </div>
+    <figure class="mapbox">
+      <svg id="map" viewBox="0 0 560 240" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Sample map of the Sussex coast from Chichester to Brighton, with one pretend bus.</title>
+        <rect width="560" height="240" fill="#e8f5e9"/>
+        <path d="M0 175 C60 170 90 200 120 196 C170 190 200 168 250 166 C330 163 400 160 460 158 C500 157 530 152 560 150 L560 240 L0 240 Z" fill="#b3d9f7"/>
+        <text x="270" y="215" class="sea">English Channel (sea)</text>
+        <path id="road" d="M40 120 C70 150 100 170 120 170 C160 168 190 150 220 145 C270 140 310 138 340 136 C380 134 420 132 460 130 C490 129 515 126 530 122" fill="none" stroke="#1565c0" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/>
+        <g id="towns"></g>
+        <g id="sampleBus"><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#f57c00" stroke="#fff" stroke-width="2"/><text x="0" y="5" class="busTxt">BUS</text></g>
+      </svg>
+      <figcaption><span class="badge">SAMPLE</span> Tap a town to see its name.</figcaption>
+    </figure>
+    <p id="mapPick" class="pick" aria-live="polite"></p>
+    <p class="explain">Real buses need a live data service.</p>
+    <a class="big blue" href="https://www.stagecoachbus.com/" target="_blank" rel="noopener">Real live buses: Stagecoach ↗</a>
+  </section>
+
+  <!-- PLAN MY JOURNEY -->
+  <section id="vPlan" class="view" hidden aria-labelledby="hPlan">
+    <h2 id="hPlan">Plan My Journey</h2>
+    <form id="planForm" class="form">
+      <label for="from">1. Where do you start?</label>
+      <select id="from"></select>
+      <label for="to">2. Where are you going?</label>
+      <select id="to"></select>
+      <label for="arrive">3. When do you need to be there?</label>
+      <input id="arrive" type="time" value="10:00">
+      <button class="big orange" type="submit">🧭 Find my bus</button>
+    </form>
+    <p id="planErr" class="err" role="alert" hidden></p>
+    <div id="planCard" class="card" hidden aria-live="polite">
+      <p class="badge">EXAMPLE JOURNEY – check real times</p>
+      <h3 id="planTitle"></h3>
+      <ol id="planSteps" class="steps"></ol>
+      <a class="big green" href="https://www.traveline.info/" target="_blank" rel="noopener">Real journey times: Traveline ↗</a>
+      <a class="big outline" href="https://www.stagecoachbus.com/" target="_blank" rel="noopener">Stagecoach website ↗</a>
+    </div>
+    <h3 class="sub">Example journeys</h3>
+    <div id="examples" class="chips"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Pages">
+  <button data-go="vHome" class="tab" id="tHome" aria-current="page">🏠<span>Home</span></button>
+  <button data-go="vTimes" class="tab" id="tTimes">🕒<span>Timetables</span></button>
+  <button data-go="vMap" class="tab" id="tMap">🗺<span>Live Map</span></button>
+  <button data-go="vPlan" class="tab" id="tPlan">🧭<span>Plan</span></button>
+</nav>
+<script src="after.js"></script>
+</body>
+</html>

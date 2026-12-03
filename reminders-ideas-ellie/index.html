@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder and Idea app</title>
+<meta name="theme-color" content="#3f7f7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="first.css">
+<link rel="stylesheet" href="prompt.css">
+</head>
+<body>
+<main class="first">
+  <p class="tag">What Ellie's first prompt made</p>
+  <h1>Reminder and Idea app</h1>
+  <p>Hello. Did you have a good day?</p>
+  <div class="tabs">
+    <button id="tR" aria-pressed="true">Reminder</button>
+    <button id="tI" aria-pressed="false">Ideas</button>
+  </div>
+  <form id="f">
+    <label for="txt" id="lbl">New reminder</label>
+    <input id="txt" autocomplete="off">
+    <button>Add</button>
+  </form>
+  <ul id="list"></ul>
+  <label for="th">Theme</label>
+  <select id="th"><option>Blue</option></select>
+  <p class="warn">⚠ No date or time. No "today" list.</p>
+  <p class="warn">⚠ It does not say the reminders are only pretend.</p>
+  <p class="warn">⚠ Gone when you close the page.</p>
+</main>
+
+<section class="idea" aria-labelledby="hIdea">
+  <h2 id="hIdea">If you had put this in your prompt, you would get this</h2>
+
+  <h3 class="idea-label">Your words</h3>
+  <ul class="lines yours">
+    <li>"Having a Reminder and Idea app so it helps you daily."</li>
+    <li>"Its checks on you Daily."</li>
+    <li>"It gives you ideas for Christmas, birthdays etc"</li>
+    <li>"You set tasks to do, and it reminds you to your tasks."</li>
+    <li>"It has selections so you can choose between Reminder and Ideas save your ideas and gives a theme of choice"</li>
+  </ul>
+
+  <h3 class="idea-label">A better prompt</h3>
+  <ul class="lines better">
+    <li>You are a friendly app designer.</li>
+    <li>Build a simple daily Reminder and Ideas app.</li>
+    <li>For people who want help organising their day.</li>
+    <li>A Home page with a daily check-in.</li>
+    <li>A Reminders page, an Ideas page and a Themes page.</li>
+    <li>Let me add tasks with a date and time.</li>
+    <li>Show today's tasks.</li>
+    <li>Let me mark tasks as finished.</li>
+    <li>Save ideas for Christmas, birthdays and other occasions.</li>
+    <li>Let me look at my ideas again later.</li>
+    <li>Big buttons: Add Task, Save Idea, Today and Change Theme.</li>
+    <li>Clear writing and calm colours.</li>
+    <li>A choice of themes.</li>
+    <li>Easy on a phone, tablet or computer.</li>
+    <li>Sample task: "buy a birthday card".</li>
+    <li>Sample idea: "Christmas gift for a friend".</li>
+    <li>If real reminders are not connected, say they are a demonstration.</li>
+  </ul>
+
+  <a class="go" href="after">See the upgraded version →</a>
+</section>
+<script>
+const items = { R: [], I: [] }; let mode = "R";
+const draw = () => { const l = document.getElementById("list"); l.innerHTML = ""; items[mode].forEach((t) => { const li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); };
+document.getElementById("tR").onclick = () => { mode = "R"; document.getElementById("lbl").textContent = "New reminder"; document.getElementById("tR").setAttribute("aria-pressed", "true"); document.getElementById("tI").setAttribute("aria-pressed", "false"); draw(); };
+document.getElementById("tI").onclick = () => { mode = "I"; document.getElementById("lbl").textContent = "New idea"; document.getElementById("tI").setAttribute("aria-pressed", "true"); document.getElementById("tR").setAttribute("aria-pressed", "false"); draw(); };
+document.getElementById("f").onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("txt").value.trim(); if (v) { items[mode].push(v); document.getElementById("txt").value = ""; draw(); } };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

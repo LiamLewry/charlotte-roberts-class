@@ -1,0 +1,24 @@
+# Remind me
+
+Made for **Student 4** in Charlotte Roberts' class (GBMC, autumn 2026).
+
+Chocolate reminders at your times, pick a shop, and reminders for friends.
+
+**Try it live:** https://class-remind-me.vercel.app
+
+**Upgraded version:** https://class-remind-me.vercel.app/after
+
+## Two versions
+- `index.html` = what your own prompt made.
+- `after.html` = what a more detailed prompt makes. Compare them: more detail in your prompt = a better app.
+
+## Open it on your computer
+1. Download this folder.
+2. Double-click `index.html`. It opens in your web browser.
+3. For everything to work (like the menu links), run `npx serve .` in this folder and open the address it shows.
+
+## Make it your own
+- It is plain HTML, CSS and JavaScript. No accounts, no keys, nothing to install.
+- Change the colours in the `:root` block at the top of the CSS file.
+- Put it online for free with Vercel or GitHub Pages.
+- More steps: [STUDENT-INSTRUCTIONS.md](STUDENT-INSTRUCTIONS.md)

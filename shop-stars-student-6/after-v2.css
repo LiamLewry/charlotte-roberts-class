@@ -1,0 +1,38 @@
+/* Round 2 (11 Nov 2026): Home + Search, discount shops, mini map, Compare Prices. */
+.steps.four { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 10px; }
+.steps.four .step { flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 6px 4px; font-size: .82rem; min-height: 64px; }
+.steps.four .step-num { width: auto; height: auto; background: none !important; font-size: 1.3rem; }
+.steps.four .step-text { display: block; }
+.home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+.home-btn {
+  min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: var(--r, 18px); background: var(--brand); color: var(--brand-ink);
+  font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 0 var(--brand-dark); text-align: center; padding: 6px;
+}
+.home-btn span { font-size: 2rem; line-height: 1; }
+.home-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-dark); }
+.search-card { margin-top: 12px; display: grid; gap: 10px; }
+.search-card .btn { width: 100%; }
+.soft-card { background: var(--soft); margin-top: 16px; }
+.shop-map { margin: 12px 0; }
+.shop-map svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.map-bg { fill: #eaf3e4; stroke: var(--line); stroke-width: 2; }
+.ring { fill: none; stroke: #9fbf8f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.ring-t { font: 700 11px system-ui, sans-serif; fill: #46554a; }
+.north { font: 800 13px system-ui, sans-serif; fill: #17231a; text-anchor: end; }
+.pin { fill: #ffffff; stroke: var(--brand); stroke-width: 3; }
+.pin.first { fill: var(--gold); stroke: var(--gold-ink); }
+.pin-n { font: 800 12px system-ui, sans-serif; fill: #17231a; text-anchor: middle; pointer-events: none; }
+.you { fill: #1a56db; stroke: #fff; stroke-width: 3; }
+.you-t { font: 800 12px system-ui, sans-serif; fill: #1a56db; text-anchor: middle; }
+.shop-map a:focus-visible circle { stroke: #1a56db; stroke-width: 4; }
+.map-note { text-align: center; font-size: .9rem; color: var(--text-2); margin-top: 6px; }
+.shop.flash { outline: 4px solid var(--gold); outline-offset: 2px; }
+.cmp-list { list-style: none; padding: 0; display: grid; gap: 10px; margin: 12px 0; }
+.cmp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.cmp-name { font-weight: 800; }
+.cmp-row .btn { flex: none; }
+.real-note summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.real-note .lines { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 8px; }
+.real-note .lines li { background: var(--soft); border-radius: 10px; padding: 8px 12px; }
+.you, .you-t, .ring, .ring-t, .north { pointer-events: none; }

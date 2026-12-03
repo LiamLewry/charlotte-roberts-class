@@ -1,0 +1,28 @@
+/* Round 2 (11 Nov 2026): Raj's Home, Shop Links and Parcels. Christmas red, green and gold. */
+.home-count { font-weight: 700; color: var(--text-2); margin-bottom: 12px; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.home-btn {
+  min-height: 104px; border-radius: var(--r); border: 0; font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .18);
+}
+.home-btn span { font-size: 2rem; line-height: 1; }
+.home-btn.red { background: var(--berry); color: var(--berry-ink); }
+.home-btn.green { background: var(--brand); color: var(--brand-ink); }
+.home-btn.gold { background: #f2c14e; color: #2b1d00; border: 3px solid #b8860b; }
+.home-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .18); }
+.home-sub { margin: 24px 0 6px; font-size: 1.25rem; }
+.shops-list { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+.shop-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-small); padding: 10px 12px; }
+.shop-name { font-weight: 800; }
+.shop-row .btn { flex: none; }
+.parcel h3 { font-size: 1.2rem; }
+.parcel.is-done { border-top-color: #b8860b; background: #fffbea; }
+.psteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.pstep { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 76px; justify-content: center; border: 2px solid var(--line); border-radius: var(--r-small); font-weight: 700; cursor: pointer; text-align: center; padding: 6px; }
+.pstep input { width: 24px; height: 24px; accent-color: var(--brand); }
+.pstep:has(input:checked) { background: var(--brand-soft); border-color: var(--brand); }
+.ptrack select, .ptrack input { width: 100%; min-height: 52px; border-radius: var(--r-small); border: 2px solid var(--line); padding: 8px 12px; font: inherit; background: var(--card); color: var(--text); }
+.track-btn { width: 100%; margin-top: 12px; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.tab { font-size: .8rem; }
+@media (min-width: 900px) { .home-grid { grid-template-columns: repeat(3, 1fr); } }

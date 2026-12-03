@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Privacy: this page may only load its own files. No trackers, no AI, no outside servers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="A gallery of artwork made by hand. No AI.">
+  <meta name="theme-color" content="#dcdcdc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+  <title>Handmade Gallery</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the art</a>
+
+  <header class="top">
+    <a class="studio" href="#gallery" id="studioLink">
+      <span class="studio-name" id="studioName">My Studio</span>
+      <span class="studio-sub">Made by hand</span>
+    </a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false">
+      <span aria-hidden="true" id="themeIcon">☾</span><span id="themeText">Dark</span>
+    </button>
+  </header>
+
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="#gallery" data-view="gallery">Gallery</a>
+    <a class="tab" href="#add" data-view="add">Add art</a>
+    <a class="tab" href="#about" data-view="about">About</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- GALLERY -->
+    <section class="view" id="view-gallery" aria-labelledby="galleryTitle">
+      <h1 class="sr-only" id="galleryTitle">Gallery</h1>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Show by medium"></div>
+        <button class="btn quiet" id="arrangeBtn" type="button" aria-pressed="false">Arrange</button>
+      </div>
+      <p class="arrange-help" id="arrangeHelp" hidden>Arrange mode: move pieces and pick favourites. Favourites go first. Press <b>Done</b> when finished.</p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-frame" aria-hidden="true"></div>
+        <h2>Your wall is empty</h2>
+        <p>Add a photo of something you made.</p>
+        <a class="btn primary" href="#add">Add your first piece</a>
+      </div>
+    </section>
+
+    <!-- ADD / EDIT -->
+    <section class="view" id="view-add" aria-labelledby="formTitle" hidden>
+      <h1 id="formTitle">Add art</h1>
+      <form id="artForm" novalidate>
+        <div class="field">
+          <span class="label" id="pickLabel">Picture</span>
+          <label class="drop" id="drop" for="file">
+            <img id="preview" alt="" hidden>
+            <span class="drop-text" id="dropText">Tap to choose a photo<br><small>JPG, PNG, WEBP or GIF</small></span>
+          </label>
+          <input class="sr-only" type="file" id="file" accept="image/*" aria-labelledby="pickLabel" aria-describedby="fileMsg">
+          <p class="msg" id="fileMsg" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="label" for="title">Title</label>
+          <input id="title" maxlength="60" autocomplete="off" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="label" for="medium">Made with</label>
+            <select id="medium"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="year">Year</label>
+            <input id="year" inputmode="numeric" maxlength="4" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="note">Short note <small>(optional)</small></label>
+          <textarea id="note" rows="3" maxlength="280"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="price">Price in £ <small>(optional, only if it's for sale)</small></label>
+          <input id="price" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="e.g. 25">
+        </div>
+        <p class="pledge-line"><span class="badge-inline" aria-hidden="true"></span>By saving, you say this piece was made by a person.</p>
+        <div class="form-actions">
+          <button class="btn primary" id="saveBtn" type="submit">Save to gallery</button>
+          <a class="btn quiet" href="#gallery" id="cancelBtn">Cancel</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="view-about" aria-labelledby="aboutTitle" hidden>
+      <h1 id="aboutTitle">About this gallery</h1>
+      <div class="pledge">
+        <div class="pledge-badge" id="pledgeBadge"></div>
+        <p class="pledge-text">Every piece here was made by a person. This site has no AI features and never will.</p>
+        <ul class="pledge-list">
+          <li>No AI picture makers.</li>
+          <li>No AI suggestions or "you might like".</li>
+          <li>No tracking and no adverts.</li>
+          <li>Your art stays on your device.</li>
+          <li>A real person made this site too.</li>
+        </ul>
+      </div>
+
+      <h2>Studio name</h2>
+      <form id="nameForm" class="inline-form">
+        <label class="label" for="nameInput">Your nickname or studio name</label>
+        <p class="hint" id="nameHint">Not your real full name. Something like "Blue Fox Studio".</p>
+        <div class="inline-row">
+          <input id="nameInput" maxlength="40" autocomplete="off" aria-describedby="nameHint">
+          <button class="btn primary" type="submit">Save</button>
+        </div>
+      </form>
+
+      <h2>Backup</h2>
+      <p>Save your whole gallery to one file. Keep it safe. Use it to move to a new phone.</p>
+      <div class="btn-row">
+        <button class="btn" id="exportBtn" type="button">Save a backup file</button>
+        <button class="btn" id="importBtn" type="button">Load a backup file</button>
+        <input class="sr-only" type="file" id="importFile" accept=".json,application/json" tabindex="-1" aria-label="Backup file">
+      </div>
+
+      <h2>Example pieces</h2>
+      <p>The first six drawings are examples. Replace them with your own work.</p>
+      <button class="btn" id="clearExamples" type="button">Remove the examples</button>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-inner">
+      <div class="lb-top">
+        <span class="lb-count" id="lbCount"></span>
+        <button class="icon-btn" id="lbClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <figure class="lb-figure">
+        <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous piece">‹</button>
+        <img id="lbImg" alt="">
+        <button class="lb-nav next" id="lbNext" type="button" aria-label="Next piece">›</button>
+      </figure>
+      <div class="lb-info">
+        <h2 id="lbTitle"></h2>
+        <p class="lb-meta" id="lbMeta"></p>
+        <p class="lb-note" id="lbNote"></p>
+        <div class="lb-badges" id="lbBadges"></div>
+        <p class="lb-price" id="lbPrice" hidden></p>
+        <div class="lb-big" id="lbBig">
+          <button class="btn big-nav" id="lbLeft" type="button">◀ Previous</button>
+          <button class="btn big-nav" id="lbRight" type="button">Next ▶</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="lbFav" type="button" aria-pressed="false">☆ Favourite</button>
+          <button class="btn" id="lbEdit" type="button">Edit</button>
+          <button class="btn danger" id="lbDelete" type="button">Delete</button>
+        </div>
+        <!-- ROUND 2: stars + comments (saved on this device) -->
+        <section class="fb" aria-labelledby="fbTitle">
+          <h3 id="fbTitle">What do you think?</h3>
+          <p class="fb-avg" id="fbAvg"></p>
+          <form id="fbForm" novalidate>
+            <fieldset class="stars-pick">
+              <legend class="label">Your stars</legend>
+              <div class="stars-row" id="starsRow"></div>
+            </fieldset>
+            <label class="label" for="fbName">Your nickname <small>(optional)</small></label>
+            <input id="fbName" maxlength="20" autocomplete="off" placeholder="e.g. Art fan">
+            <label class="label" for="fbText">Comment</label>
+            <p class="hint" id="fbHint">Honest is good. Be kind. Say one thing you like and one thing to try.</p>
+            <textarea id="fbText" rows="3" maxlength="300" aria-describedby="fbHint"></textarea>
+            <p class="msg" id="fbMsg" role="alert"></p>
+            <button class="btn primary big-nav" type="submit">Post</button>
+          </form>
+          <ul class="fb-list" id="fbList" aria-label="Comments"></ul>
+          <p class="hint">Saved on this device. Comments from other phones need a small server (not set up yet).</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CONFIRM -->
+  <dialog class="confirm" id="confirm" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <h2 id="cfTitle">Are you sure?</h2>
+    <p id="cfText"></p>
+    <div class="btn-row">
+      <button class="btn danger" id="cfYes" type="button">Yes, delete</button>
+      <button class="btn" id="cfNo" type="button" autofocus>Keep it</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>

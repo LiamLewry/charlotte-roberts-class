@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christmas Gift Ideas (AFTER)</title>
+<meta name="description" content="Pick who the gift is for, their budget and their hobby. Every Buy button opens a real UK shop search for that exact item. Keep a list, tick Bought, send it to family. No sign-up.">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gift Ideas">
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="after-v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<!-- Flip back to the BEFORE version: top of page, easy to reach -->
+<div class="flipbar">
+  <a class="flip" id="toBefore" href="/">← Back to the original</a>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="icon.svg" alt="Christmas tree app icon" width="56" height="56">
+    <div>
+      <h1>Christmas Gift Ideas</h1>
+      <p class="tag">Find a gift. Keep a list. Send it to family.</p>
+    </div>
+  </div>
+  <p class="count-down" id="countdown"></p>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ ROUND 2: HOME ============ -->
+  <section id="view-home" class="view" aria-labelledby="homeTitle">
+    <h2 id="homeTitle" class="view-title" tabindex="-1">Merry Christmas! 🎄</h2>
+    <p class="home-count" id="homeCount"></p>
+    <div class="home-grid">
+      <button class="home-btn red" type="button" data-home="find"><span aria-hidden="true">🎁</span>Browse Gifts</button>
+      <button class="home-btn green" type="button" data-home="lists"><span aria-hidden="true">⭐</span>My Wish List</button>
+      <button class="home-btn gold" type="button" data-home="send"><span aria-hidden="true">✉️</span>Share List</button>
+      <button class="home-btn green" type="button" data-home="shops"><span aria-hidden="true">🛍️</span>Shop Links</button>
+      <button class="home-btn red" type="button" data-home="parcels"><span aria-hidden="true">📦</span>Parcels</button>
+      <button class="home-btn gold" type="button" data-home="hobbies"><span aria-hidden="true">🎣</span>By hobby</button>
+    </div>
+    <h3 class="home-sub">⚽ Popular sports gifts</h3>
+    <p class="example-note no-prices">Prices are a guide. Tap a shop for today's price.</p>
+    <ol class="cards" id="homeSports"></ol>
+  </section>
+
+  <!-- ============ ROUND 2: SHOP LINKS ============ -->
+  <section id="view-shops" class="view" aria-labelledby="shopsTitle" hidden>
+    <h2 id="shopsTitle" class="view-title" tabindex="-1">Shop Links 🛍️</h2>
+    <p class="hint">Real UK shops. Opens the shop's own website.</p>
+    <p class="hint">Buy on the shop's site. This app never takes money.</p>
+    <ul class="shops-list" id="shopsList"></ul>
+  </section>
+
+  <!-- ============ ROUND 2: PARCELS ============ -->
+  <section id="view-parcels" class="view" aria-labelledby="parcelsTitle" hidden>
+    <h2 id="parcelsTitle" class="view-title" tabindex="-1">Parcels 📦</h2>
+    <p class="hint">Wrap it. Label it. Post it. Tick each one.</p>
+    <p class="hint">Track Parcel opens the delivery company's own website.</p>
+    <ol class="cards" id="parcelsList"></ol>
+    <div class="empty" id="parcelsEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">📦</p>
+      <p><strong>No parcels yet.</strong></p>
+      <p>Mark a gift as <strong>Bought</strong> on your Wish List.</p>
+      <button class="btn" type="button" data-home="lists">⭐ My Wish List</button>
+    </div>
+    <p class="hint"><a href="https://www.royalmail.com/" target="_blank" rel="noopener noreferrer">Check Royal Mail's last posting dates ↗</a></p>
+  </section>
+
+  <!-- ============ FIND (3 steps, then 5 ideas) ============ -->
+  <section id="view-find" class="view" aria-labelledby="findTitle" hidden>
+    <h2 id="findTitle" class="sr-only">Find a gift</h2>
+
+    <div class="welcome" id="welcome" hidden>
+      <h3>Hello! Here is how it works</h3>
+      <ol class="how">
+        <li><span class="dot" aria-hidden="true">1</span> Tap who the gift is for.</li>
+        <li><span class="dot" aria-hidden="true">2</span> Pick a hobby (or what they like). Pick a budget.</li>
+        <li><span class="dot" aria-hidden="true">3</span> Tap a shop. It opens a search for that exact gift. Add ideas to a list. Send it.</li>
+      </ol>
+      <button class="btn" id="gotIt" type="button">Got it, let's start</button>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true">
+      <span class="pdot" data-p="1"></span><span class="pdot" data-p="2"></span><span class="pdot" data-p="3"></span>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="stage" id="stage-1">
+      <p class="step-of">Step 1 of 2</p>
+      <h3 class="stage-title" tabindex="-1">Who is the gift for?</h3>
+      <div class="people" id="people" role="group" aria-label="Who is the gift for"></div>
+      <form id="ownForm" class="own-form" novalidate hidden>
+        <label for="ownLabel">Who is it for? Use a short label, like "Best friend".</label>
+        <div class="row">
+          <input id="ownLabel" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Best friend">
+          <button class="btn" type="submit">Next</button>
+        </div>
+        <p class="msg" id="ownMsg" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="stage" id="stage-2" hidden>
+      <p class="step-of">Step 2 of 2</p>
+      <h3 class="stage-title" tabindex="-1">What does <span class="who-name"></span> like?</h3>
+      <div class="options two" id="likes" role="group" aria-label="What they like"></div>
+      <button class="btn ghost back" type="button" data-stage="1">← Back</button>
+    </div>
+
+    <!-- Results -->
+    <div class="stage" id="stage-3" hidden>
+      <h3 class="stage-title" id="resultsTitle" tabindex="-1">5 ideas</h3>
+      <div class="summary" id="summary"></div>
+      <p class="example-note no-prices"><strong>We don't show prices - shops change them.</strong> Tap a shop to see today's price.</p>
+      <ol class="cards" id="ideaList"></ol>
+      <div class="stack">
+        <button class="btn" id="moreBtn" type="button">Show 5 more ideas</button>
+        <button class="btn ghost" id="restartBtn" type="button">Start again with someone else</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOBBIES (who -> budget -> hobby -> ideas) ============ -->
+  <section id="view-hobbies" class="view" aria-labelledby="hobTitle" hidden>
+    <h2 id="hobTitle" class="sr-only">Gifts by hobby</h2>
+
+    <div class="progress" id="hProgress" aria-hidden="true">
+      <span class="pdot" data-p="1"></span><span class="pdot" data-p="2"></span><span class="pdot" data-p="3"></span><span class="pdot" data-p="4"></span>
+    </div>
+
+    <div class="stage" id="hstage-1">
+      <p class="step-of">Step 1 of 3</p>
+      <h3 class="stage-title" tabindex="-1">Who is the gift for?</h3>
+      <div class="people" id="hPeople" role="group" aria-label="Who is the gift for"></div>
+      <form id="hOwnForm" class="own-form" novalidate hidden>
+        <label for="hOwnLabel">Who is it for? Use a short label, like "Uncle".</label>
+        <div class="row">
+          <input id="hOwnLabel" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Uncle">
+          <button class="btn" type="submit">Next</button>
+        </div>
+        <p class="msg" id="hOwnMsg" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="stage" id="hstage-2" hidden>
+      <p class="step-of">Step 2 of 3</p>
+      <h3 class="stage-title" tabindex="-1">What is your budget for <span class="who-name"></span>?</h3>
+      <div class="options" id="hBudget" role="group" aria-label="Budget"></div>
+      <p class="small-note">Prices we show are typical prices, a guide only. The shop shows today's price.</p>
+      <button class="btn ghost back" type="button" data-hstage="1">← Back</button>
+    </div>
+
+    <div class="stage" id="hstage-3" hidden>
+      <p class="step-of">Step 3 of 3</p>
+      <h3 class="stage-title" tabindex="-1">What is <span class="who-name"></span> into?</h3>
+      <div class="options two" id="hHobbies" role="group" aria-label="Hobby"></div>
+      <form id="hOtherForm" class="own-form" novalidate hidden>
+        <label for="hOtherText">Type the hobby. One or two words, like "chess".</label>
+        <div class="row">
+          <input id="hOtherText" type="text" maxlength="28" autocomplete="off" placeholder="e.g. chess">
+          <button class="btn" type="submit">Show ideas</button>
+        </div>
+        <p class="msg" id="hOtherMsg" aria-live="polite"></p>
+      </form>
+      <button class="btn ghost back" type="button" data-hstage="2">← Back</button>
+    </div>
+
+    <div class="stage" id="hstage-4" hidden>
+      <h3 class="stage-title" id="hResultsTitle" tabindex="-1">Ideas</h3>
+      <div class="summary" id="hSummary"></div>
+      <p class="example-note no-prices" id="hPriceNote"><strong>Typical price = a guide, not live.</strong> Tap a shop to see today's price.</p>
+      <p class="small-note" id="hCount" aria-live="polite"></p>
+      <ol class="cards" id="hIdeaList"></ol>
+      <p class="empty-note" id="hNone" hidden></p>
+      <div class="stack">
+        <button class="btn" id="hMoreBtn" type="button">Show more ideas</button>
+        <button class="btn ghost" id="hRestartBtn" type="button">Start again with someone else</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MY LISTS ============ -->
+  <section id="view-lists" class="view" aria-labelledby="listsTitle" hidden>
+    <h2 id="listsTitle" class="view-title" tabindex="-1">My Wish List ⭐</h2>
+    <p class="hint">One list for each person. Tick <strong>Bought</strong> when you buy it. Saved on this phone only. No sign-up.</p>
+    <p class="example-note no-prices"><strong>We don't show prices - shops change them.</strong> Tap a shop to see today's price.</p>
+    <div id="groups"></div>
+    <div class="empty" id="listsEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">🎄</p>
+      <p><strong>No lists yet.</strong></p>
+      <p>Find a gift and tap <strong>Add</strong>. It will show here.</p>
+      <button class="btn" type="button" data-go="find">Find a gift</button>
+    </div>
+  </section>
+
+  <!-- ============ SEND ============ -->
+  <section id="view-send" class="view" aria-labelledby="sendTitle" hidden>
+    <h2 id="sendTitle" class="view-title" tabindex="-1">Share List ✉️</h2>
+    <div id="sendBox">
+      <p class="hint">Pick a person. Send their list to family and friends. They open the link on any phone and tap a shop to buy.</p>
+      <p class="field-label" id="sendWhoLabel">Whose list?</p>
+      <div class="options" id="sendWho" role="group" aria-labelledby="sendWhoLabel"></div>
+      <div class="preview">
+        <p class="field-label" id="previewTitle">In the link</p>
+        <ul class="mini" id="sendPreview" aria-labelledby="previewTitle"></ul>
+      </div>
+      <button class="btn big" id="shareBtn" type="button">✉️ Send the link</button>
+      <label for="shareLink" class="field-label">The link</label>
+      <div class="row">
+        <input id="shareLink" type="text" readonly>
+        <button class="btn ghost" id="copyBtn" type="button">Copy</button>
+      </div>
+      <p class="note">The link opens this app online. It only holds the label (like "Mum") and the gift ideas. Please don't type full names.</p>
+    </div>
+    <div class="empty" id="sendEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">✉️</p>
+      <p><strong>Nothing to send yet.</strong></p>
+      <p>Add a gift to a list first.</p>
+      <button class="btn" type="button" data-go="find">Find a gift</button>
+    </div>
+  </section>
+
+  <!-- ============ SHARED (opened from a link) ============ -->
+  <section id="view-shared" class="view" aria-labelledby="sharedTitle" hidden>
+    <h2 id="sharedTitle" class="view-title" tabindex="-1">Gift ideas</h2>
+    <p class="hint">Someone sent you this list. Tap a shop, like <strong>Search at Sports Direct</strong>, to buy a gift.</p>
+    <p class="example-note no-prices"><strong>We don't show prices - shops change them.</strong> Tap a shop to see today's price.</p>
+    <ol class="cards" id="sharedList"></ol>
+    <div class="empty" id="sharedEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">🤔</p>
+      <p>This link has no gift ideas we know. Ask the person for a new link.</p>
+    </div>
+    <div class="stack">
+      <button class="btn" id="saveShared" type="button">Save to my lists</button>
+      <button class="btn ghost" id="closeShared" type="button">Make my own list</button>
+    </div>
+  </section>
+
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="tabs" aria-label="Screens">
+  <button class="tab" data-view="home" aria-current="page" type="button"><span aria-hidden="true">🏠</span> Home</button>
+  <button class="tab" data-view="find" type="button"><span aria-hidden="true">🎁</span> Gifts</button>
+  <button class="tab" data-view="lists" type="button"><span aria-hidden="true">⭐</span> Wish List <span class="badge" id="listCount" hidden>0</span></button>
+  <button class="tab" data-view="shops" type="button"><span aria-hidden="true">🛍️</span> Shops</button>
+  <button class="tab" data-view="parcels" type="button"><span aria-hidden="true">📦</span> Parcels</button>
+</nav>
+
+<script src="retailers.js"></script>
+<script src="ideas.js"></script>
+<script src="after-ideas.js"></script>
+<script src="hobbies.js"></script>
+<script src="blocked-links.js"></script>
+<script src="after.js"></script>
+</body>
+</html>

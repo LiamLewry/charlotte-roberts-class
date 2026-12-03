@@ -1,0 +1,13 @@
+{
+  "name": "Daily Diary",
+  "short_name": "Diary",
+  "description": "Write or say how your day went. Private to your phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1630",
+  "theme_color": "#101a33",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

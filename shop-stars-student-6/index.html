@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cheap Shop Finder</title>
+<meta name="description" content="Find the cheapest shop for your basket of shopping. Example prices only. Saved on this device.">
+<meta name="theme-color" content="#1b7a32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cheap Shop">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 4c-6 0-10.5 4.6-10.5 10.4C9.5 22 20 34 20 34s10.5-12 10.5-19.6C30.5 8.6 26 4 20 4z" fill="#fff"/><text x="20" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1b7a32" font-family="Arial, sans-serif">£</text></svg>
+    </span>
+    <h1>Cheap Shop Finder</h1>
+  </div>
+  <p class="tag">Find the cheapest shop for your basket.</p>
+</header>
+
+<p class="example-banner" role="note"><span aria-hidden="true">⚠️</span> <strong>Example prices only, not live: check the shop.</strong></p>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ BASKET ============ -->
+  <section id="view-basket" class="view" aria-labelledby="basketTitle">
+    <div class="col-a">
+    <h2 id="basketTitle">My basket <span id="basketCount" class="count-pill"></span></h2>
+    <ul id="basketList" class="basket"></ul>
+    <div id="basketEmpty" class="empty">
+      <p class="empty-emoji" aria-hidden="true">🧺</p>
+      <p><strong>Your basket is empty.</strong></p>
+      <p>Search below and press <strong>Add</strong>.</p>
+    </div>
+    <div id="basketBar" class="basket-bar" hidden>
+      <p id="basketBest" class="best-line" aria-live="polite"></p>
+      <button id="goCompare" class="btn big" type="button">Find the cheapest shop</button>
+    </div>
+
+    </div>
+    <div class="col-b">
+    <h2 class="add-title">Add food</h2>
+    <div class="field">
+      <label for="search">Search food</label>
+      <input id="search" type="search" placeholder="e.g. milk, bread, pasta" autocomplete="off">
+    </div>
+    <div id="catChips" class="chips" role="group" aria-label="Type of food"></div>
+    <p id="resultCount" class="count" aria-live="polite"></p>
+    <ul id="itemList" class="items"></ul>
+    <div id="itemEmpty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🔍</p>
+      <p id="itemEmptyText">No food found.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE (map + list) ============ -->
+  <section id="view-compare" class="view" aria-labelledby="compareTitle" hidden>
+    <h2 id="compareTitle">Cheapest shops</h2>
+    <div id="compareEmpty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🧺</p>
+      <p><strong>Your basket is empty.</strong></p>
+      <p>Add some food first. Then we can find the cheapest shop.</p>
+      <button class="btn" type="button" data-go="basket">Go to my basket</button>
+    </div>
+    <div id="compareBody">
+      <div class="col-a">
+      <div id="winner" class="winner" aria-live="polite"></div>
+      <div class="map-wrap">
+        <div class="map" id="map" role="group" aria-label="Map of shops. Tap a shop to see your basket there.">
+          <svg class="map-art" viewBox="0 0 360 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect width="360" height="300" fill="var(--map-land)"/>
+            <path d="M0 210 C60 190 90 250 160 236 S260 180 360 214 L360 250 C270 220 230 280 160 272 S60 228 0 248Z" fill="var(--map-water)"/>
+            <ellipse cx="300" cy="64" rx="56" ry="36" fill="var(--map-park)"/>
+            <ellipse cx="54" cy="120" rx="40" ry="28" fill="var(--map-park)"/>
+            <g stroke="var(--map-road-edge)" stroke-width="16" fill="none" stroke-linecap="round">
+              <path d="M-10 92 H370"/><path d="M-10 172 C100 160 240 184 370 168"/><path d="M120 -10 V310"/><path d="M250 -10 C240 100 262 200 248 310"/>
+            </g>
+            <g stroke="var(--map-road)" stroke-width="11" fill="none" stroke-linecap="round">
+              <path d="M-10 92 H370"/><path d="M-10 172 C100 160 240 184 370 168"/><path d="M120 -10 V310"/><path d="M250 -10 C240 100 262 200 248 310"/>
+            </g>
+            <g stroke="var(--map-road)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9">
+              <path d="M10 30 H110"/><path d="M130 40 H240"/><path d="M180 100 V165"/><path d="M60 180 V290"/><path d="M262 110 H350"/>
+            </g>
+          </svg>
+          <div id="pins"></div>
+        </div>
+        <p class="map-note">Map is a drawing to help you choose. Not real places. Prices are examples.</p>
+      </div>
+      </div>
+      <div class="col-b">
+      <h3 class="mini">All shops, cheapest first</h3>
+      <ol id="shopList" class="shops"></ol>
+      <div id="missingWrap" hidden>
+        <h3 class="mini">Missing some items</h3>
+        <p class="gentle-note">These shops do not sell everything in your basket. Their total is <strong>only for the items they sell</strong>, so it is not a fair match.</p>
+        <ul id="missingList" class="shops"></ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN THE SHOP (checklist) ============ -->
+  <section id="view-list" class="view" aria-labelledby="listTitle" hidden>
+    <h2 id="listTitle">My shopping list</h2>
+    <div id="listEmpty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">📝</p>
+      <p><strong>Nothing on your list yet.</strong></p>
+      <p>Add food to your basket and it shows here. Tick things off in the shop.</p>
+      <button class="btn" type="button" data-go="basket">Go to my basket</button>
+    </div>
+    <div id="listBody">
+      <div class="field">
+        <label for="listShop">Which shop are you going to?</label>
+        <select id="listShop"></select>
+      </div>
+      <p id="listProgress" class="progress-line" aria-live="polite"></p>
+      <ul id="checkList" class="checklist"></ul>
+      <p id="listTotal" class="list-total"></p>
+      <div class="row">
+        <button id="untick" class="btn ghost" type="button">Untick all</button>
+        <button id="emptyBasket" class="btn ghost danger-text" type="button">Empty basket</button>
+      </div>
+      <p class="device-note" role="note"><span aria-hidden="true">📱</span> Your list is saved <strong>on this device only</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ RATE (secondary) ============ -->
+  <section id="view-rate" class="view" aria-labelledby="rateTitle" hidden>
+    <h2 id="rateTitle">Rate what you bought</h2>
+    <div class="col-a">
+    <p class="gentle-note">Tick food on your list, then give it stars here. Stars show next to the food on the shop's list.</p>
+    <ul id="rateList" class="rate-list"></ul>
+    <div id="rateEmpty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">⭐</p>
+      <p>Nothing to rate yet. Tick food on your shopping list first.</p>
+      <button class="btn" type="button" data-go="list">Go to my list</button>
+    </div>
+    </div>
+    <div class="col-b">
+    <h3 class="mini">My ratings</h3>
+    <ul id="myRatings" class="rate-list"></ul>
+    <p id="noRatings" class="meta">No ratings yet.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Shop detail dialog -->
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="dialog-inner">
+    <button class="close" type="button" id="dClose" aria-label="Close">✕</button>
+    <h2 id="dTitle"></h2>
+    <p id="dTotal" class="d-total"></p>
+    <p class="example-small">Example prices only, not live: check the shop.</p>
+    <ul id="dItems" class="d-items"></ul>
+    <div class="row">
+      <a id="dMaps" class="btn big" href="#" target="_blank" rel="noopener noreferrer">Find nearest on Google Maps<span class="sr-only"> (opens a new tab)</span></a>
+      <button id="dUse" class="btn big ghost" type="button">Shop here: open my list</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Confirm empty dialog -->
+<dialog id="confirm" aria-labelledby="cTitle">
+  <div class="dialog-inner">
+    <h2 id="cTitle">Empty your basket?</h2>
+    <p>All food on your list will be removed. Your star ratings stay.</p>
+    <div class="row">
+      <button id="cYes" class="btn danger" type="button">Yes, empty it</button>
+      <button id="cNo" class="btn ghost" type="button">No, keep it</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" type="button" data-view="basket" aria-current="page"><span aria-hidden="true">🧺</span>Basket</button>
+  <button class="tab" type="button" data-view="compare"><span aria-hidden="true">📍</span>Cheapest</button>
+  <button class="tab" type="button" data-view="list"><span aria-hidden="true">✅</span>List</button>
+  <button class="tab" type="button" data-view="rate"><span aria-hidden="true">⭐</span>Rate</button>
+</nav>
+
+<!-- BOTTOM OF THE ORIGINAL PAGE: your words, the better prompt, then the button to /after -->
+<section class="flow" id="flow" aria-labelledby="flowTitle">
+  <h2 id="flowTitle">If you had put this in your prompt, you would get this</h2>
+
+  <h3>Your words</h3>
+  <ul class="lines quote">
+      <li>&ldquo;Cheap shopping app.&rdquo;</li>
+      <li>&ldquo;Search other supermarket shops.&rdquo;</li>
+      <li>&ldquo;Find what is cheaper.&rdquo;</li>
+      <li>&ldquo;Like Google Maps and Asda.&rdquo;</li>
+      <li>&ldquo;Nice and simple.&rdquo;</li>
+      <li>Shops: Tesco, Asda, Morrisons, Sainsbury's, Co-op.</li>
+      <li>Shops: Aldi, Lidl, Waitrose, M&amp;S, Home Bargains.</li>
+  </ul>
+
+  <h3>Better prompt</h3>
+  <ul class="lines">
+      <li>App name: Cheap Shop Finder.</li>
+      <li>Job: find the cheapest way to do my weekly shop.</li>
+      <li>It is for people who want to save money.</li>
+      <li>Type in: my whole list, like &ldquo;milk, bread, eggs&rdquo;.</li>
+      <li>Or tap quick buttons.</li>
+      <li>Get back: my basket.</li>
+      <li>Each thing has a &ldquo;Compare prices&rdquo; button.</li>
+      <li>That button opens Trolley.co.uk.</li>
+      <li>Do not make up prices.</li>
+      <li>Say plainly: there is no free live price feed.</li>
+      <li>Screen 1: My shopping.</li>
+      <li>Screen 2: Shops near me.</li>
+      <li>Button: &ldquo;Use my location&rdquo;.</li>
+      <li>Or type my postcode.</li>
+      <li>Show real shops from OpenStreetMap.</li>
+      <li>Nearest first, with how far away.</li>
+      <li>Show the address and opening hours.</li>
+      <li>Button: &ldquo;Open in maps&rdquo;.</li>
+      <li>Choose how far: 1, 2, 5 or 10 km.</li>
+      <li>Option: show small corner shops.</li>
+      <li>Look: green and white, like Asda.</li>
+      <li>Big writing.</li>
+      <li>Big buttons.</li>
+      <li>Icon: green map pin with a &pound; sign.</li>
+      <li>No sign-up.</li>
+      <li>No account.</li>
+      <li>Save my list on my phone.</li>
+      <li>If something goes wrong, say kindly what to do next.</li>
+  </ul>
+
+  <h3>What this adds</h3>
+  <ul class="lines">
+      <li>Real shops near you.</li>
+      <li>Honest about prices.</li>
+      <li>Type your whole list in one go.</li>
+      <li>One tap to open a map.</li>
+      <li>Works straight away.</li>
+  </ul>
+
+  <a class="flow-btn" id="seeAfter" href="/after">See the upgraded version <span aria-hidden="true">&rarr;</span></a>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Remind me (AFTER version)</title>
+<meta name="description" content="Any reminder you like, with a sticker and a colourful theme. Works like the reminder app on your phone.">
+<meta name="theme-color" content="#6b3a1e" id="themeColor">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remind me">
+<script>/* set the saved theme before anything shows (no flash) */try{var t=JSON.parse(localStorage.getItem("remind-me-after-v2")).theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="after.css">
+<script src="choc-art.js"></script>
+<script src="after-art.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav class="flipbar" aria-label="Switch version">
+  <a class="flip" id="flipBack" href="./">← back to the original</a>
+  <a class="flip" id="flipSimple" href="simple">SIMPLE →</a>
+</nav>
+
+<header class="top">
+  <img src="icon-192.png" alt="" width="44" height="44" class="logo">
+  <div>
+    <h1>Remind me</h1>
+    <p class="clock" id="clock" aria-hidden="true"></p>
+  </div>
+  <button class="pill" id="alertPill" type="button" data-go="help"><span aria-hidden="true">🔔</span> <span id="alertPillText">Pop-ups off</span><span class="sr"> (open help)</span></button>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- FIRST RUN -->
+  <section class="view" id="viewWelcome" aria-labelledby="hWelcome" hidden>
+    <div class="welcome">
+      <div class="welcome-art" data-art="choc" data-label="A chocolate bar sliding out of its wrapper"></div>
+      <h2 id="hWelcome" tabindex="-1">Hi! Make any reminder.</h2>
+      <p class="tagline">Comfort food</p>
+      <ol class="steps">
+        <li><span class="step-n" aria-hidden="true">1</span><span>Pick a <strong>sticker</strong>.</span></li>
+        <li><span class="step-n" aria-hidden="true">2</span><span>Pick a <strong>time</strong>.</span></li>
+        <li><span class="step-n" aria-hidden="true">3</span><span>Pick a <strong>theme</strong>.</span></li>
+      </ol>
+      <button class="btn primary big" type="button" id="startBtn">Let's start</button>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section class="view" id="viewToday" aria-labelledby="hToday" hidden>
+    <h2 class="sr" id="hToday" tabindex="-1">Today</h2>
+    <div class="col-a">
+    <div class="hero" id="hero">
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-text">
+        <p class="hero-label" id="nextLabel">Next</p>
+        <p class="hero-time" id="nextTime">--</p>
+        <p class="hero-in" id="nextIn" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="say" id="nextTitle"></p>
+    <a class="btn map" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=shop%20near%20me" target="_blank" rel="noopener noreferrer" hidden>🗺️ Find a shop near me<span class="sr"> (opens a map in a new tab)</span></a>
+
+    <div class="card note" id="permCard" hidden>
+      <p class="note-title">🔔 Pop-ups?</p>
+      <div class="row">
+        <button class="btn primary grow" type="button" id="permYes">Yes, turn on</button>
+        <button class="btn ghost" type="button" id="permLater">Not now</button>
+      </div>
+    </div>
+
+    </div><!-- /col-a -->
+    <div class="col-b">
+    <div class="list-head">
+      <h3>My reminders</h3>
+      <p class="count" id="todayCount"></p>
+    </div>
+    <ul class="rlist" id="todayList"></ul>
+    <div class="empty" id="noneYet" hidden>
+      <p class="empty-icon" aria-hidden="true">✨</p>
+      <p><strong>No reminders yet.</strong></p>
+    </div>
+    <button class="btn primary big wide" type="button" id="newBtn">＋ New reminder</button>
+    </div><!-- /col-b -->
+  </section>
+
+  <!-- ADD / EDIT -->
+  <section class="view" id="viewEdit" aria-labelledby="hEdit" hidden>
+    <h2 id="hEdit" tabindex="-1">New reminder</h2>
+    <div class="edit-grid">
+    <div class="col-a">
+    <div class="edit-preview" id="editPreview"></div>
+    <p class="label" id="stickerLabel">Sticker</p>
+    <div class="stickers" id="stickers" role="radiogroup" aria-labelledby="stickerLabel"></div>
+    </div>
+    <div class="col-b">
+    <label class="label" for="fWho">Who is it for?</label>
+    <select class="field" id="fWho"></select>
+    <p class="label" id="shopLabel">Shop</p>
+    <div class="days" id="shops" role="group" aria-labelledby="shopLabel"></div>
+    <label class="label" for="fChoc">Chocolate</label>
+    <input class="field" type="text" id="fChoc" maxlength="40" autocomplete="off" placeholder="e.g. Dairy Milk">
+    <label class="label" for="fTitle">Words <span class="hint-inline">(you can leave this empty)</span></label>
+    <input class="field" type="text" id="fTitle" maxlength="60" autocomplete="off">
+    <p class="label" id="whenLabel">When</p>
+    <div class="days mode" role="group" aria-labelledby="whenLabel">
+      <button class="dchip" type="button" data-mode="date" aria-pressed="true">📅 One date</button>
+      <button class="dchip" type="button" data-mode="days" aria-pressed="false">🔁 Every week</button>
+    </div>
+    <div id="dateBox">
+      <label class="label" for="fDate">Date</label>
+      <input class="field" type="date" id="fDate">
+    </div>
+    <label class="label" for="fTime">Time</label>
+    <input class="field time-input" type="time" id="fTime">
+    <div id="daysBox" hidden>
+      <p class="label" id="daysLabel">Days</p>
+      <div class="days" id="days" role="group" aria-labelledby="daysLabel"></div>
+    </div>
+    <div class="edit-btns">
+      <button class="btn primary big" type="button" id="saveBtn">Save</button>
+      <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn danger" type="button" id="deleteBtn" hidden>🗑️ Delete</button>
+    </div>
+    </div>
+    </div><!-- /edit-grid -->
+  </section>
+
+  <!-- THEMES -->
+  <!-- MY REMINDERS (round 2) -->
+  <section class="view" id="viewList" aria-labelledby="hList" hidden>
+    <h2 id="hList" tabindex="-1">My Reminders</h2>
+    <p class="count" id="allCount"></p>
+    <ul class="rlist" id="allList"></ul>
+    <div class="empty" id="allEmpty" hidden><p>No reminders yet.</p></div>
+    <button class="btn primary big wide" type="button" data-go="new">＋ Add Reminder</button>
+  </section>
+
+  <!-- FRIENDS (round 2) -->
+  <section class="view" id="viewFriends" aria-labelledby="hFriends" hidden>
+    <h2 id="hFriends" tabindex="-1">Friends</h2>
+    <p class="hint">Each friend picks their own treat.</p>
+    <ul class="friend-list" id="friendList"></ul>
+    <div class="empty" id="friendEmpty" hidden><p>No friends added yet.</p></div>
+    <form class="card friend-add" id="friendForm" novalidate>
+      <label class="label" for="friendName">Add a friend</label>
+      <div class="friend-row">
+        <input class="field" type="text" id="friendName" maxlength="20" autocomplete="off" placeholder="First name">
+        <button class="btn primary" type="submit">＋ Add</button>
+      </div>
+      <p class="hint">First names only. Saved on this phone.</p>
+    </form>
+  </section>
+
+  <section class="view" id="viewThemes" aria-labelledby="hThemes" hidden>
+    <h2 id="hThemes" tabindex="-1">Themes</h2>
+    <div class="themes" id="themeList"></div>
+  </section>
+
+  <!-- HELP -->
+  <section class="view" id="viewHelp" aria-labelledby="hHelp" hidden>
+    <h2 id="hHelp" tabindex="-1">Help</h2>
+    <div class="card">
+      <p class="note-title">Pop-ups: <span id="permState">checking…</span></p>
+      <p id="permHelp"></p>
+      <div class="row wrap">
+        <button class="btn primary" type="button" id="permBtn" hidden>Turn on pop-ups</button>
+        <button class="btn" type="button" id="testBtn">🔔 Test pop-up</button>
+      </div>
+      <p class="hint" id="testStatus" aria-live="polite"></p>
+    </div>
+    <p class="hint iphone">iPhone: first Share, then Add to Home Screen, then pop-ups work.</p>
+    <button class="btn ghost wide" type="button" data-go="themes">🎨 Change theme</button>
+    <button class="btn ghost wide" type="button" id="replayWelcome">👋 Show hello again</button>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" type="button" data-go="today" id="tabToday"><span aria-hidden="true">🏠</span>Home</button>
+  <button class="tab" type="button" data-go="new" id="tabNew"><span aria-hidden="true">➕</span>Add</button>
+  <button class="tab" type="button" data-go="list" id="tabList"><span aria-hidden="true">📋</span>Reminders</button>
+  <button class="tab" type="button" data-go="friends" id="tabFriends"><span aria-hidden="true">👫</span>Friends</button>
+  <button class="tab" type="button" data-go="help" id="tabHelp"><span aria-hidden="true">🛟</span>Help</button>
+</nav>
+
+<!-- REMINDER SCREEN -->
+<div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ringTitle" aria-describedby="ringWhen" hidden>
+  <div class="ring-inner" id="ringAsk">
+    <div class="ring-art" id="ringArt"></div>
+    <h2 class="ring-title" id="ringTitle"></h2>
+    <p class="ring-when" id="ringWhen"></p>
+    <div class="ring-btns">
+      <button class="btn done big" type="button" id="ringGot">✓ Done</button>
+      <button class="btn snooze big" type="button" id="ringLater">😴 Later (15 min)</button>
+    </div>
+    <a class="btn ghost" id="ringMap" href="https://www.google.com/maps/search/?api=1&amp;query=shop%20near%20me" target="_blank" rel="noopener noreferrer" hidden>🗺️ Find a shop near me<span class="sr"> (opens a map in a new tab)</span></a>
+  </div>
+  <div class="ring-inner" id="ringWell" hidden>
+    <div class="confetti" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="well-icon" aria-hidden="true">🎉</p>
+    <h2 class="ring-title" id="wellTitle" tabindex="-1">Well done!</h2>
+    <p class="ring-when" id="wellSub"></p>
+    <p class="hint center" id="wellNext"></p>
+    <button class="btn primary big" type="button" id="wellClose">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="after.js"></script>
+</body>
+</html>

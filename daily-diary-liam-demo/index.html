@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daily Diary</title>
+<meta name="description" content="Write or say how your day went. Private to your phone.">
+<meta name="theme-color" content="#101a33">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diary">
+<style>
+/* Daily Diary — built from the ESOW class prompt "class-liam-daily-diary".
+   One file, no external scripts, everything stays in localStorage. */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+[hidden] { display:none !important; }
+:root {
+  --bg:#0d1630; --bg2:#13204a; --card:#1a2a5a; --soft:#22346c;
+  --line:rgba(170,195,255,0.22);
+  --text:#f2f5ff; --text-2:#b9c6ee;
+  --accent:#ffd38a; --accent-2:#ffb85c; --ok:#8fe3b5; --rec:#ff5b5b;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:22px;
+  color-scheme:dark;
+}
+html { font-size:20px; -webkit-text-size-adjust:100%; }
+body {
+  font-family:var(--font); color:var(--text); line-height:1.45;
+  background:radial-gradient(120% 70% at 50% -10%, #1f3270 0%, var(--bg) 60%) fixed, var(--bg);
+  min-height:100svh; display:flex; flex-direction:column;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+button { font:inherit; color:inherit; cursor:pointer; border:none; background:none; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:12px; }
+
+/* top bar */
+.top { display:flex; align-items:center; gap:12px; padding:18px 18px 6px; max-width:560px; width:100%; margin:0 auto; }
+.top h1 { font-size:1.15rem; font-weight:800; letter-spacing:.2px; }
+.top .date { font-size:.8rem; color:var(--text-2); }
+.streak { margin-left:auto; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px;
+  background:var(--card); border:1px solid var(--line); font-weight:800; }
+.flame { display:inline-block; transform-origin:50% 90%; transition:transform .5s cubic-bezier(.3,1.6,.5,1), filter .5s; }
+.flame.small { transform:scale(.7); filter:saturate(.6) brightness(.85); }
+.flame.out { filter:grayscale(1) opacity(.45); }
+.flame.grow { animation:grow .7s cubic-bezier(.3,1.6,.5,1); }
+@keyframes grow { 0% { transform:scale(1); } 45% { transform:scale(1.55); } 100% { transform:scale(1); } }
+.sound { width:52px; height:52px; border-radius:50%; background:var(--card); border:1px solid var(--line); font-size:1.2rem; }
+
+main { flex:1; width:100%; max-width:560px; margin:0 auto; padding:10px 18px 24px; }
+.view { animation:fade .3s ease both; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .view, .flame, .flame.grow, .tick, .rec-dot { animation:none !important; transition:none !important; } }
+
+.hello { font-size:1.6rem; font-weight:800; line-height:1.2; margin:14px 0 4px; }
+.sub { color:var(--text-2); margin-bottom:16px; }
+
+/* moods */
+.moods { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-bottom:18px; }
+.mood { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 2px 10px; min-height:96px;
+  border-radius:18px; background:var(--card); border:2px solid transparent; transition:transform .15s, border-color .15s, background .15s; }
+.mood .e { font-size:2rem; line-height:1; }
+.mood .l { font-size:.72rem; font-weight:700; color:var(--text-2); }
+.mood:active { transform:scale(.94); }
+.mood[aria-pressed="true"] { border-color:var(--accent); background:var(--soft); }
+.mood[aria-pressed="true"] .l { color:var(--text); }
+
+/* note */
+.note-wrap { position:relative; }
+textarea { width:100%; min-height:170px; resize:vertical; font:inherit; font-size:1.1rem; color:var(--text);
+  background:var(--bg2); border:2px solid var(--line); border-radius:var(--r); padding:16px 16px 16px; line-height:1.5; }
+textarea::placeholder { color:#7f8fbf; }
+textarea:focus { outline:none; border-color:var(--accent); }
+.row { display:flex; gap:12px; margin-top:14px; }
+.mic { flex:0 0 64px; height:64px; border-radius:50%; background:var(--card); border:2px solid var(--line); font-size:1.6rem;
+  display:grid; place-items:center; position:relative; }
+.mic.on { border-color:var(--rec); background:#3a1830; }
+.rec { display:flex; align-items:center; gap:10px; margin-top:12px; color:#ffb3b3; font-weight:700; }
+.rec-dot { width:22px; height:22px; border-radius:50%; background:var(--rec); animation:pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform:scale(.8); box-shadow:0 0 0 0 rgba(255,91,91,.6); } 50% { transform:scale(1.1); box-shadow:0 0 0 14px rgba(255,91,91,0); } }
+.save { flex:1; min-height:64px; border-radius:999px; font-size:1.15rem; font-weight:800; color:#2a1a00;
+  background:linear-gradient(180deg, var(--accent), var(--accent-2)); box-shadow:0 8px 24px rgba(255,184,92,.25); }
+.save:disabled { opacity:.45; box-shadow:none; }
+.saved { display:flex; align-items:center; justify-content:center; gap:10px; min-height:44px; margin-top:12px; font-weight:800; color:var(--ok); }
+.tick { animation:pop .45s cubic-bezier(.3,1.6,.5,1); display:inline-block; }
+@keyframes pop { from { transform:scale(0); } to { transform:scale(1); } }
+.editing { margin-top:4px; color:var(--accent); font-weight:700; font-size:.85rem; }
+
+/* calendar */
+.cal-head { display:flex; align-items:center; justify-content:space-between; margin:12px 0 14px; }
+.cal-head h2 { font-size:1.3rem; }
+.nav-btn { width:56px; height:56px; border-radius:50%; background:var(--card); border:1px solid var(--line); font-size:1.3rem; }
+.grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; }
+.dow { text-align:center; font-size:.7rem; color:var(--text-2); font-weight:700; padding-bottom:4px; }
+.day { aspect-ratio:1; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--bg2); border:1px solid transparent; font-size:.75rem; color:var(--text-2); gap:2px; min-height:44px; }
+.day .m { font-size:1.25rem; line-height:1; }
+.day .dot { width:7px; height:7px; border-radius:50%; background:rgba(200,210,240,.22); }
+.day.has { background:var(--card); color:var(--text); }
+.day.today { border-color:var(--accent); }
+.day.blank { background:none; }
+.day.future { opacity:.35; }
+.legend { margin-top:14px; color:var(--text-2); font-size:.8rem; text-align:center; }
+
+/* past day */
+.big-mood { font-size:4.5rem; text-align:center; line-height:1; margin:18px 0 6px; }
+.big-label { text-align:center; font-weight:800; font-size:1.2rem; }
+.big-date { text-align:center; color:var(--text-2); margin-bottom:16px; }
+.big-note { background:var(--bg2); border:2px solid var(--line); border-radius:var(--r); padding:18px; font-size:1.2rem; white-space:pre-wrap; min-height:100px; }
+.btn { display:block; width:100%; min-height:60px; border-radius:999px; font-weight:800; font-size:1.05rem; margin-top:14px;
+  background:var(--card); border:2px solid var(--line); }
+.btn.primary { background:linear-gradient(180deg, var(--accent), var(--accent-2)); color:#2a1a00; border:none; }
+
+/* bottom tabs */
+.tabs { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:10px;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(13,22,48,.92); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); }
+.tab { flex:1; max-width:260px; min-height:62px; border-radius:20px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--text-2); }
+.tab .i { font-size:1.4rem; }
+.tab[aria-current="page"] { background:var(--soft); color:var(--text); }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>Daily Diary</h1>
+    <div class="date" id="todayDate"></div>
+  </div>
+  <div class="streak" id="streak" role="img" aria-label="Streak"><span class="flame" id="flame" aria-hidden="true">🔥</span><span id="streakN">0</span></div>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">🔔</button>
+</header>
+
+<main id="main">
+
+  <!-- TODAY / WRITE -->
+  <section class="view" id="v-today" aria-labelledby="hello">
+    <h2 class="hello" id="hello" tabindex="-1">Hello. How was today?</h2>
+    <p class="sub" id="helloSub">Tap a face.</p>
+
+    <div class="moods" role="group" aria-label="Mood" id="moods"></div>
+
+    <label class="sr" for="note">Your note</label>
+    <div class="note-wrap">
+      <textarea id="note" placeholder="Write a few lines…" maxlength="2000"></textarea>
+    </div>
+    <div class="rec" id="rec" hidden aria-live="polite"><span class="rec-dot" aria-hidden="true"></span>Listening… tap 🎤 to stop</div>
+    <p class="editing" id="editing" hidden></p>
+
+    <div class="row">
+      <button class="mic" id="mic" type="button" aria-label="Speak" aria-pressed="false">🎤</button>
+      <button class="save" id="save" type="button" disabled>Save</button>
+    </div>
+    <p class="saved" id="saved" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-cal" hidden aria-labelledby="calTitle">
+    <div class="cal-head">
+      <button class="nav-btn" id="prevM" type="button" aria-label="Last month">‹</button>
+      <h2 id="calTitle" tabindex="-1"></h2>
+      <button class="nav-btn" id="nextM" type="button" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="legend">Tap a day to read it.</p>
+  </section>
+
+  <!-- ONE DAY -->
+  <section class="view" id="v-day" hidden aria-labelledby="dayLabel">
+    <div class="big-mood" id="dayMood" aria-hidden="true"></div>
+    <h2 class="big-label" id="dayLabel" tabindex="-1"></h2>
+    <p class="big-date" id="dayDate"></p>
+    <div class="big-note" id="dayNote"></div>
+    <button class="btn primary" id="editDay" type="button">Edit</button>
+    <button class="btn" id="backCal" type="button">Back</button>
+  </section>
+
+</main>
+
+<nav class="tabs" aria-label="Pages">
+  <button class="tab" id="tabToday" type="button" aria-current="page"><span class="i" aria-hidden="true">✏️</span>Today</button>
+  <button class="tab" id="tabCal" type="button"><span class="i" aria-hidden="true">📅</span>Calendar</button>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+  var MOODS = [
+    { id:"happy", e:"😄", l:"Happy" },
+    { id:"okay",  e:"🙂", l:"Okay" },
+    { id:"sad",   e:"😢", l:"Sad" },
+    { id:"tired", e:"😴", l:"Tired" },
+    { id:"calm",  e:"😌", l:"Calm" }
+  ];
+  var MOOD = {}; MOODS.forEach(function (m) { MOOD[m.id] = m; });
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- storage (phone only) ---------- */
+  var KEY = "daily-diary-v1";
+  var data = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+  data.entries = data.entries || {};
+  if (typeof data.sound !== "boolean") data.sound = true;
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+
+  /* ---------- dates (local time, no time zones) ---------- */
+  function keyOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fromKey(k) { var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  var todayKey = keyOf(new Date());
+  function niceDate(d) { return d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" }); }
+  $("todayDate").textContent = niceDate(new Date());
+
+  /* ---------- streak: one missed day is okay ---------- */
+  function streak() {
+    var d = new Date(), n = 0, missed = 0, state = "out";
+    if (!data.entries[keyOf(d)]) { d = addDays(d, -1); if (!data.entries[keyOf(d)]) { d = addDays(d, -1); missed = 1; } }
+    if (!data.entries[keyOf(d)]) return { n:0, state:"out" };
+    state = missed ? "small" : "big";
+    var gap = 0;
+    for (var i = 0; i < 3660; i++) {
+      if (data.entries[keyOf(d)]) { n++; gap = 0; }
+      else { gap++; if (gap > 1) break; }
+      d = addDays(d, -1);
+    }
+    return { n:n, state:state };
+  }
+  function drawStreak(grow) {
+    var s = streak(), f = $("flame");
+    $("streakN").textContent = s.n;
+    f.className = "flame" + (s.state === "small" ? " small" : s.state === "out" ? " out" : "");
+    if (grow) { void f.offsetWidth; f.classList.add("grow"); }
+    $("streak").setAttribute("aria-label", "Streak: " + s.n + " day" + (s.n === 1 ? "" : "s"));
+  }
+
+  /* ---------- sound: a soft chime, made in the browser ---------- */
+  var ctx = null;
+  function chime() {
+    if (!data.sound) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      [659.25, 987.77].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.12;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1);
+      });
+    } catch (e) {}
+  }
+  function drawSound() {
+    $("soundBtn").textContent = data.sound ? "🔔" : "🔕";
+    $("soundBtn").setAttribute("aria-pressed", String(data.sound));
+    $("soundBtn").setAttribute("aria-label", data.sound ? "Sound on" : "Sound off");
+  }
+  $("soundBtn").onclick = function () { data.sound = !data.sound; persist(); drawSound(); if (data.sound) chime(); };
+
+  /* ---------- views ---------- */
+  function view(id) {
+    ["v-today", "v-cal", "v-day"].forEach(function (v) { $(v).hidden = v !== id; });
+    $("tabToday").setAttribute("aria-current", id === "v-today" ? "page" : "false");
+    $("tabCal").setAttribute("aria-current", id === "v-today" ? "false" : "page");
+    stopMic();
+    var h = $(id).querySelector("h2"); if (h) h.focus({ preventScroll:true });
+    window.scrollTo(0, 0);
+  }
+  $("tabToday").onclick = function () { openEditor(todayKey); };
+  $("tabCal").onclick = function () { drawCal(); view("v-cal"); };
+
+  /* ---------- write ---------- */
+  var editKey = todayKey, mood = null;
+  var moodsEl = $("moods");
+  MOODS.forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mood"; b.setAttribute("aria-pressed", "false"); b.dataset.id = m.id;
+    b.innerHTML = '<span class="e" aria-hidden="true">' + m.e + '</span><span class="l">' + m.l + '</span>';
+    b.onclick = function () { mood = m.id; drawMoods(); $("helloSub").textContent = "Now write or say a few lines."; checkSave(); };
+    moodsEl.appendChild(b);
+  });
+  function drawMoods() {
+    Array.prototype.forEach.call(moodsEl.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === mood)); });
+  }
+  function checkSave() { $("save").disabled = !(mood || $("note").value.trim()); }
+  $("note").addEventListener("input", function () { $("saved").textContent = ""; checkSave(); });
+
+  function openEditor(k) {
+    editKey = k;
+    var e = data.entries[k];
+    mood = e ? e.mood : null;
+    $("note").value = e ? e.note : "";
+    drawMoods(); checkSave(); $("saved").textContent = "";
+    var isToday = k === todayKey;
+    $("hello").textContent = isToday ? (e ? "Today" : "Hello. How was today?") : niceDate(fromKey(k));
+    $("helloSub").textContent = e ? "Change anything, then tap Save." : "Tap a face.";
+    $("editing").hidden = isToday; $("editing").textContent = isToday ? "" : "Editing an old day";
+    view("v-today");
+  }
+
+  $("save").onclick = function () {
+    stopMic();
+    var note = $("note").value.trim();
+    if (!mood && !note) return;
+    var firstToday = editKey === todayKey && !data.entries[todayKey];
+    data.entries[editKey] = { mood:mood, note:note, t:Date.now() };
+    persist(); chime();
+    $("saved").innerHTML = '<span class="tick" aria-hidden="true">✔</span> Saved';
+    drawStreak(firstToday);
+    if (editKey === todayKey) $("hello").textContent = "Today";
+  };
+
+  /* ---------- speak (if the browser can listen) ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, base = "";
+  if (!SR) $("mic").hidden = true;
+  function stopMic() {
+    if (rec) { try { rec.stop(); } catch (e) {} }
+    rec = null; $("rec").hidden = true; $("mic").classList.remove("on"); $("mic").setAttribute("aria-pressed", "false");
+  }
+  $("mic").onclick = function () {
+    if (rec) return stopMic();
+    rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
+    base = $("note").value ? $("note").value.replace(/\s*$/, " ") : "";
+    rec.onresult = function (ev) {
+      var text = "";
+      for (var i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+      $("note").value = base + text; checkSave(); $("saved").textContent = "";
+    };
+    rec.onerror = function (ev) {
+      stopMic();
+      $("saved").textContent = ev.error === "not-allowed" ? "Allow the microphone to talk." : "Didn't catch that. Try again.";
+    };
+    rec.onend = function () { if (rec) stopMic(); };
+    try { rec.start(); } catch (e) { stopMic(); return; }
+    $("rec").hidden = false; $("mic").classList.add("on"); $("mic").setAttribute("aria-pressed", "true");
+  };
+
+  /* ---------- calendar ---------- */
+  var shown = new Date(); shown.setDate(1);
+  function drawCal() {
+    var y = shown.getFullYear(), m = shown.getMonth();
+    $("calTitle").textContent = shown.toLocaleDateString("en-GB", { month:"long", year:"numeric" });
+    var g = $("grid"); g.innerHTML = "";
+    ["M", "T", "W", "T", "F", "S", "S"].forEach(function (d) {
+      var x = document.createElement("div"); x.className = "dow"; x.setAttribute("aria-hidden", "true"); x.textContent = d; g.appendChild(x);
+    });
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7;
+    for (var i = 0; i < lead; i++) { var b = document.createElement("div"); b.className = "day blank"; g.appendChild(b); }
+    var days = new Date(y, m + 1, 0).getDate();
+    for (var d = 1; d <= days; d++) {
+      var date = new Date(y, m, d), k = keyOf(date), e = data.entries[k];
+      var cell = document.createElement("button"); cell.type = "button"; cell.className = "day";
+      if (k === todayKey) cell.className += " today";
+      if (k > todayKey) { cell.className += " future"; cell.disabled = true; }
+      if (e) {
+        cell.className += " has";
+        cell.innerHTML = '<span class="m" aria-hidden="true">' + (e.mood ? MOOD[e.mood].e : "📝") + "</span>" + d;
+        cell.setAttribute("aria-label", niceDate(date) + ", " + (e.mood ? MOOD[e.mood].l : "note"));
+      } else {
+        cell.innerHTML = '<span class="dot" aria-hidden="true"></span>' + d;
+        cell.setAttribute("aria-label", niceDate(date) + ", no note");
+      }
+      (function (k) { cell.onclick = function () { openDay(k); }; })(k);
+      g.appendChild(cell);
+    }
+    var now = new Date(); $("nextM").disabled = y === now.getFullYear() && m === now.getMonth();
+    $("nextM").style.opacity = $("nextM").disabled ? .35 : 1;
+  }
+  $("prevM").onclick = function () { shown.setMonth(shown.getMonth() - 1); drawCal(); };
+  $("nextM").onclick = function () { shown.setMonth(shown.getMonth() + 1); drawCal(); };
+
+  var dayKey = null;
+  function openDay(k) {
+    var e = data.entries[k];
+    if (!e) return openEditor(k);
+    dayKey = k;
+    $("dayMood").textContent = e.mood ? MOOD[e.mood].e : "📝";
+    $("dayLabel").textContent = e.mood ? MOOD[e.mood].l : "Note";
+    $("dayDate").textContent = niceDate(fromKey(k));
+    $("dayNote").textContent = e.note || "No words, just a mood.";
+    view("v-day");
+  }
+  $("editDay").onclick = function () { openEditor(dayKey); };
+  $("backCal").onclick = function () { drawCal(); view("v-cal"); };
+
+  /* ---------- start ---------- */
+  drawSound(); drawStreak(false); openEditor(todayKey);
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
+</script>
+</body>
+</html>

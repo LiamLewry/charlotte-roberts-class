@@ -1,0 +1,26 @@
+/* Round 2 (11 Nov 2026): Jude's Home with Cars / Towers / Houses.
+   Uses the bright red, yellow, blue and green from after.css (:root). */
+.cat-grid { display: grid; gap: 14px; margin: 8px 0 16px; }
+.cat-btn {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 96px; padding: 12px 20px;
+  border: 4px solid var(--ink); border-radius: 22px; font: inherit; font-size: 1.6rem; font-weight: 900; cursor: pointer;
+  box-shadow: 0 6px 0 var(--ink); transition: transform .1s ease, box-shadow .1s ease; text-align: left;
+}
+.cat-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.cat-btn .cat-em { font-size: 2.6rem; line-height: 1; }
+.cat-btn.cars { background: var(--red); color: #fff; }
+.cat-btn.towers { background: var(--yellow); color: var(--ink); }
+.cat-btn.houses { background: var(--green); color: #fff; }
+.home-more { display: grid; gap: 10px; margin-top: 12px; }
+.home-more .btn { width: 100%; }
+.own { font-weight: 700; background: var(--yellow-soft); border-radius: var(--radius); padding: 10px 14px; }
+.home-btn { font-size: 1.3rem; }
+.cat-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.cat-card h3 { margin-top: 8px; }
+.cat-card .pic.small svg { max-height: 200px; }
+.done-tag { background: var(--green); color: #fff; }
+@media (min-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-btn { flex-direction: column; justify-content: center; min-height: 180px; text-align: center; }
+  .cat-list { grid-template-columns: repeat(3, 1fr); }
+}

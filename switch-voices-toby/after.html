@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Game Finder</title>
+<meta name="theme-color" content="#e60012">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="after.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">← back to the original</a>
+  <h1><span aria-hidden="true">🎮🗣</span> Voice Game Finder</h1>
+</header>
+<p class="sample-strip">Preview: all games here are made-up SAMPLES.</p>
+
+<main>
+  <!-- HOME -->
+  <section id="vHome" class="view" aria-labelledby="hHome">
+    <h2 id="hHome">Find Switch games with voices</h2>
+    <button class="big red" data-go="vSearch">🔍 Search</button>
+    <p class="explain">Type a game name.</p>
+    <button class="big white" data-go="vGenres">🎭 Choose Genre</button>
+    <p class="explain">Pick adventure, action or role-playing.</p>
+    <h3 class="sub">How it works</h3>
+    <ol class="how">
+      <li>Search, or choose a genre.</li>
+      <li>Press <b>View Game</b>.</li>
+      <li>See if the game has voice acting.</li>
+      <li>Press <b>Back</b> to go back.</li>
+    </ol>
+    <h3 class="sub">What the voice labels mean</h3>
+    <ul class="key">
+      <li><span class="pill full">🗣 Full voices</span> Most talking is spoken.</li>
+      <li><span class="pill some">💬 Some voices</span> Only some scenes are spoken.</li>
+      <li><span class="pill none">📝 No voices</span> Text only.</li>
+      <li><span class="pill unk">❓ Not confirmed</span> Not checked yet.</li>
+    </ul>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="vSearch" class="view" hidden aria-labelledby="hSearch">
+    <h2 id="hSearch">Search Games</h2>
+    <form id="searchForm" class="row" role="search">
+      <label for="q" class="sr">Game name</label>
+      <input id="q" type="search" placeholder="Type a game name" autocomplete="off">
+      <button class="big red" type="submit">🔍 Search</button>
+    </form>
+    <label class="check"><input type="checkbox" id="voiceOnly"> Only games with voices</label>
+    <p id="searchCount" class="count" aria-live="polite"></p>
+    <ul id="searchList" class="games"></ul>
+  </section>
+
+  <!-- GENRES -->
+  <section id="vGenres" class="view" hidden aria-labelledby="hGenres">
+    <h2 id="hGenres">Choose Genre</h2>
+    <div id="genreBtns" class="genres"></div>
+    <p id="genreCount" class="count" aria-live="polite"></p>
+    <ul id="genreList" class="games"></ul>
+  </section>
+
+  <!-- GAME DETAILS -->
+  <section id="vDetails" class="view" hidden aria-labelledby="dName">
+    <button id="backBtn" class="big white back-btn">◀ Back</button>
+    <div class="detail">
+      <div id="dArt" class="art big-art" aria-hidden="true"></div>
+      <p class="badge">SAMPLE GAME</p>
+      <h2 id="dName"></h2>
+      <p class="line"><b>Genre:</b> <span id="dGenre"></span></p>
+      <p class="line"><b>Voice acting:</b></p>
+      <p id="dVoice" class="pill"></p>
+      <p id="dVoiceText" class="line"></p>
+      <p id="dAbout" class="line"></p>
+    </div>
+    <div class="notice">
+      <p><b>Checking a real game?</b></p>
+      <p>Look at its page on the Nintendo shop.</p>
+      <p>Watch the trailer and listen for voices.</p>
+    </div>
+    <a class="big red" href="https://www.nintendo.com/en-gb/" target="_blank" rel="noopener">Nintendo website ↗</a>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Pages">
+  <button data-go="vHome" class="tab" id="tHome" aria-current="page">🏠<span>Home</span></button>
+  <button data-go="vSearch" class="tab" id="tSearch">🔍<span>Search</span></button>
+  <button data-go="vGenres" class="tab" id="tGenres">🎭<span>Genres</span></button>
+</nav>
+<script src="after.js"></script>
+</body>
+</html>

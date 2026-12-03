@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Build Ideas - upgraded</title>
+<meta name="description" content="Take a picture of your LEGO. Get build ideas.">
+<meta name="theme-color" content="#ffd500">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="after-v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="22" y="4" width="20" height="10" rx="3" fill="#ffd500" stroke="#1b1b1b" stroke-width="3"/>
+    <rect x="8" y="12" width="48" height="46" rx="14" fill="#ffd500" stroke="#1b1b1b" stroke-width="3"/>
+    <circle cx="23" cy="30" r="4" fill="#1b1b1b"/><circle cx="41" cy="30" r="4" fill="#1b1b1b"/>
+    <path d="M20 41 Q32 51 44 41" stroke="#1b1b1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="titles">
+    <h1>Random Build Ideas</h1>
+    <a id="toBefore" class="mini-link" href="/">← back to the original</a>
+  </div>
+  <button class="size-btn home-btn" type="button" data-go="home" aria-label="Home">🏠</button>
+  <button id="textSize" class="size-btn" type="button" aria-pressed="false" aria-label="Bigger words">A+</button>
+</header>
+
+<main id="main">
+  <!-- ROUND 2 (11 Nov): HOME = Cars / Towers / Houses -->
+  <section id="view-home" class="view" aria-labelledby="homeTitle">
+    <h2 id="homeTitle">What do you want to build?</h2>
+    <div class="cat-grid">
+      <button class="cat-btn cars" type="button" data-cat="cars"><span class="cat-em" aria-hidden="true">🏎️</span>Cars</button>
+      <button class="cat-btn towers" type="button" data-cat="towers"><span class="cat-em" aria-hidden="true">🗼</span>Towers</button>
+      <button class="cat-btn houses" type="button" data-cat="houses"><span class="cat-em" aria-hidden="true">🏠</span>Houses</button>
+    </div>
+    <p class="line own">💡 Your ideas are the best ones. Change any build!</p>
+    <div class="home-more">
+      <button class="btn blue" type="button" data-go="mine">★ My saved ideas <span id="mineCount2" class="count" hidden></span></button>
+      <button class="btn plain" type="button" data-go="ideas">🎲 Surprise me</button>
+      <button class="btn plain" type="button" data-go="snap">📷 Photo of my bricks</button>
+    </div>
+  </section>
+
+  <!-- ROUND 2: one category -->
+  <section id="view-cat" class="view" hidden aria-labelledby="catTitle">
+    <button class="back" type="button" data-go="home">🏠 Home</button>
+    <h2 id="catTitle" tabindex="-1">Cars</h2>
+    <p class="line">Pick one. Then tap Start Building.</p>
+    <ul id="catList" class="cat-list"></ul>
+    <p class="line own">💡 Make it yours: change a colour or add a piece.</p>
+  </section>
+
+  <!-- 0. MAIN FLOW: take a picture, get build ideas -->
+  <section id="view-snap" class="view" hidden aria-labelledby="snapTitle">
+    <h2 id="snapTitle" class="sr-only">Take a picture of your LEGO</h2>
+    <button class="big-btn snap-btn" type="button" data-pick="snapCam">📷 Take a picture of your LEGO</button>
+    <button class="btn plain wide" type="button" data-pick="snapFile">Choose a photo instead</button>
+    <input id="snapCam" class="file-in" hidden tabindex="-1" type="file" accept="image/*" capture="environment">
+    <input id="snapFile" class="file-in" hidden tabindex="-1" type="file" accept="image/*">
+    <p id="snapMsg" class="scan-msg" role="status" aria-live="polite"></p>
+
+    <div id="snapOut" hidden>
+      <h2 id="snapOutTitle" tabindex="-1">Here's what you can build</h2>
+      <div id="pileResult" class="card" hidden>
+        <h3>Colours I saw <span class="rough">Rough guess.</span></h3>
+        <ul id="pileBars" class="bars"></ul>
+        <p id="snapPiece" class="line"></p>
+      </div>
+      <ol id="snapList" class="snap-list"></ol>
+    </div>
+
+    <div id="snapNotes" class="notes">
+      <p>🔒 Colours are read on your phone.</p>
+      <p id="scanNotice">One small crop of the middle goes to Brickognize, to name one piece.</p>
+      <p>If that fails, I use colours only.</p>
+    </div>
+
+    <nav class="snap-links" aria-label="More">
+      <button class="btn plain" type="button" data-go="scan">🔍 Scan one piece</button>
+      <button class="btn plain" type="button" data-go="challenge">⏱ Random challenge</button>
+      <button class="btn plain" type="button" data-go="ideas">🎲 Surprise me</button>
+      <button class="btn plain" type="button" data-go="mine">★ My builds <span id="mineCount" class="count" hidden></span></button>
+    </nav>
+    <p id="brickit" class="line">Want every brick named? Try <a id="brickitSite" href="https://brickit.app" target="_blank" rel="noopener noreferrer">Brickit<span class="sr-only"> (opens in a new tab)</span></a>, free to start.</p>
+  </section>
+
+  <!-- 1. SCAN ONE PIECE (small link on the main page) -->
+  <section id="view-scan" class="view" hidden aria-labelledby="scanTitle">
+    <button class="back" type="button" data-go="snap">← Back</button>
+    <h2 id="scanTitle">🔍 Scan one piece</h2>
+    <button class="big-btn" type="button" data-pick="scanCam">📷 Take a photo</button>
+    <button class="btn plain wide" type="button" data-pick="scanFile">Choose a photo</button>
+    <input id="scanCam" class="file-in" hidden tabindex="-1" type="file" accept="image/*" capture="environment">
+    <input id="scanFile" class="file-in" hidden tabindex="-1" type="file" accept="image/*">
+    <p class="line" id="scanNotice2">Your photo is sent to Brickognize to identify the piece.</p>
+    <p id="scanMsg" class="scan-msg" role="status" aria-live="polite"></p>
+
+    <div id="scanResult" class="card scan-result" hidden aria-live="polite">
+      <div class="scan-top">
+        <img id="scanImg" class="part-img" alt="" width="120" height="120">
+        <div>
+          <h4 id="scanName"></h4>
+          <p id="scanConf" class="conf"></p>
+          <p id="scanId" class="hint"></p>
+        </div>
+      </div>
+      <p id="scanWarn" class="warn" hidden></p>
+      <fieldset id="scanAlts" class="alts" hidden>
+        <legend>Not right? Pick another</legend>
+        <div id="altList"></div>
+      </fieldset>
+      <div class="add-row">
+        <label for="scanColour" class="field-label">Colour</label>
+        <select id="scanColour" class="sel"></select>
+        <label for="scanQty" class="field-label">How many?</label>
+        <div class="qty">
+          <button id="scanMinus" class="qbtn" type="button" aria-label="One less">−</button>
+          <input id="scanQty" class="qnum" type="number" inputmode="numeric" min="1" max="999" value="1">
+          <button id="scanPlus" class="qbtn" type="button" aria-label="One more">+</button>
+        </div>
+      </div>
+      <button id="scanAdd" class="big-btn" type="button">➕ Add to my bricks</button>
+    </div>
+
+    <section class="card" aria-labelledby="listTitle">
+      <h3 id="listTitle">My bricks <span id="partsCount" class="count" hidden></span></h3>
+      <p id="partsEmpty" class="empty-line">No bricks yet.</p>
+      <ul id="partsList" class="parts-list"></ul>
+    </section>
+    <button class="btn plain wide" type="button" data-go="can">💡 What can I build?</button>
+  </section>
+
+  <!-- 3. WHAT CAN I BUILD? -->
+  <section id="view-can" class="view" hidden aria-labelledby="canTitle">
+    <button class="back" type="button" data-go="snap">← Back</button>
+    <h2 id="canTitle">💡 What can I build?</h2>
+    <p id="canIntro" class="line">Scan a piece first.</p>
+    <ol id="canList" class="can-list"></ol>
+    <div class="trio">
+      <button class="btn plain" type="button" data-go="ideas">🎲 Surprise me</button>
+      <button class="btn plain" type="button" data-go="challenge">⏱ Challenge</button>
+    </div>
+  </section>
+
+  <!-- Extra screens, reached from "What can I build?" -->
+  <section id="view-ideas" class="view" hidden aria-labelledby="ideasTitle">
+    <button class="back" type="button" data-go="back">← Back</button>
+    <h2 id="ideasTitle" class="sr-only">Surprise me</h2>
+    <fieldset class="chips">
+      <legend class="sr-only">How hard?</legend>
+      <div class="chip-row four">
+        <input type="radio" name="level" id="lvAny" value="any" checked><label for="lvAny" class="chip">Any</label>
+        <input type="radio" name="level" id="lvEasy" value="easy"><label for="lvEasy" class="chip">Easy</label>
+        <input type="radio" name="level" id="lvMedium" value="medium"><label for="lvMedium" class="chip">Medium</label>
+        <input type="radio" name="level" id="lvHard" value="hard"><label for="lvHard" class="chip">Hard</label>
+      </div>
+    </fieldset>
+    <button id="surprise" class="big-btn" type="button"><span class="dice" aria-hidden="true"></span> Surprise me!</button>
+    <div id="ideaEmpty" class="empty"><p><strong>Tap the button.</strong></p></div>
+
+    <article id="ideaCard" class="card idea" hidden aria-live="polite" aria-labelledby="iName">
+      <p class="tags"><span id="iTheme" class="tag theme"></span><span id="iLevel" class="tag"></span><span id="iCount" class="tag"></span></p>
+      <h3 id="iName"></h3>
+      <div id="iPic" class="pic"></div>
+      <button id="startBuild" class="big-btn" type="button">Start building →</button>
+      <div class="actions">
+        <button id="saveIdea" class="btn blue" type="button" aria-pressed="false">Save</button>
+        <button id="toChallenge" class="btn plain" type="button">Challenge</button>
+      </div>
+      <div class="part">
+        <h4 class="part-label">Bricks (tick the ones you have)</h4>
+        <p id="haveCount" class="have-count" aria-live="polite"></p>
+        <ul id="iBricks" class="brick-list"></ul>
+        <p id="gotAll" class="got-all" aria-live="polite"></p>
+        <button id="clearTicks" class="btn plain wide gap" type="button">Clear ticks</button>
+      </div>
+      <div class="part">
+        <h4 class="part-label">Steps</h4>
+        <ol id="iSteps" class="steps-list"></ol>
+      </div>
+      <a id="shopLink" class="btn shop" href="https://www.lego.com/en-gb" target="_blank" rel="noopener noreferrer"><span id="shopText">Buy bricks</span> <span class="sr-only">(opens the LEGO shop in a new tab)</span></a>
+    </article>
+  </section>
+
+  <section id="view-build" class="view" hidden aria-labelledby="buildTitle">
+    <button class="back" type="button" data-go="back">← Back</button>
+    <h2 id="buildTitle" class="sr-only">Build it</h2>
+    <div id="buildEmpty" class="empty">
+      <p><strong>Nothing to build yet.</strong></p>
+      <button class="btn blue" type="button" data-go="ideas">🎲 Surprise me</button>
+    </div>
+    <div id="buildBox" hidden>
+      <p id="bName" class="b-name"></p>
+      <p id="bStepNo" class="step-no"></p>
+      <div id="bBar" class="bar" role="progressbar" aria-label="Build progress" aria-valuemin="0"><span></span></div>
+      <div id="bPic" class="pic"></div>
+      <p class="key"><span class="key-new"></span> New <span class="key-done"></span> Done <span class="key-todo"></span> Later</p>
+      <div class="card step-card" aria-live="polite">
+        <p id="bText" class="step-text"></p>
+        <h3 class="part-label">Add these</h3>
+        <ul id="bBricks" class="brick-list plain"></ul>
+      </div>
+      <div class="actions">
+        <button id="bBack" class="btn plain" type="button">← Back</button>
+        <button id="bNext" class="btn red" type="button">Next →</button>
+      </div>
+    </div>
+    <div id="buildDone" class="card done" hidden aria-live="polite">
+      <p class="done-big" aria-hidden="true">★</p>
+      <h3>You built it!</h3>
+      <p id="doneText"></p>
+      <p class="line own">💡 Now change it! Add your own idea.</p>
+      <button id="markBuilt" class="big-btn" type="button">★ Add to My builds</button>
+      <button class="btn blue wide gap" type="button" data-share-cur>📤 Share with family</button>
+      <div class="actions">
+        <button class="btn plain" type="button" id="doneAgain">Steps again</button>
+        <button class="btn blue" type="button" data-go="challenge">⏱ Challenge</button>
+      </div>
+      <button class="btn plain wide gap" type="button" data-go="home">🏠 Home</button>
+    </div>
+  </section>
+
+  <section id="view-challenge" class="view" hidden aria-labelledby="chalTitle">
+    <button class="back" type="button" data-go="back">← Back</button>
+    <h2 id="chalTitle">⏱ Challenge</h2>
+    <div class="card chal">
+      <p id="chalFor" class="part-label">Build anything you like</p>
+      <p id="chalTwist" class="twist"></p>
+      <button id="newTwist" class="btn plain wide" type="button">New twist</button>
+    </div>
+    <fieldset class="chips">
+      <legend class="sr-only">How long?</legend>
+      <div class="chip-row">
+        <input type="radio" name="mins" id="m5" value="5"><label for="m5" class="chip">5 min</label>
+        <input type="radio" name="mins" id="m10" value="10" checked><label for="m10" class="chip">10 min</label>
+        <input type="radio" name="mins" id="m15" value="15"><label for="m15" class="chip">15 min</label>
+      </div>
+    </fieldset>
+    <p id="clock" class="clock" role="timer" aria-live="off">10:00</p>
+    <p id="timerMsg" class="timer-msg" aria-live="polite"></p>
+    <div class="actions">
+      <button id="tStart" class="btn red" type="button">Start</button>
+      <button id="tReset" class="btn plain" type="button">Reset</button>
+    </div>
+  </section>
+
+  <section id="view-mine" class="view" hidden aria-labelledby="mineTitle">
+    <button class="back" type="button" data-go="back">← Back</button>
+    <h2 id="mineTitle">★ My builds</h2>
+    <p id="mineSummary" class="summary"></p>
+    <ul id="mineList" class="mine-list"></ul>
+    <div id="mineEmpty" class="empty">
+      <p><strong>Nothing yet.</strong></p>
+      <button class="btn blue" type="button" data-go="ideas">🎲 Surprise me</button>
+    </div>
+  </section>
+</main>
+
+<footer class="legal">
+  <p>Not official LEGO. A class project.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="after.js"></script>
+<script src="after-v2.js"></script>
+</body>
+</html>

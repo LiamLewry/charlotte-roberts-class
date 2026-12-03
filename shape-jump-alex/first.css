@@ -1,0 +1,9 @@
+/* The plain page Alex's first prompt made. Change these to restyle. */
+:root{--bg:#f4f4f4;--ink:#222;--idea-accent:#7a2cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",serif;font-size:19px;line-height:1.5}
+.first{max-width:640px;margin:0 auto;padding:28px 18px}
+.tag{display:inline-block;margin:0 0 10px;padding:4px 10px;background:#ddd;border-radius:8px;font-family:system-ui,sans-serif;font-size:15px}
+h1{margin:0 0 12px;font-size:2rem}
+.facts{padding-left:22px}
+.nothing{margin:6px 0;color:#7a1f1f;font-family:system-ui,sans-serif}

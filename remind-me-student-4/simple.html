@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Remind me (SIMPLE version)</title>
+<meta name="description" content="My chocolate reminder, laid out one thing at a time. One big button per screen.">
+<meta name="theme-color" content="#2c160d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remind me">
+<link rel="stylesheet" href="simple.css">
+<script src="choc-art.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav class="flipbar" aria-label="Switch version">
+  <a class="back" id="flipBack" href="after">← Back<span class="sr"> to the AFTER version</span></a>
+</nav>
+
+<header class="top">
+  <img src="icon-192.png" alt="" width="48" height="48" class="logo">
+  <h1>Remind me</h1>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- FIRST RUN: hello, once -->
+  <section class="view" id="viewWelcome" aria-labelledby="hWelcome" hidden>
+    <div class="welcome">
+      <div class="welcome-art" data-art="welcome" data-label="Your chocolate bar sliding out of its wrapper"></div>
+      <h2 id="hWelcome" tabindex="-1">Hi! This is your chocolate reminder.</h2>
+      <p class="tagline">Comfort food</p>
+      <p class="hint center">I pop up 3 times a day. Tap the big button when you have your chocolate.</p>
+      <button class="btn primary big" type="button" id="startBtn">Let's start 🍫</button>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section class="view" id="viewToday" aria-labelledby="hToday" hidden>
+    <div class="hero">
+      <div class="hero-art" data-art="hero" data-label="Your chocolate bar sliding out of its wrapper"></div>
+      <div class="hero-text">
+        <p class="hero-label" id="nextLabel">Next</p>
+        <p class="hero-time" id="nextTime">--</p>
+        <p class="hero-in" id="nextIn" aria-live="polite"></p>
+      </div>
+    </div>
+    <h2 class="say" id="hToday" tabindex="-1">Go to the shop and get chocolate</h2>
+    <p class="tagline">Comfort food</p>
+
+    <div class="actions">
+      <a class="btn map big" id="mapBig" href="https://www.google.com/maps/search/?api=1&amp;query=shop%20near%20me" target="_blank" rel="noopener noreferrer">🗺️ Find a shop near me<span class="sr"> (opens a map in a new tab)</span></a>
+      <button class="btn done big" type="button" id="gotBig" hidden>🍫 I got my chocolate</button>
+      <div class="row">
+        <button class="btn snooze small" type="button" id="laterSmall" hidden>😴 Later (15 min)</button>
+        <a class="btn small" id="mapSmall" href="https://www.google.com/maps/search/?api=1&amp;query=shop%20near%20me" target="_blank" rel="noopener noreferrer" hidden>🗺️ Find a shop<span class="sr"> near me (opens a map in a new tab)</span></a>
+        <button class="btn small" type="button" id="permSmall" hidden>🔔 Turn on pop-ups</button>
+        <button class="btn small" type="button" id="practiceBtn">👀 Practice</button>
+      </div>
+      <p class="hint center" id="todayHint">Opens a map.</p>
+    </div>
+
+    <ul class="slots" id="todayList" aria-label="Today's chocolate times"></ul>
+    <p class="empty" id="allOff" hidden>💤 All your times are off. Tap My times to turn one on.</p>
+    <p class="empty happy" id="allDone" hidden>🎉 All done for today. Well done! <span id="allDoneNext"></span></p>
+
+    <a class="made-link" href="#made" data-go="made">How this was made</a>
+  </section>
+
+  <!-- MY TIMES -->
+  <section class="view" id="viewTimes" aria-labelledby="hTimes" hidden>
+    <h2 id="hTimes" tabindex="-1">My times</h2>
+    <p class="hint">Tap a time to change it.</p>
+    <ul class="time-cards" id="timeCards"></ul>
+    <div class="row center-row">
+      <button class="btn ghost small" type="button" id="resetTimes">↺ Put back 10am, 5pm and 10pm</button>
+    </div>
+    <a class="made-link" href="#made" data-go="made">How this was made</a>
+  </section>
+
+  <!-- HOW THIS WAS MADE (behind the small link) -->
+  <section class="view made" id="viewMade" aria-labelledby="hMade" hidden>
+    <h2 id="hMade" tabindex="-1">How this was made</h2>
+    <p class="hint">Same app. A few more words in the prompt made it calmer.</p>
+    <ul class="ticks" id="madeList">
+      <li><strong>One big button per screen.</strong> So you always know what to tap.</li>
+      <li><strong>No more than two tabs.</strong> Today and My times. Help went away.</li>
+      <li><strong>Say hello only once.</strong> The welcome shows the first time, then never again.</li>
+      <li><strong>Hide the extra information behind a link.</strong> That is this page.</li>
+      <li><strong>More space, bigger words.</strong> Same brown and purple.</li>
+    </ul>
+    <p class="key"><span class="key-old">Plain</span> = the better prompt. <mark class="new">Yellow</mark> = the new words that made it simpler.</p>
+    <pre class="prompt" id="simplePrompt">I want an app called "Remind me". It reminds me to go to the shop and get chocolate. It is just for me, myself and I. Chocolate is my comfort food.
+
+When: Remind me 3 times every day: 10am, 5pm and 10pm (my late snack). Let me change any time, or switch one off. If I want midnight instead of 10pm, I can change it.
+
+My top 3 features:
+1. At each time, a big reminder pops up with my chocolate bar picture and the words "Go to the shop and get chocolate", with a soft sound.
+2. When I tap the reminder, I get two big buttons: "I got my chocolate" says "Well done! Enjoy your comfort food" and ticks it off for today. "Later" reminds me again in 15 minutes.
+3. A "Find a shop near me" button that opens a map.
+
+Screens:
+- Today: the next chocolate time in big words, how long to go, and my 3 times for today with a tick when done.
+- My times: change my 3 times and switch each one on or off.
+- Help: turn on pop-ups and how they work on my phone.
+- The first time I open it, say hello and show me how it works in 3 short steps.
+
+Look: Chocolate brown and purple, like the wrapper. Big, friendly words. Big buttons. The icon is my drawing: a chocolate bar with squares, sliding out of its open wrapper. "Comfort food" in handwriting.
+
+<mark class="new">Keep it calm: Show me one thing at a time.</mark>
+<mark class="new">One big button on each screen. At most two small ones under it.</mark>
+<mark class="new">No more than two tabs at the bottom: Today and My times. No Help tab. Put "turn on pop-ups" as one small button on Today.</mark>
+<mark class="new">When it is chocolate time, the big button on Today becomes "I got my chocolate".</mark>
+<mark class="new">Say hello only the first time I open it. Never show it again.</mark>
+<mark class="new">One short line of help on each screen. No long paragraphs.</mark>
+<mark class="new">One small Back link at the top. Not two.</mark>
+<mark class="new">Hide the extra information, like how this was made and the prompt, behind one small link at the bottom.</mark>
+<mark class="new">Lots of space between things. Bigger words. Same brown and purple.</mark></pre>
+    <button class="btn primary big" type="button" id="copyBtn">📋 Copy this prompt</button>
+    <p class="hint center" id="copyStatus" role="status" aria-live="polite"></p>
+    <div class="row center-row">
+      <button class="btn ghost small" type="button" id="madeClose" data-go="today">Close</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" type="button" data-go="today" id="tabToday"><span aria-hidden="true">🍫</span>Today</button>
+  <button class="tab" type="button" data-go="times" id="tabTimes"><span aria-hidden="true">⏰</span>My times</button>
+</nav>
+
+<!-- REMINDER SCREEN -->
+<div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ringTitle" aria-describedby="ringWhen" hidden>
+  <div class="ring-inner" id="ringAsk">
+    <div class="ring-art" data-art="ring"></div>
+    <p class="ring-kind" id="ringKind">Chocolate time</p>
+    <h2 class="ring-title" id="ringTitle">Go to the shop and get chocolate</h2>
+    <p class="ring-when" id="ringWhen"></p>
+    <button class="btn done big" type="button" id="ringGot">🍫 I got my chocolate</button>
+    <div class="row">
+      <button class="btn snooze small" type="button" id="ringLater">😴 Later (15 min)</button>
+      <a class="btn small" id="ringMap" href="https://www.google.com/maps/search/?api=1&amp;query=shop%20near%20me" target="_blank" rel="noopener noreferrer">🗺️ Find a shop<span class="sr"> near me (opens a map in a new tab)</span></a>
+    </div>
+  </div>
+  <div class="ring-inner" id="ringWell" hidden>
+    <div class="confetti" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="well-icon" aria-hidden="true">🎉</p>
+    <h2 class="ring-title" id="wellTitle" tabindex="-1">Well done!</h2>
+    <p class="ring-when">Enjoy your comfort food 🍫</p>
+    <p class="hint center" id="wellNext"></p>
+    <button class="btn primary big" type="button" id="wellClose">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="simple.js"></script>
+</body>
+</html>

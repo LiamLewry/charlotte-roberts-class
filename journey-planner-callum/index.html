@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journey Planner</title>
+<meta name="description" content="Plan your whole trip, step by step, your way.">
+<meta name="theme-color" content="#0a3a7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Journeys">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="trains.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main part</a>
+<header class="top">
+  <h1><span aria-hidden="true">🚆</span> Train &amp; Journey Planner</h1>
+  <p id="netStatus" class="net" role="status" aria-live="polite"></p>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ROUND 2 (11 Nov): HOME -->
+  <section id="scrHome" class="screen" hidden>
+    <h2 tabindex="-1" class="t-title">🚆 Trains</h2>
+    <div class="t-grid">
+      <button class="t-big" type="button" data-tgo="scrStation"><span aria-hidden="true">🔍</span>Station Search</button>
+      <button class="t-big" type="button" data-tgo="scrMap"><span aria-hidden="true">🗺</span>Live Train Map</button>
+      <button class="t-big" type="button" data-tgo="scrAppt"><span aria-hidden="true">⏰</span>Appointment Planner</button>
+      <button class="t-big" type="button" id="wholeTrip"><span aria-hidden="true">🧭</span>Whole trip planner</button>
+    </div>
+    <p class="t-note">Live times come from Realtime Trains and National Rail.</p>
+    <p class="t-note">Journey times in this app are rough guesses, always labelled.</p>
+  </section>
+
+  <!-- ROUND 2: STATION SEARCH -->
+  <section id="scrStation" class="screen" hidden>
+    <h2 tabindex="-1" class="t-title">🔍 Station Search</h2>
+    <div class="card">
+      <label class="lbl" for="stInput">Type a station name or code</label>
+      <input id="stInput" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Worthing or WRH">
+      <div id="stList" class="st-list" aria-live="polite"></div>
+    </div>
+    <div id="stCard" class="card st-card" hidden></div>
+  </section>
+
+  <!-- ROUND 2: LIVE TRAIN MAP -->
+  <section id="scrMap" class="screen" hidden>
+    <h2 tabindex="-1" class="t-title" id="mapTitle">🗺 Live Train Map</h2>
+    <div id="mapEmpty" class="card">
+      <p>Pick a station first.</p>
+      <button class="btn primary" type="button" data-tgo="scrStation">🔍 Station Search</button>
+    </div>
+    <div id="mapBox" hidden>
+      <iframe id="mapFrame" class="map-frame" title="Map of the railway around the station" loading="lazy"></iframe>
+      <p class="t-note">The map shows tracks and stations.</p>
+      <p class="t-note">Moving trains need a live data feed. Tap below for live trains.</p>
+      <div id="mapLive"></div>
+      <div class="card">
+        <h3 class="lbl">Stations near here</h3>
+        <ul id="nearSt" class="near-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUND 2: APPOINTMENT PLANNER -->
+  <section id="scrAppt" class="screen" hidden>
+    <h2 tabindex="-1" class="t-title">⏰ Appointment Planner</h2>
+    <form id="apptForm" class="card" novalidate>
+      <label class="lbl" for="aFrom">I start at (station)</label>
+      <input id="aFrom" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Worthing">
+      <div id="aFromList" class="st-list"></div>
+      <label class="lbl" for="aTo">My appointment is near (station)</label>
+      <input id="aTo" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Brighton">
+      <div id="aToList" class="st-list"></div>
+      <div class="two-col">
+        <div><label class="lbl" for="aDate">Date</label><input id="aDate" type="date"></div>
+        <div><label class="lbl" for="aTime">Appointment time</label><input id="aTime" type="time" value="10:00"></div>
+      </div>
+      <label class="lbl" for="aWalk">Minutes to walk from the station</label>
+      <input id="aWalk" type="number" inputmode="numeric" min="0" max="120" value="10">
+      <fieldset class="spare">
+        <legend class="lbl">Spare time, just in case</legend>
+        <label for="aSpare15"><input type="radio" name="aSpare" id="aSpare15" value="15"> 15 min</label>
+        <label for="aSpare30"><input type="radio" name="aSpare" id="aSpare30" value="30" checked> 30 min</label>
+        <label for="aSpare45"><input type="radio" name="aSpare" id="aSpare45" value="45"> 45 min</label>
+      </fieldset>
+      <p id="aMsg" class="err-msg" role="alert"></p>
+      <button class="btn primary" type="submit">Plan my journey</button>
+    </form>
+    <div id="apptSaved" class="card" hidden>
+      <h3 class="lbl">My plans</h3>
+      <ul id="apptList" class="near-list"></ul>
+    </div>
+  </section>
+
+  <!-- ROUND 2: TRAIN DETAILS -->
+  <section id="scrTrain" class="screen" hidden>
+    <h2 tabindex="-1" class="t-title">🚆 Train Details</h2>
+    <div id="trainBox" class="card"></div>
+    <button class="btn ghost back-light" type="button" data-tgo="scrAppt">← Back to the planner</button>
+  </section>
+
+  <!-- WELCOME -->
+  <section id="scrWelcome" class="screen" hidden>
+    <div class="card hero">
+      <p class="big">Plan your whole trip, step by step.</p>
+      <p>First, 6 quick questions about how you like to travel. Your answers stay on this phone.</p>
+      <button class="btn primary" id="startQuiz">Start the questions</button>
+    </div>
+  </section>
+
+  <!-- QUESTIONNAIRE (one question per screen) -->
+  <section id="scrQuiz" class="screen" hidden>
+    <p class="progress" id="qProgress">Question 1 of 6</p>
+    <div class="bar" aria-hidden="true"><span id="qBar"></span></div>
+    <fieldset class="card q">
+      <legend id="qTitle" tabindex="-1">How do you like to travel?</legend>
+      <p class="hint" id="qHint"></p>
+      <div class="opts" id="qOpts"></div>
+    </fieldset>
+    <div class="row">
+      <button class="btn ghost" id="qBack">Back</button>
+      <button class="btn primary" id="qNext" disabled>Next</button>
+    </div>
+  </section>
+
+  <!-- PROFILE SUMMARY -->
+  <section id="scrProfile" class="screen" hidden>
+    <div class="card">
+      <h2 tabindex="-1">Your travel profile</h2>
+      <ul class="profile" id="profileList"></ul>
+      <p class="hint">Saved on this phone only.</p>
+      <div class="row">
+        <button class="btn ghost" id="redoQuiz">Change answers</button>
+        <button class="btn primary" id="toPlan">Plan a trip</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN FORM -->
+  <section id="scrPlan" class="screen" hidden>
+    <form class="card" id="planForm" novalidate>
+      <h2 tabindex="-1">Where are you going?</h2>
+      <label for="from">From <span class="hint">(postcode or place)</span></label>
+      <input id="from" name="from" autocomplete="off" placeholder="e.g. LS1 4DY or Leeds" required>
+      <label for="to">To <span class="hint">(postcode or place)</span></label>
+      <input id="to" name="to" autocomplete="off" placeholder="e.g. YO1 7HH or York" required>
+      <button type="button" class="btn small ghost" id="swap">⇅ Swap</button>
+      <datalist id="stnList"></datalist>
+      <fieldset class="chips" id="stnBox" hidden>
+        <legend>Pick a station</legend>
+        <p class="hint">Or type a station name in From and To.</p>
+        <div class="stn" id="stnChips"></div>
+      </fieldset>
+
+      <fieldset class="chips">
+        <legend>How?</legend>
+        <div class="opts row4" id="modeChips"></div>
+      </fieldset>
+
+      <label for="date">Day</label>
+      <input id="date" type="date">
+
+      <div id="timeBox">
+        <fieldset class="chips" id="timeChips">
+          <legend>Time</legend>
+          <div class="opts row2">
+            <button type="button" class="opt" data-tm="leave" aria-pressed="true">Leave at</button>
+            <button type="button" class="opt" data-tm="arrive" aria-pressed="false">Arrive by</button>
+          </div>
+        </fieldset>
+        <label for="time" id="timeLabel">Leave at</label>
+        <input id="time" type="time">
+      </div>
+      <p class="hint" id="ptHint" hidden>Buses: you add the real time on the next screen.</p>
+
+      <p class="err" id="planErr" role="alert"></p>
+      <button class="btn primary" id="planBtn" type="submit">Plan my trip</button>
+      <p class="hint center" id="planWait" role="status" aria-live="polite"></p>
+    </form>
+    <div class="row">
+      <button class="btn ghost" id="seeProfile">My profile</button>
+      <button class="btn ghost" id="seeLast" hidden>Last plan</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="scrResult" class="screen" hidden>
+    <div class="card summary" id="summary"></div>
+
+    <div class="honest" id="honest">
+      <strong>Honesty note:</strong> this app does <em>not</em> know live train or bus times.
+      Anything marked <span class="tag">estimate</span> is a guess from distance.
+      Always check live times before you go.
+    </div>
+
+    <div id="warnings"></div>
+
+    <!-- Train/bus: live times + "I know my train time" -->
+    <div class="card" id="liveBox" hidden>
+      <h2 id="liveTitle">Check live times</h2>
+      <p id="liveIntro">Look up the real train on the live website. Then type the times here.</p>
+      <div class="links" id="liveLinks"></div>
+      <form id="knowForm" novalidate>
+        <fieldset class="chips">
+          <legend id="knowLegend">I know my train time</legend>
+          <label for="depT" id="depLabel">Train leaves at</label>
+          <input id="depT" type="time">
+          <label for="arrT" id="arrLabel">Train arrives at <span class="hint">(optional)</span></label>
+          <input id="arrT" type="time">
+        </fieldset>
+        <p class="err" id="knowErr" role="alert"></p>
+        <button class="btn primary" type="submit" id="knowBtn">Work out my times</button>
+      </form>
+      <details class="arriveby">
+        <summary>I need to arrive by a set time</summary>
+        <label for="needBy">Arrive by</label>
+        <input id="needBy" type="time">
+        <button class="btn ghost" type="button" id="needByBtn">Which train should I look for?</button>
+        <p id="needByOut" role="status" aria-live="polite"></p>
+      </details>
+    </div>
+
+    <h2 class="sec">Your trip, step by step</h2>
+    <ol class="legs" id="legs"></ol>
+
+    <div class="card" id="tipsBox" hidden>
+      <h2>Tips for you</h2>
+      <ul class="tips" id="tips"></ul>
+    </div>
+
+    <div class="row wrap noprint">
+      <button class="btn ghost" id="printBtn">🖨 Print</button>
+      <button class="btn ghost" id="shareBtn">📤 Share</button>
+      <button class="btn primary" id="newTrip">New trip</button>
+    </div>
+    <p class="hint center" id="shareOut" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<!-- ROUND 2: train tabs -->
+<nav class="t-tabs" id="tabs" aria-label="Trains" hidden>
+  <button class="tab" type="button" data-tab="home" data-tgo="scrHome"><span aria-hidden="true">🏠</span>Home</button>
+  <button class="tab" type="button" data-tab="station" data-tgo="scrStation"><span aria-hidden="true">🔍</span>Stations</button>
+  <button class="tab" type="button" data-tab="map" data-tgo="scrMap"><span aria-hidden="true">🗺</span>Live Map</button>
+  <button class="tab" type="button" data-tab="appt" data-tgo="scrAppt"><span aria-hidden="true">⏰</span>Planner</button>
+</nav>
+<div class="t-toast" id="tToast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+  Postcodes: <a href="https://postcodes.io">postcodes.io</a> (ONS / OS data).
+  Routes: <a href="https://routing.openstreetmap.de">FOSSGIS OSRM</a>.</p>
+  <p>Your answers and plans stay on this phone.</p>
+</footer>
+<script src="stations.js"></script>
+<script src="app.js"></script>
+<script src="trains.js"></script>
+</body>
+</html>

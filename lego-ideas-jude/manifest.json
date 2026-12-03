@@ -1,0 +1,15 @@
+{
+  "name": "Random Build Ideas",
+  "short_name": "Build Ideas",
+  "description": "Random building ideas for your LEGO bricks. Press Surprise me, then build. Not made by or linked to the LEGO Group.",
+  "start_url": ".",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf3",
+  "theme_color": "#ffd500",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

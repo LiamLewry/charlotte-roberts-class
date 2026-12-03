@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Find Your People 🌻</title>
+<meta name="description" content="Find Your People: a short 'what do you like doing?' quiz, a daily routine of small steps, friendly real places near you (with a link to their page and directions), a weekly check-in, and an acting corner.">
+<meta name="theme-color" content="#1b3a6b">
+<link rel="manifest" href="after-manifest.json">
+<link rel="icon" href="after-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="after-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find People">
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="after-v2.css">
+<script>try{var t=JSON.parse(localStorage.getItem("bridge-circles-r2")||"{}");document.documentElement.dataset.theme=t.theme||"blue";document.documentElement.dataset.font=t.font||"normal";}catch(e){document.documentElement.dataset.theme="blue";}</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<div class="flip-bar">
+  <a class="flip-btn" id="flipTop" href="/">← back to the original</a>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img src="after-icon-192.png" alt="">
+    <div><h1 class="app-name">Find Your People <span aria-hidden="true">🌻</span></h1><p class="after-tag">Friendly places, near you</p></div>
+  </div>
+  <button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog">Need help now?</button>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 0. QUESTIONNAIRE: first visit, or "Change my answers" -->
+  <section class="view" id="view-quiz" aria-labelledby="quizTitle" hidden>
+    <h2 id="quizTitle">Hello! What do you like doing? 🌈</h2>
+    <p class="muted">5 quick questions. There are no wrong answers. Your answers help us find friendly places that fit you. They stay on this phone only. No sign-up.</p>
+    <form id="quiz" class="quiz" novalidate>
+      <fieldset class="card q" aria-describedby="hobbyHint">
+        <legend><span class="q-num">1</span> What do you enjoy?</legend>
+        <p class="muted small" id="hobbyHint">Pick as many as you like.</p>
+        <div class="pick-chips" id="hobbyChips"></div>
+        <p class="err" id="hobbyErr" role="alert" hidden>Pick at least one thing you enjoy. Any one is fine.</p>
+      </fieldset>
+
+      <fieldset class="card q">
+        <legend><span class="q-num">2</span> Indoors or outdoors?</legend>
+        <div class="pick-row">
+          <label class="pick"><input type="radio" name="where" value="indoor"><span>🏠 Indoors</span></label>
+          <label class="pick"><input type="radio" name="where" value="outdoor"><span>🌳 Outdoors</span></label>
+          <label class="pick"><input type="radio" name="where" value="both" checked><span>🔁 Both</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card q">
+        <legend><span class="q-num">3</span> On your own, or with others?</legend>
+        <div class="pick-row">
+          <label class="pick"><input type="radio" name="company" value="alone"><span>🙂 On my own</span></label>
+          <label class="pick"><input type="radio" name="company" value="one"><span>👋 With 1 or 2 people</span></label>
+          <label class="pick"><input type="radio" name="company" value="group" checked><span>⭕ A small group</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card q">
+        <legend><span class="q-num">4</span> Your best days and times</legend>
+        <p class="muted small">Pick any. Skip if you are not sure.</p>
+        <div class="pick-chips" id="dayChips"></div>
+        <div class="pick-chips times" id="timeChips"></div>
+        <label class="field-label" for="wake">What time would you like to get up?</label>
+        <select id="wake" name="wake"></select>
+      </fieldset>
+
+      <fieldset class="card q">
+        <legend><span class="q-num">5</span> How social do you feel today?</legend>
+        <p class="muted small">1 = I want to keep to myself. 5 = I'm up for meeting people.</p>
+        <div class="scale" id="quizSocial"></div>
+      </fieldset>
+
+      <div class="row">
+        <button class="btn primary" type="submit" id="quizSave">Save my answers</button>
+        <button class="btn" type="button" id="quizCancel" hidden>Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 1. TODAY: routine -->
+  <section class="view" id="view-today" aria-labelledby="todayTitle" hidden>
+    <h2 id="todayTitle">Today's small steps ☀️</h2>
+    <p class="muted">Lovely to see you! 4 small steps, made from your answers. Do what you can. Every step counts.</p>
+
+    <div class="card">
+      <h3 id="socialTitle">How social do you feel today?</h3>
+      <div class="scale" id="todaySocial" role="radiogroup" aria-labelledby="socialTitle"></div>
+      <p class="muted small" id="socialNote"></p>
+    </div>
+
+    <div class="card routine" aria-labelledby="routineTitle">
+      <h3 id="routineTitle">My routine</h3>
+      <ul class="steps" id="routine"></ul>
+      <p class="done-msg" id="routineMsg" aria-live="polite"></p>
+    </div>
+
+    <div class="card soft" id="weekThing" hidden>
+      <h3>Your small thing for this week</h3>
+      <p id="weekThingText"></p>
+    </div>
+
+    <div class="next-up">
+      <button class="go-card" type="button" data-go="places"><span aria-hidden="true">📍</span><span><strong>Friendly places near me</strong><span class="small muted">Real places that fit what you like</span></span><span aria-hidden="true" class="arrow">→</span></button>
+      <button class="go-card" type="button" data-go="checkin"><span aria-hidden="true">📈</span><span><strong>Weekly check-in</strong><span class="small muted" id="checkinMini">3 quick questions</span></span><span aria-hidden="true" class="arrow">→</span></button>
+      <button class="go-card" type="button" data-go="acting"><span aria-hidden="true">🎭</span><span><strong>Acting corner</strong><span class="small muted" id="actingMini">13 easy steps</span></span><span aria-hidden="true" class="arrow">→</span></button>
+    </div>
+
+    <button class="big-action green" type="button" data-go="talk" id="todayTalk"><span aria-hidden="true">💬</span> Talk to someone</button>
+
+
+    <div class="card soft">
+      <h3>Your answers</h3>
+      <p id="answersSummary"></p>
+      <button class="btn" type="button" id="redoQuiz">Change my answers</button>
+    </div>
+  </section>
+
+  <!-- 2. PLACES: real, from OpenStreetMap -->
+  <section class="view" id="view-places" aria-labelledby="placesTitle" hidden>
+    <h2 id="placesTitle">Friendly places near me 📍</h2>
+    <p class="muted" id="placesIntro">Real places near you that fit what you like. No sign-up. Just go along, or ask about groups when you are there.</p>
+
+    <div class="card">
+      <button class="btn primary wide" type="button" id="useLocation">📍 Use my location</button>
+      <form class="pc-form" id="pcForm" novalidate>
+        <label class="field-label" for="postcode">Or type a postcode</label>
+        <div class="pc-row">
+          <input id="postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="e.g. AB1 2CD">
+          <button class="btn" type="submit" id="pcGo">Search</button>
+        </div>
+      </form>
+      <label class="field-label" for="radius">How far?</label>
+      <select id="radius">
+        <option value="1609">1 mile</option>
+        <option value="3219" selected>2 miles</option>
+        <option value="8047">5 miles</option>
+      </select>
+      <p class="muted small">Your rough location (or postcode) is only used to find places. It goes to OpenStreetMap (and postcodes.io for a postcode). It is not saved.</p>
+    </div>
+
+    <p class="osm-note"><strong>From OpenStreetMap</strong> - hours/details may be out of date, check before you go.</p>
+    <div class="status" id="placesStatus" role="status" aria-live="polite"></div>
+    <ul class="places" id="placeList" aria-label="Places found"></ul>
+
+    <div class="card people" id="peopleCard" aria-labelledby="peopleTitle">
+      <h3 id="peopleTitle">Find real people 🧑‍🤝‍🧑</h3>
+      <p class="muted small">These buttons open <strong>Facebook</strong> or <strong>Meetup</strong> in a new tab, with a search already filled in. They are not part of this app. Facebook may ask you to sign in. Meetup may ask you to join. If you are under 18, ask a trusted adult first, and never share your address.</p>
+      <p class="muted small" id="peopleWhere"></p>
+      <ul class="people-list" id="peopleList" aria-label="Find people who like the same things"></ul>
+    </div>
+
+    <div class="card plan">
+      <h3>My places</h3>
+      <ul class="plan-list" id="savedList"></ul>
+      <p class="muted" id="savedEmpty">Nothing saved yet. Tap "Save" on a place you might like to try. 💛</p>
+    </div>
+
+    <div class="card soft">
+      <h3>Staying safe</h3>
+      <ul class="bullets">
+        <li>Go to public places in the daytime first.</li>
+        <li>Tell someone you trust where you are going.</li>
+        <li>Never share your address or phone number with people you just met.</li>
+      </ul>
+    </div>
+    <p class="muted small">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
+  </section>
+
+  <!-- 3. WEEKLY CHECK-IN -->
+  <section class="view" id="view-checkin" aria-labelledby="checkinTitle" hidden>
+    <h2 id="checkinTitle">Weekly check-in 🌱</h2>
+    <p class="muted" id="checkinIntro">Once a week. 3 kind questions. Saved on this phone with the date.</p>
+
+    <form class="card" id="checkinForm" novalidate>
+      <fieldset class="q">
+        <legend>How connected did you feel this week?</legend>
+        <p class="muted small">1 = very on my own. 5 = really connected.</p>
+        <div class="scale" id="connScale"></div>
+        <p class="err" id="connErr" role="alert" hidden>Pick a number from 1 to 5. Any answer is okay.</p>
+      </fieldset>
+      <label class="field-label" for="wentWell">What went well? <span class="muted">(even a small thing)</span></label>
+      <textarea id="wentWell" rows="3" maxlength="300"></textarea>
+      <label class="field-label" for="nextThing">One small thing for next week</label>
+      <input id="nextThing" type="text" maxlength="140" autocomplete="off">
+      <div class="pick-chips" id="nextIdeas" aria-label="Ideas for next week"></div>
+      <button class="btn primary wide" type="submit" id="checkinSave">Save this week</button>
+    </form>
+
+    <div class="card done-card" id="checkinDone" hidden>
+      <p class="encourage" id="encourage" aria-live="polite"></p>
+      <button class="btn" type="button" id="checkinEdit">Change this week's answers</button>
+    </div>
+
+    <div class="card" id="progressCard">
+      <h3 id="chartTitle">How connected you felt</h3>
+      <div id="chart"></div>
+      <p class="muted small" id="chartText"></p>
+      <details class="table-view" id="chartTable">
+        <summary>Show as a list</summary>
+        <ul id="historyList"></ul>
+      </details>
+    </div>
+    <div class="help-nudge" id="checkinHelp" hidden>
+      <p>Low weeks happen. If it feels like too much, real people can help right now.</p>
+      <button class="btn help-outline" type="button" data-open-help>Open Need help now</button>
+    </div>
+  </section>
+
+  <!-- 4. ACTING (kept from the student's sheet: 13-step guide, daily nudge, practise lines) -->
+  <section class="view" id="view-acting" aria-labelledby="actingTitle" hidden>
+    <h2 id="actingTitle">Acting corner 🎭</h2>
+    <p class="muted">Acting is a fun way to meet people and feel braver. Go at your own pace.</p>
+
+    <div class="card" aria-labelledby="actNudgeH">
+      <h3 id="actNudgeH">Today's acting nudge</h3>
+      <p class="nudge-text" id="actNudgeText"></p>
+      <div class="row" id="actNudgeBtns">
+        <button class="btn primary" type="button" id="actDone">✓ I did it</button>
+        <button class="btn" type="button" id="actSwap">Show me a different one</button>
+      </div>
+      <p class="done-msg" id="actNudgeDone" hidden>Brilliant. Every bit of practice counts. <button class="link-btn" type="button" id="actUndo">Oops, not done yet</button></p>
+    </div>
+
+    <div class="card" aria-labelledby="guideTitle">
+      <h3 id="guideTitle">The full guide to acting</h3>
+      <div class="progress-wrap">
+        <label for="actProgress" id="actCount">0 of 13 steps tried</label>
+        <progress id="actProgress" max="13" value="0"></progress>
+      </div>
+      <p class="muted small">Tap a step to open it. Tick it when you've tried it.</p>
+      <div class="guide" id="guide"></div>
+      <button class="btn wide" type="button" data-go="places" id="actPlaces">📍 Find drama and arts places near me</button>
+      <p class="muted small">General beginner tips. Not advice from a drama school or agent.</p>
+    </div>
+
+    <div class="card" id="practice" aria-labelledby="pracTitle" aria-live="polite">
+      <h3 id="pracTitle">Practise lines</h3>
+      <div id="pracBody"></div>
+    </div>
+  </section>
+
+  <!-- ROUND 2 (11 Nov): Talk to Someone -->
+  <section class="view" id="view-talk" aria-labelledby="talkTitle" hidden>
+    <h2 id="talkTitle">Talk to someone 💬</h2>
+    <p class="muted">No judging. Talk about how you feel.</p>
+    <div class="stack" id="talkHome">
+      <button class="big-action" type="button" id="callSupport"><span aria-hidden="true">📞</span> Call Support</button>
+      <div class="card">
+        <h3>Text a helper</h3>
+        <p><span class="demo-pill">DEMO</span></p>
+        <p class="muted small">These helpers are pretend.</p>
+        <p class="muted small">In a real app they would be trained people.</p>
+        <ul class="helper-list" id="helperList"></ul>
+      </div>
+      <div class="card">
+        <h3>Real support services</h3>
+        <ul class="lines">
+          <li><a class="link" href="https://www.themix.org.uk/" target="_blank" rel="noopener noreferrer"><strong>The Mix</strong></a><span class="small muted">Under 25s. Chat, phone or email.</span></li>
+          <li><a class="link" href="https://marmaladetrust.org/" target="_blank" rel="noopener noreferrer"><strong>Marmalade Trust</strong></a><span class="small muted">A loneliness charity.</span></li>
+          <li><a class="link" href="https://www.campaigntoendloneliness.org/feeling-lonely/" target="_blank" rel="noopener noreferrer"><strong>Campaign to End Loneliness</strong></a><span class="small muted">Simple ideas and advice.</span></li>
+          <li><a class="link" href="tel:08001111"><strong>Childline: 0800 1111</strong></a><span class="small muted">Free. Under 19.</span></li>
+          <li><a class="link" href="tel:116123"><strong>Samaritans: 116 123</strong></a><span class="small muted">Free. Any time.</span></li>
+        </ul>
+      </div>
+      <button class="big-action report" type="button" data-report><span aria-hidden="true">🚩</span> Report a Problem</button>
+    </div>
+    <div class="card stack" id="chatBox" hidden>
+      <div class="sheet-head"><h3 id="chatWith">Chat</h3><button class="btn" type="button" id="chatBack">← Back</button></div>
+      <p><span class="demo-pill">DEMO: pretend helper</span></p>
+      <div class="chat" id="chatLog" aria-live="polite" aria-label="Messages"></div>
+      <div class="quick" id="chatQuick" aria-label="Quick messages"></div>
+      <form class="chat-form" id="chatForm" novalidate>
+        <label class="sr" for="chatInput">Type a message</label>
+        <input id="chatInput" type="text" maxlength="200" autocomplete="off" placeholder="Type a message">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+      <p class="muted small">Never share your address, school or phone number.</p>
+    </div>
+  </section>
+
+  <!-- ROUND 2: Feelings -->
+  <section class="view" id="view-feelings" aria-labelledby="feelTitle" hidden>
+    <h2 id="feelTitle">How do you feel? 💭</h2>
+    <p class="muted">Tap one. All feelings are okay.</p>
+    <div class="big-grid" id="feelGrid" role="group" aria-label="Feelings"></div>
+    <div class="card" id="feelCard" hidden aria-live="polite">
+      <h3 id="feelHead"></h3>
+      <ul class="feel-tips" id="feelTips"></ul>
+      <button class="big-action green" type="button" data-go="talk" id="feelTalk" hidden><span aria-hidden="true">💬</span> Talk to someone</button>
+    </div>
+    <div class="card">
+      <h3>My feelings this week</h3>
+      <ul class="feel-log" id="feelLog"></ul>
+      <p class="muted" id="feelEmpty">Nothing yet. Tap a feeling above.</p>
+    </div>
+  </section>
+
+  <!-- ROUND 2: Settings -->
+  <section class="view" id="view-settings" aria-labelledby="setTitle" hidden>
+    <h2 id="setTitle">Settings ⚙️</h2>
+    <div class="card">
+      <h3 id="themeH">Change Theme</h3>
+      <div class="choice-row" role="group" aria-labelledby="themeH">
+        <button class="big-tile" type="button" data-theme-pick="blue"><span class="swatch sw-blue" aria-hidden="true"></span>Blue &amp; Green</button>
+        <button class="big-tile" type="button" data-theme-pick="pink"><span class="swatch sw-pink" aria-hidden="true"></span>Pink</button>
+        <button class="big-tile" type="button" data-theme-pick="galaxy"><span class="swatch sw-galaxy" aria-hidden="true"></span>Galaxy</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="fontH">Font</h3>
+      <div class="choice-row two" role="group" aria-labelledby="fontH">
+        <button class="big-tile" type="button" data-font-pick="normal">Normal</button>
+        <button class="big-tile comic-sample" type="button" data-font-pick="comic">Comic Sans</button>
+      </div>
+    </div>
+    <div class="stack">
+      <button class="big-action outline" type="button" data-go="safety"><span aria-hidden="true">🛡️</span> Safety &amp; privacy</button>
+      <button class="big-action outline" type="button" data-go="checkin"><span aria-hidden="true">📈</span> Weekly check-in</button>
+      <button class="big-action report" type="button" data-report><span aria-hidden="true">🚩</span> Report a Problem</button>
+    </div>
+  </section>
+
+  <!-- ROUND 2: Safety -->
+  <section class="view" id="view-safety" aria-labelledby="safeTitle" hidden>
+    <h2 id="safeTitle">Safety &amp; privacy 🛡️</h2>
+    <div class="card">
+      <h3>Your privacy</h3>
+      <ul class="lines">
+        <li>No sign-up.</li>
+        <li>Everything stays on this phone.</li>
+        <li>Nothing is sent to anyone.</li>
+        <li>"Start again" wipes it all.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Staying safe</h3>
+      <ul class="lines">
+        <li>The helpers in this demo are pretend.</li>
+        <li>Never share your address.</li>
+        <li>Never share your school or phone number.</li>
+        <li>Never meet someone from an app alone.</li>
+        <li>Children never chat alone with adults here.</li>
+        <li>Something feels wrong? Tell a trusted adult.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Urgent help</h3>
+      <ul class="lines">
+        <li>In danger now? Call <a class="link" href="tel:999"><strong>999</strong></a>.</li>
+        <li>Under 19? Childline: <a class="link" href="tel:08001111"><strong>0800 1111</strong></a>.</li>
+        <li>Any age, any time? Samaritans: <a class="link" href="tel:116123"><strong>116 123</strong></a>.</li>
+      </ul>
+    </div>
+    <button class="big-action report" type="button" data-report><span aria-hidden="true">🚩</span> Report a Problem</button>
+  </section>
+
+  <p class="muted small demo-note">No AI chat. No sign-up.<br>Saved on this phone only.<br>Places come live from OpenStreetMap.<br><button class="link-btn" id="resetBtn" type="button">Start again</button></p>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Main" hidden>
+  <button class="tab" type="button" data-tab="today"><span aria-hidden="true">🏠</span>Home</button>
+  <button class="tab" type="button" data-tab="talk"><span aria-hidden="true">💬</span>Talk</button>
+  <button class="tab" type="button" data-tab="feelings"><span aria-hidden="true">💭</span>Feelings</button>
+  <button class="tab" type="button" data-tab="acting"><span aria-hidden="true">🎭</span>Acting</button>
+  <button class="tab" type="button" data-tab="places"><span aria-hidden="true">📍</span>Places</button>
+  <button class="tab" type="button" data-tab="settings"><span aria-hidden="true">⚙️</span>Settings</button>
+</nav>
+
+<!-- Need help now? (same real numbers as the BEFORE version) -->
+<dialog id="helpSheet" aria-labelledby="helpTitle">
+  <div class="sheet-head"><h2 id="helpTitle">Need help now?</h2><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="muted">You are not on your own. These are real people, free to call.</p>
+  <a class="call" href="tel:08001111"><span aria-hidden="true">📞</span><span><strong>Childline</strong><span class="small muted">Free. For anyone under 19.</span></span><span class="num">0800 1111</span></a>
+  <a class="call" href="tel:116123"><span aria-hidden="true">📞</span><span><strong>Samaritans</strong><span class="small muted">Free. Any time, day or night.</span></span><span class="num">116 123</span></a>
+  <a class="call urgent" href="tel:999"><span aria-hidden="true">🚨</span><span><strong>Emergency</strong><span class="small muted">If you or someone is in danger right now.</span></span><span class="num">999</span></a>
+  <p class="small muted">More support: <a class="link" href="https://www.themix.org.uk/" target="_blank" rel="noopener noreferrer">The Mix</a> (under 25s) · <a class="link" href="https://marmaladetrust.org/" target="_blank" rel="noopener noreferrer">Marmalade Trust</a> · <a class="link" href="https://www.campaigntoendloneliness.org/feeling-lonely/" target="_blank" rel="noopener noreferrer">Campaign to End Loneliness tips</a></p>
+  <div class="card soft">
+    <h3>Tell a trusted adult</h3>
+    <p>A parent, carer, teacher, youth worker or doctor. You can say: "I'm not feeling okay. Can we talk?"</p>
+  </div>
+</dialog>
+
+<!-- ROUND 2: Report a Problem -->
+<dialog id="reportSheet" aria-labelledby="repTitle">
+  <div class="sheet-head"><h2 id="repTitle">Report a Problem 🚩</h2><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <form id="reportForm" class="stack" novalidate>
+    <fieldset class="report-opts">
+      <legend class="sr">What happened?</legend>
+      <label><input type="radio" name="rtype" value="upset" checked> Something upset me</label>
+      <label><input type="radio" name="rtype" value="unsafe"> Someone made me feel unsafe</label>
+      <label><input type="radio" name="rtype" value="broken"> Something is not working</label>
+      <label><input type="radio" name="rtype" value="other"> Something else</label>
+    </fieldset>
+    <label class="field-label" for="reportText">Tell us more (you can skip this)</label>
+    <textarea id="reportText" rows="3" maxlength="400"></textarea>
+    <button class="big-action" type="submit">Send report</button>
+    <p class="muted small">Demo: saved on this phone only.</p>
+    <p class="muted small">In a real app, a safety team would read it.</p>
+  </form>
+  <div id="reportDone" class="stack" hidden>
+    <p class="encourage">Thank you for telling us. 💛</p>
+    <p id="reportUnsafe" hidden>Please tell a trusted adult too.<br>In danger now? Call 999.</p>
+    <button class="big-action outline" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="after.js"></script>
+<script src="after-v2.js"></script>
+</body>
+</html>

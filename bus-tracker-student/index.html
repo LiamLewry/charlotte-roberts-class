@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus Tracker</title>
+<meta name="theme-color" content="#0b7a3e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="first.css">
+<link rel="stylesheet" href="prompt.css">
+</head>
+<body>
+<main class="first">
+  <p class="tag">What the first prompt made</p>
+  <h1>Bus Tracker</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="tt">Timetable</button>
+    <button role="tab" aria-selected="false" data-t="live">Live tracks</button>
+    <button role="tab" aria-selected="false" data-t="map">Map</button>
+  </div>
+  <div id="tt" class="panel">
+    <p>Bus 1. Worthing 9:00. Brighton 9:40.</p>
+    <p>Bus 2. Bognor 10:15. Chichester 10:45.</p>
+    <p class="warn">⚠ These times are made up.</p>
+    <p class="warn">The prompt never said "do not invent times".</p>
+  </div>
+  <div id="live" class="panel" hidden>
+    <p>Bus 1 is 3 minutes away.</p>
+    <p class="warn">⚠ Made up. There is no live data.</p>
+  </div>
+  <div id="map" class="panel" hidden>
+    <p>Map coming soon.</p>
+  </div>
+  <p class="small">Small text. No help. No journey planner.</p>
+</main>
+
+<section class="idea" aria-labelledby="hIdea">
+  <h2 id="hIdea">If you had put this in your prompt, you would get this</h2>
+
+  <h3 class="idea-label">Your words</h3>
+  <ul class="lines yours">
+    <li>"To tack the Bus's. stagecoach buses"</li>
+    <li>"Timetable. Live tracks. Mapping of buses."</li>
+    <li>"The app is to help people access buses and what buses they need to catch."</li>
+    <li>"All of the buses in Worthing, Chichester, Littlehampton, Bognor, Brighton, Shoreham and Lancing."</li>
+    <li>"Stagecoach colours – Green, orange and blue."</li>
+    <li>"Different tabs for each different tabs"</li>
+  </ul>
+
+  <h3 class="idea-label">A better prompt</h3>
+  <ul class="lines better">
+    <li>You are a friendly app developer.</li>
+    <li>Build a simple bus tracker and journey planner.</li>
+    <li>Help people find the right bus.</li>
+    <li>For people travelling in Worthing, Chichester, Littlehampton, Bognor, Brighton, Shoreham and Lancing.</li>
+    <li>Include Stagecoach buses where information is available.</li>
+    <li>Four pages: Home, Timetables, Live Map and Plan My Journey.</li>
+    <li>Show bus timetables.</li>
+    <li>Help users choose a bus for their journey.</li>
+    <li>Show live buses on a map when a real data service is connected.</li>
+    <li>Large buttons, clear tabs and easy directions.</li>
+    <li>Green, orange and blue, with big text.</li>
+    <li>Works on phones, tablets and computers.</li>
+    <li>Example journeys, clearly marked as examples.</li>
+    <li>Do not invent live bus locations or arrival times.</li>
+    <li>If live data is missing, say so and show a sample map.</li>
+    <li>Explain what each page and button does.</li>
+  </ul>
+
+  <a class="go" href="after">See the upgraded version →</a>
+</section>
+<script>
+document.querySelectorAll("[role=tab]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== b.dataset.t));
+}));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Walk and Talk</title>
+<meta name="description" content="Find a friendly walk, join in, and keep a log of your walks. Safety first.">
+<meta name="theme-color" content="#1d6b41">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Walk&amp;Talk">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🚶</span>
+    <h1>Walk and Talk</h1>
+  </div>
+  <p class="demo-pill">Demo · this phone only</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ FIND WALKS ============ -->
+  <section id="screen-find" class="screen" aria-labelledby="h-find">
+    <h2 id="h-find">Find a walk</h2>
+    <p class="note demo-note">These walks are <strong>made-up examples</strong>. This demo keeps everything on this one phone. A real shared version needs a server where a teacher checks everything.</p>
+
+    <fieldset class="filters">
+      <legend>Show me</legend>
+      <div class="filter-row" role="group" aria-label="Pace">
+        <span class="filter-label" aria-hidden="true">Pace</span>
+        <button type="button" class="chip" data-filter="pace" data-value="any" aria-pressed="true">Any</button>
+        <button type="button" class="chip" data-filter="pace" data-value="slow" aria-pressed="false">Slow</button>
+        <button type="button" class="chip" data-filter="pace" data-value="medium" aria-pressed="false">Medium</button>
+        <button type="button" class="chip" data-filter="pace" data-value="brisk" aria-pressed="false">Brisk</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Walk style">
+        <span class="filter-label" aria-hidden="true">Style</span>
+        <button type="button" class="chip" data-filter="vibe" data-value="any" aria-pressed="true">Any</button>
+        <button type="button" class="chip" data-filter="vibe" data-value="chatty" aria-pressed="false">💬 Chatty</button>
+        <button type="button" class="chip" data-filter="vibe" data-value="quiet" aria-pressed="false">🤫 Quiet</button>
+      </div>
+      <label class="check"><input type="checkbox" id="onlySpace"> Only walks with spaces</label>
+      <label class="check"><input type="checkbox" id="onlyMine"> Only walks I'm going to</label>
+    </fieldset>
+
+    <p id="findCount" class="count" aria-live="polite"></p>
+    <ul id="walkList" class="walk-list"></ul>
+    <div id="findEmpty" class="empty" hidden>
+      <p class="empty-icon" aria-hidden="true">🌳</p>
+      <p><strong>No walks match.</strong></p>
+      <p>Try "Any" on the filters, or host your own walk.</p>
+      <button type="button" class="btn secondary" id="clearFilters">Clear filters</button>
+    </div>
+    <p id="hiddenBar" class="hidden-bar" hidden>
+      <span id="hiddenText"></span>
+      <button type="button" class="btn small ghost" id="showHidden">Show hidden walks</button>
+    </p>
+  </section>
+
+  <!-- ============ HOST A WALK ============ -->
+  <section id="screen-host" class="screen" aria-labelledby="h-host" hidden>
+    <h2 id="h-host">Host a walk</h2>
+    <div class="note warn" role="note">
+      <strong>Public places only.</strong> Meet at a busy, public spot in the daytime. Never put a home address, phone number or email.
+    </div>
+
+    <form id="hostForm" novalidate>
+      <div class="field">
+        <label for="fNick">Your nickname</label>
+        <p class="hint" id="fNickHint">Not your real full name. Example: Sunny Steps</p>
+        <input id="fNick" name="nick" maxlength="20" autocomplete="off" aria-describedby="fNickHint fNickErr">
+        <p class="err" id="fNickErr"></p>
+      </div>
+
+      <div class="field">
+        <label for="fTitle">Walk name</label>
+        <p class="hint" id="fTitleHint">Example: Park loop</p>
+        <input id="fTitle" name="title" maxlength="40" autocomplete="off" aria-describedby="fTitleHint fTitleErr">
+        <p class="err" id="fTitleErr"></p>
+      </div>
+
+      <div class="field">
+        <label for="fType">Meeting point</label>
+        <p class="hint" id="fTypeHint">Pick a public place from the list.</p>
+        <select id="fType" name="type" aria-describedby="fTypeHint fTypeErr">
+          <option value="">Choose one…</option>
+        </select>
+        <p class="err" id="fTypeErr"></p>
+      </div>
+
+      <div class="field">
+        <label for="fPlace">Name of the place</label>
+        <p class="hint" id="fPlaceHint">Example: Riverside Park café. <strong>No home addresses.</strong></p>
+        <input id="fPlace" name="place" maxlength="40" autocomplete="off" aria-describedby="fPlaceHint fPlaceErr">
+        <p class="err" id="fPlaceErr"></p>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="fDate">Day</label>
+          <input id="fDate" name="date" type="date" aria-describedby="fDateErr">
+          <p class="err" id="fDateErr"></p>
+        </div>
+        <div class="field">
+          <label for="fTime">Start time</label>
+          <input id="fTime" name="time" type="time" step="900" aria-describedby="fTimeHint fTimeErr">
+          <p class="hint" id="fTimeHint">Daytime: 7am to 7pm</p>
+          <p class="err" id="fTimeErr"></p>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Pace</legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="pace" value="slow" checked> Slow</label>
+          <label class="radio"><input type="radio" name="pace" value="medium"> Medium</label>
+          <label class="radio"><input type="radio" name="pace" value="brisk"> Brisk</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Walk style</legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="vibe" value="chatty" checked> 💬 Chatty</label>
+          <label class="radio"><input type="radio" name="vibe" value="quiet"> 🤫 Quiet</label>
+        </div>
+      </fieldset>
+
+      <div class="three">
+        <div class="field">
+          <label for="fKm">Distance (km)</label>
+          <input id="fKm" name="km" type="number" inputmode="decimal" min="0.5" max="20" step="0.5" value="2" aria-describedby="fKmErr">
+          <p class="err" id="fKmErr"></p>
+        </div>
+        <div class="field">
+          <label for="fMins">Minutes</label>
+          <input id="fMins" name="mins" type="number" inputmode="numeric" min="10" max="240" step="5" value="40" aria-describedby="fMinsErr">
+          <p class="err" id="fMinsErr"></p>
+        </div>
+        <div class="field">
+          <label for="fSpaces">Spaces</label>
+          <input id="fSpaces" name="spaces" type="number" inputmode="numeric" min="2" max="12" step="1" value="6" aria-describedby="fSpacesErr">
+          <p class="err" id="fSpacesErr"></p>
+        </div>
+      </div>
+
+      <p class="err form-err" id="hostErr" role="alert"></p>
+      <button type="submit" class="btn primary wide">Put my walk on the list</button>
+    </form>
+  </section>
+
+  <!-- ============ MY WALK LOG ============ -->
+  <section id="screen-log" class="screen" aria-labelledby="h-log" hidden>
+    <h2 id="h-log">My walk log</h2>
+
+    <div class="tiles">
+      <div class="tile"><p class="tile-n" id="tWeek">0</p><p class="tile-l">km this week</p></div>
+      <div class="tile"><p class="tile-n" id="tStreak">0</p><p class="tile-l">day streak</p></div>
+      <div class="tile"><p class="tile-n" id="tSteps">0</p><p class="tile-l">steps this week (about)</p></div>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Last 7 days</h3>
+      <div id="chart"></div>
+    </div>
+
+    <h3 class="sub">Add a walk</h3>
+    <p class="hint">No GPS. Nothing tracks where you go. You just type it in.</p>
+    <form id="logForm" class="card" novalidate>
+      <div class="three">
+        <div class="field">
+          <label for="lDate">Day</label>
+          <input id="lDate" type="date" aria-describedby="lDateErr">
+          <p class="err" id="lDateErr"></p>
+        </div>
+        <div class="field">
+          <label for="lKm">Distance (km)</label>
+          <input id="lKm" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" aria-describedby="lKmErr">
+          <p class="err" id="lKmErr"></p>
+        </div>
+        <div class="field">
+          <label for="lMins">Minutes</label>
+          <input id="lMins" type="number" inputmode="numeric" min="1" max="600" step="1" aria-describedby="lMinsErr">
+          <p class="err" id="lMinsErr"></p>
+        </div>
+      </div>
+      <p class="hint" id="stepGuess" aria-live="polite"></p>
+      <button type="submit" class="btn primary wide">Save walk</button>
+    </form>
+
+    <h3 class="sub">My walks</h3>
+    <div id="logEmpty" class="empty">
+      <p class="empty-icon" aria-hidden="true">👟</p>
+      <p><strong>No walks logged yet.</strong></p>
+      <p>Add one above, or join a walk and log it after.</p>
+    </div>
+    <ul id="logList" class="log-list"></ul>
+  </section>
+
+  <!-- ============ SAFETY ============ -->
+  <section id="screen-safety" class="screen" aria-labelledby="h-safety" hidden>
+    <h2 id="h-safety">Stay safe</h2>
+    <ul class="tips">
+      <li><span aria-hidden="true">👥</span><div><strong>Walk in a group.</strong> Not alone with someone you just met.</div></li>
+      <li><span aria-hidden="true">📣</span><div><strong>Tell someone.</strong> Tell a family member, carer or friend where you are going and when you will be back.</div></li>
+      <li><span aria-hidden="true">🏛️</span><div><strong>Public places.</strong> Meet at a busy public spot. Never at a home.</div></li>
+      <li><span aria-hidden="true">☀️</span><div><strong>Daytime only.</strong> Walk when it is light.</div></li>
+      <li><span aria-hidden="true">🔒</span><div><strong>Keep your details private.</strong> No phone number, email, address or school name.</div></li>
+      <li><span aria-hidden="true">🚪</span><div><strong>You can leave any time.</strong> If you feel unsure, go home. That is OK.</div></li>
+    </ul>
+
+    <div class="card">
+      <h3>How this app helps</h3>
+      <ul class="plain">
+        <li>Nicknames only. No real names.</li>
+        <li>No typing messages to people. Only friendly buttons like "See you there".</li>
+        <li>Phone numbers, emails, postcodes and addresses are blocked.</li>
+        <li>Every walk has a <strong>Report</strong> button and a <strong>Hide</strong> button.</li>
+      </ul>
+    </div>
+
+    <div class="card honest">
+      <h3>About this demo</h3>
+      <p>Right now this app only works on <strong>this one phone</strong>. Nobody else can see your walks. The example walks are made up.</p>
+      <p>A real shared version needs a server that a teacher or Liam checks (we call this <em>moderated</em>). Reports would go to them to look at.</p>
+    </div>
+
+    <div class="card">
+      <h3>My reports</h3>
+      <p id="reportsEmpty" class="hint">You have not reported anything.</p>
+      <ul id="reportList" class="plain"></ul>
+    </div>
+
+    <button type="button" class="btn ghost wide" id="resetBtn">Start the demo again</button>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <a href="#find" class="tab" data-tab="find"><span aria-hidden="true">🔎</span>Find</a>
+  <a href="#host" class="tab" data-tab="host"><span aria-hidden="true">➕</span>Host</a>
+  <a href="#log" class="tab" data-tab="log"><span aria-hidden="true">📈</span>My log</a>
+  <a href="#safety" class="tab" data-tab="safety"><span aria-hidden="true">🛟</span>Safety</a>
+</nav>
+
+<!-- Report dialog -->
+<dialog id="reportDlg" aria-labelledby="rTitle">
+  <form method="dialog" id="reportForm">
+    <h2 id="rTitle">Report this walk</h2>
+    <p id="rWalk" class="hint"></p>
+    <fieldset class="field">
+      <legend>What is wrong?</legend>
+      <div class="radios stack">
+        <label class="radio"><input type="radio" name="reason" value="Feels unsafe"> It feels unsafe</label>
+        <label class="radio"><input type="radio" name="reason" value="Not a public place"> Not a public place</label>
+        <label class="radio"><input type="radio" name="reason" value="Shares contact details"> It shares contact details</label>
+        <label class="radio"><input type="radio" name="reason" value="Unkind or rude"> It is unkind or rude</label>
+        <label class="radio"><input type="radio" name="reason" value="Something else"> Something else</label>
+      </div>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="rHide" checked> Hide this walk from my list too</label>
+    <p class="note">In this demo the report stays on this phone. In a shared version, Liam or a teacher would read it and check the walk.</p>
+    <p class="err" id="rErr" role="alert"></p>
+    <div class="dlg-btns">
+      <button type="button" class="btn ghost" id="rCancel">Cancel</button>
+      <button type="submit" class="btn danger" id="rSend" value="send">Send report</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="confirmDlg" aria-labelledby="cTitle">
+  <form method="dialog">
+    <h2 id="cTitle">Are you sure?</h2>
+    <p id="cText"></p>
+    <div class="dlg-btns">
+      <button type="submit" class="btn ghost" value="no">No, go back</button>
+      <button type="submit" class="btn danger" value="yes" id="cYes">Yes</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

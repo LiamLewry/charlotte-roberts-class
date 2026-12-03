@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christmas Gift Ideas</title>
+<meta name="description" content="Christmas gift ideas for family and friends. Find them in Sports Direct and send a list link.">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gift Ideas">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="icon.svg" alt="" width="52" height="52">
+    <h1>Christmas Gift Ideas</h1>
+  </div>
+  <p class="tag">Gift ideas for family and friends. Find them in Sports Direct.</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ IDEAS ============ -->
+  <section id="view-ideas" class="view" aria-labelledby="ideasTitle">
+    <h2 id="ideasTitle" class="sr-only">Gift ideas</h2>
+
+    <div class="step">
+      <h3 class="step-title"><span class="num" aria-hidden="true">1</span> Who is it for?</h3>
+      <div class="chips" id="whoChips" role="group" aria-label="Who is the gift for"></div>
+      <details class="own" id="ownBox">
+        <summary>+ Add someone else</summary>
+        <form id="ownForm" class="own-form" novalidate>
+          <label for="ownLabel">Who is it for? Use a short label, like "Best friend".</label>
+          <div class="row">
+            <input id="ownLabel" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Best friend">
+            <button class="btn" type="submit">Add</button>
+          </div>
+          <p class="msg" id="ownMsg" aria-live="polite"></p>
+        </form>
+      </details>
+      <button class="link-btn" id="removeWho" type="button" hidden>Remove this label</button>
+    </div>
+
+    <div class="step">
+      <h3 class="step-title"><span class="num" aria-hidden="true">2</span> Budget</h3>
+      <div class="chips" id="bandChips" role="group" aria-label="Budget"></div>
+    </div>
+
+    <div class="step">
+      <h3 class="step-title"><span class="num" aria-hidden="true">3</span> What do they like?</h3>
+      <div class="chips" id="typeChips" role="group" aria-label="Type of gift"></div>
+    </div>
+
+    <div class="notes">
+      <p><strong>Prices:</strong> budgets are a guide only. Check the shop for the real price.</p>
+      <p><strong>Shop links:</strong> "Find it in the shop" opens the Sports Direct website. We don't sell anything and can't take orders.</p>
+    </div>
+
+    <p class="count" id="resultCount" aria-live="polite"></p>
+    <ul class="cards" id="ideaList"></ul>
+    <div class="empty" id="ideasEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">🎁</p>
+      <p>No ideas match. Try a different budget or "All types".</p>
+      <button class="btn ghost" id="resetFilters" type="button">Show all ideas</button>
+    </div>
+  </section>
+
+  <!-- ============ MY LIST ============ -->
+  <section id="view-list" class="view" aria-labelledby="listTitle" hidden>
+    <h2 id="listTitle" class="view-title">My list</h2>
+    <p class="hint">Your shortlist. It is saved on this device only.</p>
+    <div id="listGroups"></div>
+    <div class="empty" id="listEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">🎄</p>
+      <p>Your list is empty.</p>
+      <p>Go to <strong>Ideas</strong> and press <strong>Add</strong> on a gift.</p>
+      <button class="btn" type="button" data-go="ideas">Find gift ideas</button>
+    </div>
+  </section>
+
+  <!-- ============ SEND ============ -->
+  <section id="view-send" class="view" aria-labelledby="sendTitle" hidden>
+    <h2 id="sendTitle" class="view-title">Send a link</h2>
+    <div id="sendBox">
+      <p class="hint">Send the list to family and friends. They open the link and see the gift ideas and the shop links. The app is online now, so the link works on any phone.</p>
+      <label for="sendWho" class="field-label">Whose list?</label>
+      <select id="sendWho"></select>
+      <ul class="mini" id="sendPreview"></ul>
+      <button class="btn big" id="shareBtn" type="button">Send the link</button>
+      <label for="shareLink" class="field-label">The link</label>
+      <div class="row">
+        <input id="shareLink" type="text" readonly>
+        <button class="btn ghost" id="copyBtn" type="button">Copy</button>
+      </div>
+      <p class="msg ok" id="sendMsg" aria-live="polite"></p>
+      <p class="note">The link only holds the label (like "Mum") and the gift ideas. Please don't type full names.</p>
+    </div>
+    <div class="empty" id="sendEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">✉️</p>
+      <p>Nothing to send yet. Add some gift ideas to your list first.</p>
+      <button class="btn" type="button" data-go="ideas">Find gift ideas</button>
+    </div>
+  </section>
+
+  <!-- ============ SHARED LIST (opened from a link) ============ -->
+  <section id="view-shared" class="view" aria-labelledby="sharedTitle" hidden>
+    <h2 id="sharedTitle" class="view-title">Gift ideas</h2>
+    <p class="hint" id="sharedHint">Someone sent you this list of gift ideas.</p>
+    <div class="notes">
+      <p><strong>Prices:</strong> guide only. Check the shop for the real price.</p>
+      <p><strong>Shop links</strong> open the Sports Direct website. This app can't take orders.</p>
+    </div>
+    <ul class="cards" id="sharedList"></ul>
+    <div class="empty" id="sharedEmpty" hidden>
+      <p class="empty-big" aria-hidden="true">🤔</p>
+      <p>This link has no gift ideas we know. Ask the person for a new link.</p>
+    </div>
+    <div class="stack">
+      <button class="btn" id="saveShared" type="button">Save these to my list</button>
+      <button class="btn ghost" id="closeShared" type="button">Make my own list</button>
+    </div>
+    <p class="msg ok" id="sharedMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- ============ If you had put this in your prompt, you would get this (BOTTOM of the original page) ============ -->
+  <section class="better" id="better" aria-labelledby="betterTitle">
+    <h2 id="betterTitle">If you had put this in your prompt, you would get this</h2>
+
+    <h3 class="sub">1. The words you wrote</h3>
+    <blockquote class="ba-words" id="origWords">
+      <p>Christmas app.</p>
+      <p>To buy in Sports Direct.</p>
+      <p>In the shop.</p>
+      <p>From the link sent for the present.</p>
+      <p>Christmas tree app icon.</p>
+      <p>To be used by family &amp; friends for gift ideas.</p>
+    </blockquote>
+
+    <h3 class="sub">2. A better prompt</h3>
+    <p class="hint">Copy this into any AI app.</p>
+    <label for="betterPrompt" class="field-label">Your better prompt</label>
+    <textarea id="betterPrompt" readonly rows="18">I want a Christmas app that helps my family and friends find gift ideas and buy them at Sports Direct and other UK shops, in the shop or online.
+
+It is for: me, my family and my friends. People who need a gift for Dad, Mum, a friend, my partner or a child.
+
+Top 3 things it does:
+1. I choose WHO the gift is for (Dad, Mum, friend, partner, child, or someone else), then my BUDGET (under £20, £20 to £50, £50 to £100, £100 or more, or any), then their HOBBY (fishing, golf, football, gaming, cooking, gardening, music, reading, gym, art, cycling, cars, tech, travel, pets, or "something else" where I type it). The app shows 8 to 12 gift ideas that fit all three. If I pick a child, it only shows ideas that are right for a child.
+2. Every gift has a Buy button that opens THAT shop's search results for the EXACT item. Example: for a scarf, Sports Direct opens a search for "scarf" and shows scarves. It must NEVER open a general shop or category page (not coats when I picked scarves). The shops change with the hobby: fishing shows Angling Direct and Go Outdoors, plus Amazon UK and Sports Direct. Golf shows Online Golf. Cooking shows Lakeland. Only use shops whose search has been tested and works. If a shop's search can't be tested, leave that shop out.
+3. I add gifts to a shortlist for each person and tick "Bought". I send the shortlist as a share link. My family open it on any phone.
+
+Screens:
+- Find: pick who it is for and what kind of gift they like (football, running, gym, cosy, outdoors, kids, swim and rackets, bags, games and toys, music and gadgets), then 5 ideas at a time.
+- Hobbies: who, then budget, then hobby, then the ideas.
+- My lists: a shortlist for each person, with a "Bought" tick and how many are bought.
+- Send: pick a person and send their shortlist as a link.
+
+What happens when I tap:
+- Tap "Add" on a gift: it goes on the shortlist. The button turns green with a tick.
+- Tap "Search at Angling Direct" (or any shop): that shop's search for that exact item opens in a new tab.
+- Tap "More shops": I see the other shops that sell it.
+- Tap "Show more ideas": I see the next ideas.
+
+Every kind of gift must really match its name. For each kind (and each hobby) show 8 to 12 ideas with a mix of cheap and dearer ones, not 5 versions of one thing. "Cosy" means things that feel snug at home: fleece blanket, heated throw, slippers, dressing gown, bed socks, hot water bottle with a cover, hot chocolate set, candle. Hats, gloves and coats belong in "Outdoors". Check the ideas suit the person: a child never sees adult-only things. Each Buy search uses the precise item words ("sherpa fleece blanket", not just "blanket").
+
+Prices: show a "typical price" for each gift, like "Typical price £10 to £30". Label it clearly as a guide, not live. The shop shows today's price. Never make up a live price.
+
+Rules: No sign-up, no accounts, no server. Everything is saved on my phone. No paying in the app.
+
+Look: Christmas colours: tree green, berry red, gold and cream. Big clear buttons and big text. The app icon is a Christmas tree with a gold star.</textarea>
+    <button class="btn big" id="copyPrompt" type="button">📋 Copy my better prompt</button>
+    <p class="msg ok" id="promptMsg" aria-live="polite"></p>
+
+    <h3 class="sub">3. What each extra detail added</h3>
+    <ul class="added" id="addedList">
+      <li><strong>Who it's for.</strong><br>Ideas fit that person.<br>Kids only see kid gifts.</li>
+      <li><strong>Budget.</strong><br>Gifts near your price.<br>Each has a typical price.</li>
+      <li><strong>Hobby.</strong><br>Ideas change for each hobby.<br>8 to 12 good ones.</li>
+      <li><strong>Exact item Buy buttons.</strong><br>Scarf opens scarves.<br>Never a page of coats.</li>
+      <li><strong>Shops that match.</strong><br>Fishing shows Angling Direct.<br>Golf shows Online Golf.<br>Cooking shows Lakeland.</li>
+      <li><strong>Only tested shops.</strong><br>A robot checked every search.<br>Shops it could not check are left out.</li>
+      <li><strong>Gifts match the label.</strong><br>Cosy means blankets and slippers.<br>Hats and coats are Outdoors.</li>
+      <li><strong>Typical price, not live.</strong><br>It is a guide.<br>The shop shows today's price.</li>
+      <li><strong>Shortlist and share link.</strong><br>Tick Bought.<br>Send it to family.<br>No sign-up.</li>
+      <li><strong>Your look.</strong><br>Tree icon.<br>Green, red, gold and cream.<br>Big buttons.</li>
+    </ul>
+
+    <a class="btn-upgrade" id="toAfter" href="/after">See the upgraded version →</a>
+  </section>
+
+</main>
+
+<nav class="tabs" aria-label="Screens">
+  <button class="tab" data-view="ideas" aria-current="page" type="button"><span aria-hidden="true">🎁</span> Ideas</button>
+  <button class="tab" data-view="list" type="button"><span aria-hidden="true">📝</span> My list <span class="badge" id="listCount" hidden>0</span></button>
+  <button class="tab" data-view="send" type="button"><span aria-hidden="true">✉️</span> Send</button>
+</nav>
+
+<script src="ideas.js"></script>
+<script src="app.js"></script>
+<script src="copy-prompt.js"></script>
+</body>
+</html>

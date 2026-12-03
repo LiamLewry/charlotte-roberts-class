@@ -1,0 +1,19 @@
+# Walk and Talk
+
+Made for **the class** in Charlotte Roberts' class (GBMC, autumn 2026).
+
+Find friendly walks at public places and keep a simple walk log.
+
+**Try it live:** https://class-walk-and-talk.vercel.app
+
+
+## Open it on your computer
+1. Download this folder.
+2. Double-click `index.html`. It opens in your web browser.
+3. For everything to work (like the menu links), run `npx serve .` in this folder and open the address it shows.
+
+## Make it your own
+- It is plain HTML, CSS and JavaScript. No accounts, no keys, nothing to install.
+- Change the colours in the `:root` block at the top of the CSS file.
+- Put it online for free with Vercel or GitHub Pages.
+- More steps: [STUDENT-INSTRUCTIONS.md](STUDENT-INSTRUCTIONS.md)

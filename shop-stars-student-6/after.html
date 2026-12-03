@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cheap Shop Finder (upgraded)</title>
+<meta name="description" content="Find real supermarkets near you. Make your shopping list. Each item links to Trolley.co.uk to compare real live prices. Saved on this device. No sign-up.">
+<meta name="theme-color" content="#1b7a32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cheap Shop">
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="after-v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<!-- Small link back to the original -->
+<div class="flip-bar"><a class="flip" href="/" id="flipTop"><span aria-hidden="true">&larr;</span> back to the original</a></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 4c-6 0-10.5 4.6-10.5 10.4C9.5 22 20 34 20 34s10.5-12 10.5-19.6C30.5 8.6 26 4 20 4z" fill="#fff"/><text x="20" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1b7a32" font-family="Arial, sans-serif">£</text></svg>
+    </span>
+    <div>
+      <h1>Cheap Shop Finder</h1>
+      <p class="tag">Real shops near you. Real prices, one tap away.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="steps four" aria-label="App screens">
+  <button type="button" class="step" data-go="home" aria-current="page"><span class="step-num" aria-hidden="true">🏠</span><span class="step-text">Home</span></button>
+  <button type="button" class="step" data-go="near"><span class="step-num" aria-hidden="true">📍</span><span class="step-text">Nearby Shops</span></button>
+  <button type="button" class="step" data-go="compare"><span class="step-num" aria-hidden="true">⚖️</span><span class="step-text">Compare</span></button>
+  <button type="button" class="step" data-go="shop"><span class="step-num" aria-hidden="true">🧺</span><span class="step-text">My Basket <span id="stepCount" class="step-pill"></span></span></button>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ ROUND 2: HOME ============ -->
+  <section id="s-home" class="screen" aria-labelledby="homeTitle">
+    <h2 id="homeTitle">Save money on shopping 💷</h2>
+    <p class="hint" id="homeBasket"></p>
+    <div class="home-grid">
+      <button type="button" class="home-btn" data-go="near"><span aria-hidden="true">📍</span>Find Shops</button>
+      <button type="button" class="home-btn" data-go="compare"><span aria-hidden="true">⚖️</span>Compare</button>
+      <button type="button" class="home-btn" data-go="shop"><span aria-hidden="true">🧺</span>My Basket</button>
+    </div>
+    <form id="searchForm" class="card type-form" novalidate>
+      <label for="searchBox">🔍 Search a food or offer</label>
+      <div class="type-row">
+        <input id="searchBox" type="text" autocomplete="off" maxlength="40" placeholder="e.g. milk">
+        <button type="submit" class="btn">Search</button>
+      </div>
+    </form>
+    <div id="searchOut" aria-live="polite"></div>
+    <div class="card soft-card">
+      <h3 class="mini">Discount supermarkets</h3>
+      <p>Aldi · Lidl · Iceland · Farmfoods · Home Bargains · B&amp;M · Heron</p>
+      <p class="hint">Find Shops shows only these.</p>
+      <p class="hint">Untick “Discount shops only” to see all.</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 1: MY SHOPPING ============ -->
+  <section id="s-shop" class="screen" aria-labelledby="shopTitle" hidden>
+
+    <div id="help" class="help card" hidden>
+      <h2 class="help-title">How it works</h2>
+      <ol class="help-steps">
+        <li><span class="hs-num" aria-hidden="true">1</span> <span><strong>Type your shopping</strong>, like “milk, bread, eggs”.</span></li>
+        <li><span class="hs-num" aria-hidden="true">2</span> <span>Tap <strong>Compare prices</strong> on a thing to see real prices on Trolley.co.uk.</span></li>
+        <li><span class="hs-num" aria-hidden="true">3</span> <span>Tap <strong>Shops near me</strong> to find the nearest supermarkets.</span></li>
+      </ol>
+      <button type="button" class="btn" id="helpOk">Got it</button>
+    </div>
+
+    <div class="col-a">
+    <h2 id="shopTitle">What do you need?</h2>
+    <form id="typeForm" class="type-form card" novalidate>
+      <label for="typeBox">Type your shopping</label>
+      <p class="hint" id="typeHint">Put a comma between each thing. Add a number for more than one, like “2 milk”.</p>
+      <div class="type-row">
+        <input id="typeBox" type="text" inputmode="text" autocomplete="off" maxlength="300" placeholder="milk, bread, eggs" aria-describedby="typeHint">
+        <button type="submit" class="btn">Add</button>
+      </div>
+      <div id="suggest" class="suggest" aria-live="polite"></div>
+      <p id="formMsg" class="not-found" role="status" hidden></p>
+    </form>
+
+    <h3 class="mini">Quick add</h3>
+    <div id="quick" class="quick" role="group" aria-label="Quick add common food"></div>
+
+    </div>
+    <div class="col-b">
+    <div class="card basket-card">
+      <h2 class="basket-title">My basket <span id="basketCount" class="count-pill"></span></h2>
+
+      <p class="price-note" id="priceNote"><span aria-hidden="true">ℹ️</span> We don't show prices because there is no free, legal live feed for UK supermarket prices. Each item links to <strong>Trolley.co.uk</strong>, which compares real live prices.</p>
+
+      <div id="basketEmpty" class="empty">
+        <p class="empty-emoji" aria-hidden="true">🧺</p>
+        <p><strong>Your basket is empty.</strong></p>
+        <p>Type your shopping above, or tap a quick button.</p>
+      </div>
+      <ul id="basket" class="basket" aria-label="Things in my basket"></ul>
+      <button type="button" id="clearBasket" class="btn ghost danger-text" hidden>Empty my basket</button>
+    </div>
+
+    <div id="goBar" class="go-bar" hidden>
+      <button type="button" id="goNear" class="btn big">Find shops near me <span aria-hidden="true">→</span></button>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2: SHOPS NEAR ME ============ -->
+  <section id="s-near" class="screen" aria-labelledby="nearTitle" hidden>
+    <div class="col-a">
+    <h2 id="nearTitle">Shops near me</h2>
+    <p class="hint">Real supermarkets from OpenStreetMap, nearest first. Your location is only used to search. It is not saved or shared.</p>
+
+    <div class="card find-card">
+      <button type="button" id="useLoc" class="btn big"><span aria-hidden="true">📍</span> Use my location</button>
+
+      <form id="pcForm" class="pc-form" novalidate>
+        <label for="pcBox">Or type a postcode</label>
+        <div class="type-row">
+          <input id="pcBox" type="text" autocomplete="postal-code" autocapitalize="characters" maxlength="10" placeholder="M1 1AE" aria-describedby="pcHint">
+          <button type="submit" class="btn">Find</button>
+        </div>
+        <p class="hint" id="pcHint">UK postcodes only.</p>
+      </form>
+
+      <div class="options">
+        <label for="radius">How far?</label>
+        <select id="radius">
+          <option value="1000">1 km (a short walk)</option>
+          <option value="2000">2 km</option>
+          <option value="5000" selected>5 km</option>
+          <option value="10000">10 km (a drive)</option>
+        </select>
+        <label class="check" for="discountOnly"><input type="checkbox" id="discountOnly" checked> Discount shops only (Aldi, Lidl, Iceland…)</label>
+        <label class="check" for="smallShops"><input type="checkbox" id="smallShops"> Also show small shops (corner shops)</label>
+      </div>
+    </div>
+
+    </div>
+    <div class="col-b">
+    <div id="nearStatus" class="near-status" role="status" aria-live="polite"></div>
+    <button type="button" id="retryBtn" class="btn ghost wide" hidden>Try again</button>
+
+    <div id="shopMap" class="shop-map" hidden></div>
+    <p id="resultsInfo" class="results-info" hidden></p>
+    <ol id="shops" class="shop-list" aria-label="Shops, nearest first"></ol>
+    <button type="button" id="moreBtn" class="btn ghost wide" hidden>Show more shops</button>
+    <p id="osmNote" class="osm-note" hidden>Shop data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors<span class="sr-only"> (opens a new tab)</span></a>. Opening hours come from OpenStreetMap and may be out of date.</p>
+
+    </div>
+    <button type="button" class="btn ghost wide back-btn" data-go="home"><span aria-hidden="true">←</span> Back</button>
+  </section>
+  <!-- ============ ROUND 2: COMPARE PRICES ============ -->
+  <section id="s-compare" class="screen" aria-labelledby="compareTitle" hidden>
+    <h2 id="compareTitle">Compare Prices ⚖️</h2>
+    <p class="hint">Tap Compare on each thing.</p>
+    <p class="hint">Trolley.co.uk shows the price in each shop today.</p>
+    <ul id="compareList" class="cmp-list" aria-label="My basket, compare each thing"></ul>
+    <div id="compareEmpty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🧺</p>
+      <p><strong>Your basket is empty.</strong></p>
+      <button type="button" class="btn" data-go="shop">Go to My Basket</button>
+    </div>
+    <details class="card real-note">
+      <summary>Why are there no prices in this app?</summary>
+      <ul class="lines">
+        <li>UK supermarkets don't give out free live prices.</li>
+        <li>Real prices in the app would need a paid price feed.</li>
+        <li>It would also need a small server to fetch them.</li>
+        <li>And permission from the shops or the feed company.</li>
+        <li>Until then, Trolley.co.uk does it for free.</li>
+      </ul>
+    </details>
+    <button type="button" class="btn ghost wide back-btn" data-go="home"><span aria-hidden="true">←</span> Back</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="flip" href="/"><span aria-hidden="true">&larr;</span> back to the original</a>
+  <p class="meta">No sign-up. Your list is saved on this phone only. Shop search uses OpenStreetMap and postcodes.io. Prices are on Trolley.co.uk, not in this app.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="after.js"></script>
+</body>
+</html>

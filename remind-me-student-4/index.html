@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Remind me</title>
+<meta name="description" content="My reminder to go to the shop and get chocolate. Comfort food. Works offline. Private to your phone.">
+<meta name="theme-color" content="#2c160d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remind me">
+<link rel="stylesheet" href="style.css">
+<script src="choc-art.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <img src="icon-192.png" alt="" width="40" height="40" class="logo">
+  <div>
+    <h1>Remind me</h1>
+    <p class="clock" id="clock" aria-hidden="true"></p>
+  </div>
+  <button class="pill" id="alertPill" type="button" aria-label="Alerts status. Open help.">🔔 <span id="alertPillText">Alerts off</span></button>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- REMINDERS -->
+  <section class="view" id="viewReminders" aria-labelledby="hRem">
+    <div class="col-a">
+    <!-- The student's reminder: their chocolate bar picture + their words -->
+    <div class="hero">
+      <h2 id="hRem" tabindex="-1">Go to the shop and get chocolate</h2>
+      <div class="hero-row">
+        <div class="hero-art" data-art="hero" data-label="A chocolate bar sliding out of its wrapper"></div>
+        <div class="hero-words">
+          <p class="hero-small">Dairy Milk chocolate</p>
+          <p class="tagline">Comfort food</p>
+          <p class="hero-for">Just for me 🙂</p>
+        </div>
+      </div>
+      <p class="hero-next" id="chocNext" aria-live="polite"></p>
+    </div>
+
+    <section class="card times" aria-labelledby="hTimes">
+      <h3 class="times-title" id="hTimes">🍫 My chocolate times</h3>
+      <p class="hint">Every day. Tap a time to change it.<br>
+        <span class="label-note">These 3 times came from your plan. Change them if they are not right.</span></p>
+      <ul class="slots" id="chocList"></ul>
+    </section>
+
+    </div><!-- /col-a -->
+    <div class="col-b">
+    <div class="card note" id="permCard" hidden>
+      <p class="note-title">🔔 Want a pop-up when it is time?</p>
+      <p>Your phone can show a message, even when you are in another app. You can say no. The app still rings when it is open.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="permYes">Yes, turn on alerts</button>
+        <button class="btn ghost" type="button" id="permLater">Not now</button>
+      </div>
+    </div>
+    <h3 class="sub" id="hOther">Other reminders</h3>
+    <button class="btn add" type="button" id="addRem">＋ Add your own reminder</button>
+    <div id="overdueWrap" hidden>
+      <h3 class="sub danger-text">⚠️ Overdue</h3>
+      <ul class="list" id="overdueList"></ul>
+    </div>
+    <div id="upWrap" hidden>
+      <h3 class="sub">Coming up</h3>
+      <ul class="list" id="upList"></ul>
+    </div>
+    <div class="empty" id="remEmpty" hidden>
+      <p><strong>Nothing else yet.</strong></p>
+      <p>Want to remember something else too? Tap <strong>Add your own reminder</strong>.</p>
+    </div>
+    <p class="tiny"><button class="link" type="button" data-go="help">How reliable are alerts? ›</button></p>
+
+    </div><!-- /col-b -->
+
+    <!-- AT THE BOTTOM OF THE ORIGINAL PAGE: what a better prompt would have given (line by line), then the button to /after -->
+    <section class="idea" id="ideaBox" aria-labelledby="hIdea">
+      <h2 id="hIdea">If you had put this in your prompt, you would get this</h2>
+
+      <h3 class="idea-label">Your words</h3>
+      <ul class="lines">
+        <li>"Reminder app to go the shop and get chocolate."</li>
+        <li>"It will have a picture of a chocolate bar on it."</li>
+        <li>"It will say go to the shop and get chocolate."</li>
+        <li>"It is for me, myself and I."</li>
+      </ul>
+
+      <h3 class="idea-label">A better prompt</h3>
+      <ul class="lines better">
+        <li>I want an app called "Remind me".</li>
+        <li>It is just for me, myself and I.</li>
+        <li>It works like the reminder app on my phone.</li>
+        <li>I can make ANY reminder, not only chocolate.</li>
+        <li>I can add, change and delete reminders.</li>
+        <li>Each one has words, a time and repeat days.</li>
+        <li>Keep my 3 chocolate reminders ready.</li>
+        <li>10am, 5pm and 10pm (my midnight snack).</li>
+        <li>Each one gets a big fun sticker picture.</li>
+        <li>Chocolate bar, shopping bag, sleepy moon, water, medicine, book, dog, phone, sun, heart.</li>
+        <li>Let me switch between 5 colourful themes.</li>
+        <li>Chocolate, Candy, Galaxy, Ocean, Sunset.</li>
+        <li>It remembers my choice.</li>
+        <li>When it rings: a big "Done" button.</li>
+        <li>Done says "Well done!".</li>
+        <li>And a big "Later" button.</li>
+        <li>Later reminds me again in 15 minutes.</li>
+        <li>For chocolate, add a "Find a shop near me" map button.</li>
+        <li>Big friendly words. Very little writing.</li>
+        <li>Big buttons.</li>
+        <li>Works on my phone, even offline.</li>
+      </ul>
+
+      <h3 class="idea-label">What the extra details give you</h3>
+      <ul class="lines ticks">
+        <li>Any reminder, not only chocolate.</li>
+        <li>A big sticker for each one.</li>
+        <li>5 themes you can switch.</li>
+        <li>Done, Later and a map button.</li>
+        <li>Pick which days it repeats.</li>
+      </ul>
+    </section>
+
+    <a class="big-go" id="flipAfter" href="after">See the upgraded version →</a>
+  </section>
+
+  <!-- ADD REMINDER -->
+  <section class="view" id="viewAddRem" aria-labelledby="hAddRem" hidden>
+    <h2 id="hAddRem" tabindex="-1">New reminder</h2>
+    <form id="remForm" novalidate>
+      <label class="label" for="remText">What should I remind you?</label>
+      <input class="input" id="remText" type="text" maxlength="80" autocomplete="off" placeholder="Buy milk too" aria-describedby="remTextErr">
+      <p class="err" id="remTextErr" role="alert"></p>
+
+      <fieldset>
+        <legend class="label">When?</legend>
+        <div class="grid2" id="whenBtns">
+          <button class="choice" type="button" data-when="10m" aria-pressed="false">⏱️ In 10 min</button>
+          <button class="choice" type="button" data-when="1h" aria-pressed="false">🕐 In 1 hour</button>
+          <button class="choice" type="button" data-when="tom" aria-pressed="false">🌅 Tomorrow morning</button>
+          <button class="choice" type="button" data-when="custom" aria-pressed="false">📅 Pick a time</button>
+        </div>
+        <div class="custom" id="customWhen" hidden>
+          <div>
+            <label class="label small" for="remDate">Day</label>
+            <input class="input" id="remDate" type="date">
+          </div>
+          <div>
+            <label class="label small" for="remTime">Time</label>
+            <input class="input" id="remTime" type="time">
+          </div>
+        </div>
+        <p class="when-preview" id="whenPreview" aria-live="polite"></p>
+        <p class="err" id="whenErr" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend class="label">Repeat?</legend>
+        <div class="grid2" id="repeatBtns">
+          <button class="choice" type="button" data-repeat="none" aria-pressed="true">No</button>
+          <button class="choice" type="button" data-repeat="daily" aria-pressed="false">Every day</button>
+          <button class="choice" type="button" data-repeat="weekdays" aria-pressed="false">Weekdays</button>
+          <button class="choice" type="button" data-repeat="weekly" aria-pressed="false">Every week</button>
+        </div>
+      </fieldset>
+
+      <div class="row stick">
+        <button class="btn ghost" type="button" data-go="reminders">Cancel</button>
+        <button class="btn primary grow" type="submit">Save reminder</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ALARMS -->
+  <section class="view" id="viewAlarms" aria-labelledby="hAl" hidden>
+    <h2 id="hAl" tabindex="-1">Alarms</h2>
+    <button class="btn add" type="button" id="addAlarm">＋ Add alarm</button>
+    <ul class="list" id="alarmList"></ul>
+    <div class="empty" id="alarmEmpty" hidden>
+      <p class="empty-icon" aria-hidden="true">⏰</p>
+      <p><strong>No alarms yet.</strong></p>
+      <p>Tap <strong>Add alarm</strong> to wake up or get going.</p>
+    </div>
+    <p class="tiny">Alarms ring loudest when this app is open on screen.
+      <button class="link" type="button" data-go="help">Why? ›</button></p>
+  </section>
+
+  <!-- ADD / EDIT ALARM -->
+  <section class="view" id="viewAddAlarm" aria-labelledby="hAddAl" hidden>
+    <h2 id="hAddAl" tabindex="-1">New alarm</h2>
+    <form id="alarmForm" novalidate>
+      <label class="label" for="alTime">Time</label>
+      <input class="input big-time" id="alTime" type="time" value="07:30" aria-describedby="alTimeErr">
+      <p class="err" id="alTimeErr" role="alert"></p>
+
+      <label class="label" for="alLabel">Name <span class="opt">(you can leave this empty)</span></label>
+      <input class="input" id="alLabel" type="text" maxlength="40" autocomplete="off" placeholder="Wake up">
+
+      <fieldset>
+        <legend class="label">Which days?</legend>
+        <div class="row wrap" id="dayQuick">
+          <button class="chip" type="button" data-quick="every">Every day</button>
+          <button class="chip" type="button" data-quick="week">Weekdays</button>
+          <button class="chip" type="button" data-quick="once">Just once</button>
+        </div>
+        <div class="days" id="dayBtns"></div>
+        <p class="hint" id="daysHint"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend class="label">Sound</legend>
+        <div class="sounds" id="soundBtns"></div>
+      </fieldset>
+
+      <div class="row stick">
+        <button class="btn ghost" type="button" data-go="alarms">Cancel</button>
+        <button class="btn danger" type="button" id="alDelete" hidden>Delete</button>
+        <button class="btn primary grow" type="submit">Save alarm</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="viewHistory" aria-labelledby="hHist" hidden>
+    <h2 id="hHist" tabindex="-1">History</h2>
+    <ul class="list" id="histList"></ul>
+    <div class="empty" id="histEmpty" hidden>
+      <p class="empty-icon" aria-hidden="true">📜</p>
+      <p><strong>Nothing here yet.</strong></p>
+      <p>When you finish or snooze something, it shows here.</p>
+    </div>
+    <div class="row wrap">
+      <button class="btn ghost" type="button" id="exportBtn">⬇️ Save a backup</button>
+      <label class="btn ghost file-btn">⬆️ Load a backup<input type="file" id="importFile" accept="application/json,.json"></label>
+      <button class="btn ghost" type="button" id="clearHist">🧹 Clear history</button>
+    </div>
+  </section>
+
+  <!-- HELP / RELIABILITY -->
+  <section class="view" id="viewHelp" aria-labelledby="hHelp" hidden>
+    <h2 id="hHelp" tabindex="-1">Alerts &amp; help</h2>
+
+    <div class="card">
+      <p class="note-title">Your alerts: <span id="permState">checking…</span></p>
+      <p id="permHelp"></p>
+      <div class="row wrap">
+        <button class="btn primary" type="button" id="permBtn" hidden>Turn on alerts</button>
+        <button class="btn" type="button" id="testBtn">🔔 Test notification in 5 seconds</button>
+      </div>
+      <p class="hint" id="testStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="wakeCard" hidden>
+      <p class="note-title">☀️ Keep screen on</p>
+      <p>Good for the night. Plug in your phone, open this app and turn this on. Then alarms ring loud.</p>
+      <button class="switch-row" type="button" id="wakeBtn" role="switch" aria-checked="false">
+        <span>Keep screen on</span><span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="card reliability">
+      <p class="note-title">🛟 How reliable is it?</p>
+      <p><strong>This app has no server.</strong> Everything stays on your phone. That keeps it private, but it means the phone has to do the timing.</p>
+      <ul class="ticks">
+        <li><strong>App open on screen:</strong> works every time. Loud alarm, buzz, big Snooze / Done buttons.</li>
+        <li><strong>Android + Chrome, app installed:</strong> pop-ups usually show while the app is in the background. If the phone closes the app to save battery, an alert can be late. Open the app and it catches up.</li>
+        <li><strong>iPhone:</strong> first <em>Add to Home Screen</em> (iOS 16.4 or newer). Then turn on alerts. iPhone stops apps in the background quickly, so alerts can be late or missed until you open the app.</li>
+        <li><strong>Missed a chocolate time?</strong> No problem. After 1 hour the app quietly moves on to the next time.</li>
+        <li><strong>Missed one of your own reminders?</strong> It shows in red as <em>Overdue</em> the next time you open the app.</li>
+      </ul>
+      <p class="hint">For really important things (like medicine) also set your phone's own clock alarm.</p>
+      <details class="tech">
+        <summary>Tech details (for teachers)</summary>
+        <p id="techList"></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" type="button" data-go="reminders" id="tabReminders"><span aria-hidden="true">🍫</span>Home<span class="badge" id="overdueBadge" hidden></span></button>
+  <button class="tab" type="button" data-go="alarms" id="tabAlarms"><span aria-hidden="true">⏰</span>Alarms</button>
+  <button class="tab" type="button" data-go="history" id="tabHistory"><span aria-hidden="true">📜</span>History</button>
+  <button class="tab" type="button" data-go="help" id="tabHelp"><span aria-hidden="true">🛟</span>Help</button>
+</nav>
+
+<!-- RINGING SCREEN -->
+<div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ringTitle" aria-describedby="ringWhen" hidden>
+  <div class="ring-inner">
+    <p class="ring-bell" id="ringBell" aria-hidden="true">⏰</p>
+    <div class="ring-art" id="ringArt" data-art="ring" hidden></div>
+    <p class="ring-kind" id="ringKind">Reminder</p>
+    <h2 class="ring-title" id="ringTitle"></h2>
+    <p class="ring-when" id="ringWhen"></p>
+    <button class="btn ghost" type="button" id="ringSound" hidden>🔊 Tap to hear the sound</button>
+    <div class="ring-btns">
+      <button class="btn snooze" type="button" id="ringSnooze">😴 Snooze 5 min</button>
+      <button class="btn done" type="button" id="ringDone">✅ Done</button>
+    </div>
+    <p class="ring-more" id="ringMore"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

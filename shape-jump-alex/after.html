@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Jump</title>
+<meta name="theme-color" content="#12052b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="after.css">
+</head>
+<body>
+<a class="back" href="/">← back to the original</a>
+
+<!-- HOME SCREEN -->
+<section id="home" class="screen" aria-labelledby="hHome">
+  <div class="logo" aria-hidden="true"><span class="sq"></span><span class="tri"></span></div>
+  <h1 id="hHome">Shape Jump</h1>
+  <button id="playBtn" class="big play">▶ Play</button>
+  <ul class="how">
+    <li>You are the blue square.</li>
+    <li>Tap the screen to jump.</li>
+    <li>Or press the space bar.</li>
+    <li>Jump over the triangles.</li>
+    <li>You can land on blocks.</li>
+    <li>Reach the green flag to finish a level.</li>
+  </ul>
+  <p class="best">Best score: <b id="bestHome">0</b></p>
+  <button id="soundBtn" class="small" aria-pressed="true">🔊 Sound on</button>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="game" class="screen" hidden aria-label="Game">
+  <div class="hud">
+    <span>Level <b id="lvl">1</b>/3</span>
+    <span>Points <b id="score">0</b></span>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="800" height="400" aria-label="Shape Jump game. Press space or tap to jump."></canvas>
+    <div id="banner" class="banner" hidden></div>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <button id="jumpBtn" class="big jump">⬆ Jump</button>
+  <button id="homeFromGame" class="small">🏠 Home</button>
+</section>
+
+<!-- GAME OVER SCREEN -->
+<section id="over" class="screen" hidden aria-labelledby="hOver">
+  <h1 id="hOver">Game over</h1>
+  <p class="final">Points: <b id="finalScore">0</b></p>
+  <p class="final">Best: <b id="bestOver">0</b></p>
+  <p id="overMsg" class="msg">You hit an obstacle.</p>
+  <button id="restartBtn" class="big play">↻ Restart</button>
+  <button id="homeBtn" class="big home">🏠 Home</button>
+</section>
+
+<footer class="note">Original shapes, sounds and levels. Not the real Geometry Dash.</footer>
+<script src="after.js"></script>
+</body>
+</html>

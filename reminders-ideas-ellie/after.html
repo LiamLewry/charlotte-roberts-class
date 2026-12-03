@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB" data-theme="sea">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Day</title>
+<meta name="theme-color" content="#3f7f7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="after.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">← back to the original</a>
+  <h1>🌿 My Day</h1>
+</header>
+<div id="dueBanner" class="due" role="alert" hidden>
+  <span id="dueText"></span>
+  <button id="dueDone" class="chip">✓ Done</button>
+  <button id="dueClose" class="chip" aria-label="Close">✕</button>
+</div>
+
+<main>
+  <!-- HOME -->
+  <section id="vHome" class="view" aria-labelledby="hHello">
+    <h2 id="hHello">Hello!</h2>
+    <p id="dateLine" class="muted"></p>
+
+    <div class="card">
+      <h3>Daily check-in</h3>
+      <p>How are you today?</p>
+      <div class="moods" role="group" aria-label="How are you today?">
+        <button data-mood="good" aria-pressed="false">😊<span>Good</span></button>
+        <button data-mood="ok" aria-pressed="false">😐<span>OK</span></button>
+        <button data-mood="low" aria-pressed="false">😔<span>Not great</span></button>
+      </div>
+      <p id="moodReply" class="reply" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h3>Today</h3>
+      <p id="todaySummary"></p>
+    </div>
+
+    <div class="grid">
+      <button class="big main" id="hAdd">➕ Add Task</button>
+      <button class="big soft" id="hToday">📅 Today</button>
+      <button class="big soft" id="hIdea">💡 Save Idea</button>
+      <button class="big soft" id="hTheme">🎨 Change Theme</button>
+    </div>
+
+    <div class="demo">
+      <p><b>Demonstration:</b> reminders are not connected to your phone.</p>
+      <p>Your phone will not ring.</p>
+      <p>The app shows a reminder only while it is open.</p>
+    </div>
+  </section>
+
+  <!-- REMINDERS -->
+  <section id="vRem" class="view" hidden aria-labelledby="hRem">
+    <h2 id="hRem">Reminders</h2>
+    <form id="taskForm" class="card form" novalidate>
+      <label for="taskText">What do you need to do?</label>
+      <input id="taskText" autocomplete="off" placeholder="e.g. buy a birthday card" maxlength="80">
+      <div class="two">
+        <div><label for="taskDate">Date</label><input id="taskDate" type="date"></div>
+        <div><label for="taskTime">Time</label><input id="taskTime" type="time"></div>
+      </div>
+      <button class="big main" type="submit">➕ Add Task</button>
+      <p id="taskErr" class="err" role="alert" hidden></p>
+    </form>
+    <div class="filter" role="group" aria-label="Show">
+      <button id="fToday" class="chip" aria-pressed="true">📅 Today</button>
+      <button id="fAll" class="chip" aria-pressed="false">All tasks</button>
+    </div>
+    <ul id="taskList" class="list"></ul>
+  </section>
+
+  <!-- IDEAS -->
+  <section id="vIdeas" class="view" hidden aria-labelledby="hIdeas">
+    <h2 id="hIdeas">Ideas</h2>
+    <form id="ideaForm" class="card form" novalidate>
+      <label for="ideaText">Your idea</label>
+      <input id="ideaText" autocomplete="off" placeholder="e.g. Christmas gift for a friend" maxlength="100">
+      <label for="ideaFor">For</label>
+      <select id="ideaFor">
+        <option>Christmas</option><option>Birthday</option><option>Other</option>
+      </select>
+      <button class="big main" type="submit">💡 Save Idea</button>
+      <p id="ideaErr" class="err" role="alert" hidden></p>
+    </form>
+    <div class="filter" role="group" aria-label="Show ideas for">
+      <button class="chip" data-occ="All" aria-pressed="true">All</button>
+      <button class="chip" data-occ="Christmas" aria-pressed="false">🎄 Christmas</button>
+      <button class="chip" data-occ="Birthday" aria-pressed="false">🎂 Birthday</button>
+      <button class="chip" data-occ="Other" aria-pressed="false">✨ Other</button>
+    </div>
+    <ul id="ideaList" class="list"></ul>
+  </section>
+
+  <!-- THEMES -->
+  <section id="vThemes" class="view" hidden aria-labelledby="hThemes">
+    <h2 id="hThemes">Themes</h2>
+    <p class="muted">Pick a calm colour. Tap one to change.</p>
+    <div id="themeList" class="themes"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Pages">
+  <button data-go="vHome" class="tab" aria-current="page">🏠<span>Home</span></button>
+  <button data-go="vRem" class="tab">⏰<span>Reminders</span></button>
+  <button data-go="vIdeas" class="tab">💡<span>Ideas</span></button>
+  <button data-go="vThemes" class="tab">🎨<span>Themes</span></button>
+</nav>
+<script src="after.js"></script>
+</body>
+</html>

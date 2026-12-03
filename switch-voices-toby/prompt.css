@@ -1,0 +1,10 @@
+/* "If you had put this in your prompt" section - shared look */
+.idea{max-width:640px;margin:48px auto 0;padding:24px 18px 40px;background:#ffffff;color:#1b1b1b;border-top:6px solid var(--idea-accent,#5b3cc4);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.5;border-radius:18px 18px 0 0}
+.idea h2{font-size:1.45rem;margin:0 0 14px;line-height:1.25}
+.idea .idea-label{font-size:1.05rem;margin:22px 0 8px;color:#444;text-transform:uppercase;letter-spacing:.04em}
+.idea ul.lines{list-style:none;margin:0;padding:0}
+.idea ul.lines li{padding:9px 12px;margin:0 0 6px;background:#f3f1f8;border-radius:10px}
+.idea ul.lines.better li{background:#eaf7ee;border-left:5px solid #1f9d55}
+.idea ul.lines.yours li{font-style:italic}
+.idea .go{display:block;margin:28px 0 0;padding:18px 20px;min-height:56px;text-align:center;background:var(--idea-accent,#5b3cc4);color:#fff;font-weight:800;font-size:1.25rem;border-radius:16px;text-decoration:none}
+.idea .go:focus-visible{outline:4px solid #ffbf00;outline-offset:3px}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Photo Studio</title>
+<meta name="description" content="Make your photos look great. Crop, filters, words and stickers. Your photos never leave your phone.">
+<meta name="theme-color" content="#14111f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo Studio">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the editor</a>
+
+<header class="top">
+  <h1><span aria-hidden="true">🎨</span> Photo Studio</h1>
+  <p class="privacy" id="privacy"><span aria-hidden="true">🔒</span> Your photos stay on this phone. Nothing is sent or saved online.</p>
+</header>
+
+<main id="main">
+  <!-- Screen 1: pick a photo -->
+  <section id="start" class="start" aria-labelledby="startTitle">
+    <div class="start-art" aria-hidden="true">🖼️</div>
+    <h2 id="startTitle">Pick a photo to edit</h2>
+    <p class="hint">Crop it, add a filter, add words and stickers. Then save it.</p>
+    <div class="start-buttons">
+      <button class="btn big primary" id="pickBtn" type="button"><span aria-hidden="true">📁</span> Pick a photo</button>
+      <button class="btn big" id="cameraBtn" type="button"><span aria-hidden="true">📷</span> Take a photo</button>
+      <button class="btn big ghost" id="sampleBtn" type="button"><span aria-hidden="true">✨</span> Try a sample picture</button>
+      <button class="btn big ghost" id="backBtn" type="button" hidden><span aria-hidden="true">↩️</span> Back to my photo</button>
+    </div>
+    <input type="file" id="pickFile" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
+    <input type="file" id="pickCamera" accept="image/*" capture="environment" class="visually-hidden" tabindex="-1" aria-hidden="true">
+  </section>
+
+  <!-- Screen 2: the editor -->
+  <section id="editor" class="editor" hidden aria-label="Photo editor">
+    <div class="actions" role="toolbar" aria-label="Undo and start again">
+      <button class="btn icon" id="undoBtn" type="button" disabled><span aria-hidden="true">↶</span> Undo</button>
+      <button class="btn icon" id="redoBtn" type="button" disabled><span aria-hidden="true">↷</span> Redo</button>
+      <button class="btn icon" id="resetBtn" type="button"><span aria-hidden="true">⟲</span> Reset</button>
+      <button class="btn icon" id="newBtn" type="button"><span aria-hidden="true">🖼️</span> New</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="view" tabindex="0" role="img" aria-label="Your photo"></canvas>
+    </div>
+    <p class="note" id="sizeNote" hidden></p>
+
+    <!-- Shown when a word or sticker is picked -->
+    <div class="selbar" id="selbar" hidden role="group" aria-label="Picked item">
+      <span class="sel-name" id="selName"></span>
+      <button class="btn small" id="smallerBtn" type="button" aria-label="Make smaller">➖ Smaller</button>
+      <button class="btn small" id="biggerBtn" type="button" aria-label="Make bigger">➕ Bigger</button>
+      <button class="btn small danger" id="deleteBtn" type="button"><span aria-hidden="true">🗑️</span> Delete</button>
+      <button class="btn small" id="doneBtn" type="button">Done</button>
+    </div>
+
+    <!-- Tool panels -->
+    <div class="panels">
+      <div class="panel" id="panel-crop" data-panel="crop">
+        <h2 class="panel-title">Crop and turn</h2>
+        <div class="grid">
+          <button class="btn choice" type="button" data-crop="original" aria-pressed="true"><span class="shape s-orig" aria-hidden="true"></span>Original</button>
+          <button class="btn choice" type="button" data-crop="square" aria-pressed="false"><span class="shape s-square" aria-hidden="true"></span>Square</button>
+          <button class="btn choice" type="button" data-crop="portrait" aria-pressed="false"><span class="shape s-portrait" aria-hidden="true"></span>Portrait</button>
+          <button class="btn choice" type="button" data-crop="wide" aria-pressed="false"><span class="shape s-wide" aria-hidden="true"></span>Wide</button>
+        </div>
+        <div class="grid three">
+          <button class="btn" type="button" id="rotL"><span aria-hidden="true">↺</span> Turn left</button>
+          <button class="btn" type="button" id="rotR"><span aria-hidden="true">↻</span> Turn right</button>
+          <button class="btn" type="button" id="flipBtn"><span aria-hidden="true">⇋</span> Flip</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-light" data-panel="light" hidden>
+        <h2 class="panel-title">Light and colour</h2>
+        <div class="slider">
+          <label for="brightness"><span aria-hidden="true">☀️</span> Brightness</label>
+          <output id="brightnessOut" for="brightness">0</output>
+          <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+        </div>
+        <div class="slider">
+          <label for="contrast"><span aria-hidden="true">◐</span> Contrast</label>
+          <output id="contrastOut" for="contrast">0</output>
+          <input type="range" id="contrast" min="-100" max="100" step="1" value="0">
+        </div>
+        <div class="slider">
+          <label for="saturation"><span aria-hidden="true">🌈</span> Colour</label>
+          <output id="saturationOut" for="saturation">0</output>
+          <input type="range" id="saturation" min="-100" max="100" step="1" value="0">
+        </div>
+      </div>
+
+      <div class="panel" id="panel-filters" data-panel="filters" hidden>
+        <h2 class="panel-title">Filters <span class="hint-inline">One tap</span></h2>
+        <div class="filters" id="filterList"></div>
+      </div>
+
+      <div class="panel" id="panel-text" data-panel="text" hidden>
+        <h2 class="panel-title">Add words</h2>
+        <label class="field-label" for="textInput">Your words</label>
+        <div class="row">
+          <input type="text" id="textInput" maxlength="60" placeholder="Type here" autocomplete="off">
+          <button class="btn primary" type="button" id="addTextBtn">Add</button>
+        </div>
+        <p class="field-label" id="colourLabel">Colour</p>
+        <div class="swatches" id="swatches" role="group" aria-labelledby="colourLabel"></div>
+        <div class="slider">
+          <label for="textSize">Size</label>
+          <output id="textSizeOut" for="textSize">8</output>
+          <input type="range" id="textSize" min="3" max="25" step="1" value="8">
+        </div>
+        <p class="hint">Tip: drag the words on the photo to move them. Tap words on the photo to change them. Tap Done to add more.</p>
+      </div>
+
+      <div class="panel" id="panel-stickers" data-panel="stickers" hidden>
+        <h2 class="panel-title">Stickers <span class="hint-inline">Tap to add, drag to move</span></h2>
+        <div class="stickers" id="stickerList"></div>
+      </div>
+
+      <div class="panel" id="panel-save" data-panel="save" hidden>
+        <h2 class="panel-title">Save your photo</h2>
+        <div class="grid two">
+          <button class="btn big primary" type="button" id="savePng"><span aria-hidden="true">⬇️</span> Save PNG<small>Best quality</small></button>
+          <button class="btn big" type="button" id="saveJpg"><span aria-hidden="true">⬇️</span> Save JPG<small>Smaller file</small></button>
+        </div>
+        <button class="btn big share" type="button" id="shareBtn" hidden><span aria-hidden="true">📤</span> Share</button>
+        <p class="hint">The photo is made on your phone. It goes into your Downloads or Photos.</p>
+      </div>
+    </div>
+
+    <nav class="tools" aria-label="Tools">
+      <button class="tool" type="button" data-tool="crop" aria-pressed="true"><span aria-hidden="true">✂️</span>Crop</button>
+      <button class="tool" type="button" data-tool="light" aria-pressed="false"><span aria-hidden="true">☀️</span>Light</button>
+      <button class="tool" type="button" data-tool="filters" aria-pressed="false"><span aria-hidden="true">🎞️</span>Filters</button>
+      <button class="tool" type="button" data-tool="text" aria-pressed="false"><span aria-hidden="true">🔤</span>Words</button>
+      <button class="tool" type="button" data-tool="stickers" aria-pressed="false"><span aria-hidden="true">😎</span>Stickers</button>
+      <button class="tool save-tool" type="button" data-tool="save" aria-pressed="false"><span aria-hidden="true">💾</span>Save</button>
+    </nav>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

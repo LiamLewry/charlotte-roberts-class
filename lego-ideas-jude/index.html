@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Build Ideas</title>
+<meta name="description" content="Random building ideas for your bricks. Press Surprise me, then build!">
+<meta name="theme-color" content="#ffd500">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="22" y="4" width="20" height="10" rx="3" fill="#ffd500" stroke="#1b1b1b" stroke-width="3"/>
+    <rect x="8" y="12" width="48" height="46" rx="14" fill="#ffd500" stroke="#1b1b1b" stroke-width="3"/>
+    <circle cx="23" cy="30" r="4" fill="#1b1b1b"/><circle cx="41" cy="30" r="4" fill="#1b1b1b"/>
+    <path d="M20 41 Q32 51 44 41" stroke="#1b1b1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="titles">
+    <h1>Random Build Ideas</h1>
+    <p>Building ideas for your LEGO bricks</p>
+  </div>
+  <button id="textSize" class="size-btn" type="button" aria-pressed="false" title="Make the words bigger">A+</button>
+</header>
+
+<main id="main">
+  <!-- IDEA -->
+  <section id="view-idea" class="view" aria-labelledby="ideaTitle">
+    <h2 id="ideaTitle" class="sr-only">Get an idea</h2>
+
+    <fieldset class="levels">
+      <legend>How hard?</legend>
+      <div class="level-row">
+        <input type="radio" name="level" id="lvEasy" value="easy" checked><label for="lvEasy" class="lv easy">Easy</label>
+        <input type="radio" name="level" id="lvMedium" value="medium"><label for="lvMedium" class="lv medium">Medium</label>
+        <input type="radio" name="level" id="lvHard" value="hard"><label for="lvHard" class="lv hard">Hard</label>
+      </div>
+    </fieldset>
+
+    <label class="theme-pick" for="themePick">Theme
+      <select id="themePick">
+        <option value="">Any theme (surprise me)</option>
+      </select>
+    </label>
+
+    <button id="surprise" class="big-btn" type="button">
+      <span class="dice" aria-hidden="true"></span> Surprise me!
+    </button>
+
+    <div id="ideaEmpty" class="empty">
+      <p><strong>Press Surprise me!</strong></p>
+      <p>You get a random thing to build, a fun twist and some tips.</p>
+    </div>
+
+    <article id="ideaCard" class="card idea" hidden aria-live="polite">
+      <p class="tags"><span id="cTheme" class="tag theme"></span><span id="cLevel" class="tag level"></span></p>
+      <h3 id="cBuild"></h3>
+      <div class="row-part">
+        <p class="part-label">Twist</p>
+        <p id="cTwist" class="twist"></p>
+        <button id="swapTwist" class="small-btn" type="button">New twist</button>
+      </div>
+      <div class="row-part">
+        <p class="part-label">Bricks</p>
+        <p id="cBricks"></p>
+        <p class="hint">This is only a guide. Use what you have!</p>
+      </div>
+      <div class="row-part">
+        <p class="part-label">Tips</p>
+        <ol id="cTips" class="tips"></ol>
+      </div>
+      <div class="actions">
+        <button id="saveIdea" class="btn blue" type="button" aria-pressed="false">Save idea</button>
+        <button id="timeIdea" class="btn red" type="button">Build timer</button>
+        <a id="shopLink" class="btn shop" href="https://www.lego.com/en-gb" target="_blank" rel="noopener noreferrer">Buy bricks <span class="sr-only">(opens the LEGO shop in a new tab)</span></a>
+      </div>
+      <p class="shop-note">"Buy bricks" opens the LEGO shop's own website. This app does not sell anything.</p>
+    </article>
+<!-- Liam's page flow (22 Oct): the "if you had put this in your prompt" section sits at the BOTTOM of the original page, then one big button to /after. -->
+  <section id="better" class="better" aria-labelledby="betterTitle">
+  <h2 id="betterTitle">If you had put this in your prompt, you would get this</h2>
+
+  <h3>Your words</h3>
+  <div id="theirWords" class="theirs">
+    <p class="pl">Lego app.</p>
+    <p class="pl">Create building ideas with random process of Lego.</p>
+    <p class="pl">Yellow Lego head as app icon.</p>
+    <p class="pl">Available to everyone.</p>
+    <p class="pl">Be able to purchase Lego from site.</p>
+  </div>
+
+  <h3>What you get</h3>
+  <ul class="better-list">
+    <li>Take a picture of your LEGO.</li>
+    <li>See what you can build.</li>
+    <li>Every idea has a picture.</li>
+    <li>Every idea has a parts list.</li>
+    <li>Every idea has easy steps.</li>
+    <li>Your photo stays on your phone.</li>
+    <li>Big buttons. Big words. No sign up.</li>
+  </ul>
+
+  <h3>Better prompt</h3>
+  <details class="prompt-box" open>
+    <summary>Show or hide the better prompt</summary>
+    <div id="betterPrompt" class="theirs lines">
+        <p class="pl">I want an app that gives me random LEGO building ideas, so I never run out of things to build.</p>
+        <div class="pgap"></div>
+        <p class="pl">Who it is for: everyone.</p>
+        <p class="pl">Kids, grown-ups and disabled people.</p>
+        <p class="pl">It must be free, with big buttons, big words and no sign up.</p>
+        <p class="pl">Everything saves on my phone.</p>
+        <div class="pgap"></div>
+        <p class="pl">Look: bright LEGO yellow, red and blue.</p>
+        <p class="pl">The app icon is a yellow smiling LEGO head.</p>
+        <div class="pgap"></div>
+        <p class="pl">What one idea looks like: a picture of the finished build, a list of the bricks I need (colour, size and how many), and easy steps 1, 2, 3.</p>
+        <div class="pgap"></div>
+        <p class="pl">My top 3 features:</p>
+        <p class="pl">1. Surprise me: one big button.</p>
+        <p class="pl">I tap it and a random idea rolls in.</p>
+        <p class="pl">I can pick Easy, Medium or Hard.</p>
+        <p class="pl">2. Bricks I have: I can tick off each brick in the list.</p>
+        <p class="pl">My ticks are saved, so I can come back later.</p>
+        <p class="pl">3. Build it step by step: one step on each screen, with a picture.</p>
+        <p class="pl">The new bricks light up.</p>
+        <p class="pl">Big Back and Next buttons.</p>
+        <div class="pgap"></div>
+        <p class="pl">Also: a Challenge screen with a surprise twist (like "use only 3 colours") and a timer.</p>
+        <div class="pgap"></div>
+        <p class="pl">Screens:</p>
+        <p class="pl">- Ideas: the Surprise me button and the idea card with its bricks list.</p>
+        <p class="pl">- Build: one step at a time.</p>
+        <p class="pl">At the end it says "You built it!"</p>
+        <p class="pl">- Challenge: the twist and the timer.</p>
+        <p class="pl">- Bricks: Scan a piece, My bricks, Photo your pile, and What can I build?</p>
+        <p class="pl">- My builds: ideas I saved and ones I finished.</p>
+        <div class="pgap"></div>
+        <p class="pl">When I tap: Surprise me shakes like a dice.</p>
+        <p class="pl">Next shows the next step.</p>
+        <p class="pl">Save puts the idea in My builds.</p>
+        <p class="pl">Buy bricks opens the real LEGO shop (the app does not sell anything).</p>
+        <div class="pgap"></div>
+        <p class="pl">Photo scanning, using free tools only (no sign-up, no keys, nothing that costs money):</p>
+        <p class="pl">1. Scan a piece: I take or choose a photo of one brick.</p>
+        <p class="pl">The app sends it automatically to Brickognize (brickognize.com), a free brick-recognition service.</p>
+        <p class="pl">Show me the part name, its picture, the top match and how sure it is, and let me pick another match if it is wrong.</p>
+        <p class="pl">Say clearly on the screen: "Your photo is sent to Brickognize to identify the piece." Then add the piece to my brick list.</p>
+        <p class="pl">2. My bricks: a list saved on my phone.</p>
+        <p class="pl">I can change how many I have and pick the colour of each piece.</p>
+        <p class="pl">3. Photo your pile: the photo stays on my phone and is never uploaded.</p>
+        <p class="pl">The app only looks at the pixels and guesses the colour mix (like red 30%, blue 20%).</p>
+        <p class="pl">Label it clearly as a rough guess.</p>
+        <p class="pl">4. What can I build?: suggest builds that fit the pieces I scanned and the colours in my pile.</p>
+        <p class="pl">For each one show the bricks I have and the bricks I still need, simple steps and how hard it is.</p>
+        <p class="pl">Keep the random Challenge and the timer.</p>
+        <p class="pl">Keep a kind card that points to the free-to-start Brickit app, for scanning a whole pile at once.</p>
+        <div class="pgap"></div>
+        <p class="pl">The first time I open it, show me 3 quick steps on how it works.</p>
+    </div>
+  </details>
+
+  <a id="toAfter" class="go-after" href="/after">See the upgraded version →</a>
+</section>
+  </section>
+
+  <!-- SAVED -->
+  <section id="view-saved" class="view" hidden aria-labelledby="savedTitle">
+    <h2 id="savedTitle">Saved ideas</h2>
+    <p class="device-note">Saved on this device only.</p>
+    <ul id="savedList" class="saved-list"></ul>
+    <div id="savedEmpty" class="empty">
+      <p><strong>No saved ideas yet.</strong></p>
+      <p>Get an idea, then press <b>Save idea</b>.</p>
+      <button class="btn blue" type="button" data-go="idea">Get an idea</button>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section id="view-timer" class="view" hidden aria-labelledby="timerTitle">
+    <h2 id="timerTitle">Build timer</h2>
+    <p id="timerFor" class="timer-for">Pick a time and start building.</p>
+    <fieldset class="levels">
+      <legend>How long?</legend>
+      <div class="level-row">
+        <input type="radio" name="mins" id="m10" value="10"><label for="m10" class="lv">10 min</label>
+        <input type="radio" name="mins" id="m20" value="20" checked><label for="m20" class="lv">20 min</label>
+        <input type="radio" name="mins" id="m30" value="30"><label for="m30" class="lv">30 min</label>
+      </div>
+    </fieldset>
+    <p id="clock" class="clock" role="timer" aria-live="off">20:00</p>
+    <p id="timerMsg" class="timer-msg" aria-live="polite"></p>
+    <div class="actions">
+      <button id="tStart" class="btn red" type="button">Start</button>
+      <button id="tReset" class="btn plain" type="button">Reset</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="view-about" class="view" hidden aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About</h2>
+    <div class="card">
+      <h3>How to use it</h3>
+      <ol class="tips">
+        <li>Pick <b>Easy</b>, <b>Medium</b> or <b>Hard</b>.</li>
+        <li>Press <b>Surprise me!</b></li>
+        <li>Build it. Try the twist!</li>
+        <li>Press <b>Save idea</b> to keep it.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>For everyone</h3>
+      <ul class="plain-list">
+        <li>Free. No sign up.</li>
+        <li>Works with no internet once opened.</li>
+        <li>Press <b>A+</b> at the top for bigger words.</li>
+        <li>Works with a keyboard and screen readers.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Buying bricks</h3>
+      <p>"Buy bricks" opens the LEGO shop's own website in a new tab. This app does not sell anything and does not get money from it.</p>
+    </div>
+    <div class="card">
+      <h3>Your data</h3>
+      <p>Saved ideas stay on this device. Nothing is sent anywhere.</p>
+      <button id="clearSaved" class="btn plain" type="button">Delete all saved ideas</button>
+    </div>
+    <p class="legal">Not made by or linked to the LEGO Group. LEGO is a trademark of the LEGO Group. A class project.</p>
+  </section>
+</main>
+
+
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" type="button" data-view="idea" aria-current="page">Idea</button>
+  <button class="tab" type="button" data-view="saved">Saved <span id="savedCount" class="count" hidden></span></button>
+  <button class="tab" type="button" data-view="timer">Timer</button>
+  <button class="tab" type="button" data-view="about">About</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

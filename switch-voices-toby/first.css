@@ -1,0 +1,12 @@
+/* The plain page Toby's first prompt made. Change these to restyle. */
+:root{--idea-accent:#c4000f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Arial,sans-serif;font-size:16px;line-height:1.4}
+.bar{background:#e60012;color:#fff;padding:12px 16px;font-weight:700}
+.first{max-width:640px;margin:0 auto;padding:18px 16px}
+.tag{display:inline-block;margin:0 0 10px;padding:4px 10px;background:#ddd;border-radius:8px;font-size:15px}
+label{display:block;font-size:14px}
+select{font-size:14px;padding:2px}
+.list{padding-left:20px}
+.warn{color:#9b1c1c;font-weight:700;margin:4px 0}
+.small{font-size:13px;color:#666}

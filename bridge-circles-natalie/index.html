@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bridge Circles</title>
+<meta name="description" content="Help with loneliness and help with acting. Small groups of real people, tiny daily nudges, a buddy, and a full beginner guide to acting. Help is always one tap away.">
+<meta name="theme-color" content="#fbf6ef">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Circles">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="sr">Skip to content</a>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt=""><h1>Bridge Circles</h1></div>
+  <button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog">Need help now?</button>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="screen" class="screen"></div>
+
+  <section class="better" id="better" aria-labelledby="betterTitle">
+    <h2 id="betterTitle">If you had put this in your prompt, you would get this 🌻</h2>
+    <div class="b-step">
+      <h3>1. What you wrote</h3>
+      <blockquote class="their-words" id="studentWords">"Build an app that can help with loneliness and has an option that can help people with acting, for those who want help with knowing the full guide to acting and becoming an actor. It is for everyone who wants help with loneliness and acting."</blockquote>
+    </div>
+    <div class="b-step">
+      <h3>2. The better prompt</h3>
+      <label class="prompt-label" for="betterPrompt">Your better prompt</label>
+      <textarea id="betterPrompt" readonly rows="16">I want an app called Find Your People 🌻 that helps people who feel lonely find friendly places and make friends. It is for teenagers and adults who feel on their own and want to make friends. I don't do gym. Acting is a fun way to meet people, so the app has an acting corner too.
+
+First it asks me "What do you like doing?": my hobbies (I pick a few), indoors or outdoors, on my own or a small group, my best days and times, what time I want to get up, and how social I feel today from 1 to 5. It saves my answers on my phone and I can change them.
+
+Then there are 4 screens:
+1. Today: a routine of 4 small steps made from my answers: get up at my time, one small task, one bit of contact with someone, one thing outside. I tick them each day.
+2. Places near me: real places near me that match my hobbies (libraries, community centres, arts centres, theatres, parks, cafes, clubs), from my location or my postcode, using OpenStreetMap. Each place shows its name, what it is, how far away it is, and which of my hobbies it matches. Each place has two big buttons: "Visit their page" (their website, or a web search for their name and town if they have none) and "Get directions" (Google Maps directions to the place). It says the details may be out of date.
+3. Weekly check-in: "How connected did I feel this week, 1 to 5?", "What went well?" and "One small thing for next week". A line shows my progress over the weeks. Kind words only, never guilt.
+4. Acting corner: the 13-step guide to acting with ticks, a daily acting nudge, and a tool to practise lines.
+Under the places there is a "Find real people" box. For each thing I like, and each place, there are two buttons: "Find a group on Facebook" and "Find a meetup" on Meetup, with a clear note that they open Facebook or Meetup. There is also a warm "Talk to someone" box with real UK loneliness support: Marmalade Trust, The Mix (for under 25s) and the Campaign to End Loneliness tips page, plus Childline and Samaritans.
+A red "Need help now?" button is on every screen, with Childline, Samaritans and 999.
+
+How it looks: warm, happy and welcoming. A light background with sunny yellow, coral and soft teal. Rounded friendly cards, friendly icons and emoji, and kind words that cheer me on. Big text, big buttons, easy to read. The icon is a smiling sunflower.
+
+No sign-up, no accounts, no chatting to strangers, no chatbot. Everything saves on my phone.</textarea>
+      <button class="btn primary wide" id="copyBtn" type="button">Copy my better prompt</button>
+      <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="b-step">
+      <h3>3. What the extra details add</h3>
+      <ul class="adds" id="addsList">
+        <li>Who it is for<br>Kind, simple words</li>
+        <li>"I don't do gym"<br>No gyms in the places</li>
+        <li>A "What do you like doing?" quiz<br>Everything is picked from your answers</li>
+        <li>A daily routine of 4 small steps<br>Tick them off<br>No guilt</li>
+        <li>Real places from OpenStreetMap<br>Near you<br>Matched to your hobbies</li>
+        <li>Two big buttons on every place<br>Visit their page<br>Get directions</li>
+        <li>Buttons to find real people<br>Find a group on Facebook<br>Find a meetup</li>
+        <li>A "Talk to someone" box<br>Marmalade Trust, The Mix, Childline, Samaritans</li>
+        <li>A weekly check-in<br>A progress line<br>Kind words only</li>
+        <li>Colours, icon and friendly words<br>Sunny yellow, coral, soft teal</li>
+        <li>Your acting idea kept<br>13-step guide<br>Daily nudge<br>Line practice</li>
+        <li>Help on every screen<br>No sign-up<br>Saved on your phone only</li>
+      </ul>
+    </div>
+    <a class="go-btn" id="seeAfter" href="/after">See the upgraded version →</a>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Main" hidden>
+  <button class="tab" type="button" data-tab="home"><span aria-hidden="true">🏠</span>Home</button>
+  <button class="tab" type="button" data-tab="circles"><span aria-hidden="true">⭕</span>Circles</button>
+  <button class="tab" type="button" data-tab="acting"><span aria-hidden="true">🎭</span>Acting</button>
+  <button class="tab" type="button" data-tab="buddy"><span aria-hidden="true">🤝</span>Buddy</button>
+  <button class="tab" type="button" data-tab="me"><span aria-hidden="true">🙂</span>Me</button>
+</nav>
+
+<!-- Need help now? sheet -->
+<dialog id="helpSheet" aria-labelledby="helpTitle">
+  <div class="sheet-head"><h2 id="helpTitle">Need help now?</h2><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="muted" style="margin-bottom:14px">You are not on your own. These are real people, free to call.</p>
+  <a class="call" href="tel:08001111"><span aria-hidden="true">📞</span><span><strong>Childline</strong><span class="small muted">Free. For anyone under 19.</span></span><span class="num">0800 1111</span></a>
+  <a class="call" href="tel:116123"><span aria-hidden="true">📞</span><span><strong>Samaritans</strong><span class="small muted">Free. Any time, day or night.</span></span><span class="num">116 123</span></a>
+  <a class="call urgent" href="tel:999"><span aria-hidden="true">🚨</span><span><strong>Emergency</strong><span class="small muted">If you or someone is in danger right now.</span></span><span class="num">999</span></a>
+  <div class="card soft" style="margin-top:14px">
+    <h3>Tell a trusted adult</h3>
+    <p>A parent, carer, teacher, youth worker or doctor. You can say: "I'm not feeling okay. Can we talk?"</p>
+  </div>
+</dialog>
+
+<!-- Report sheet -->
+<dialog id="reportSheet" aria-labelledby="reportTitle">
+  <div class="sheet-head"><h2 id="reportTitle">Report</h2><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p id="reportWhat" style="margin-bottom:12px"></p>
+  <p class="muted" style="margin-bottom:10px">What happened? Pick one.</p>
+  <div class="chips" id="reportReasons"></div>
+  <p class="small muted" style="margin-top:14px">In the shared version, a trained moderator would see this. In this demo it stays on this phone only.</p>
+</dialog>
+
+<!-- Send a friendly chip sheet -->
+<dialog id="chipSheet" aria-labelledby="chipTitle">
+  <div class="sheet-head"><h2 id="chipTitle">Send a friendly message</h2><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p class="muted" style="margin-bottom:12px">Pick one. There is no typing, so nobody can share phone numbers or addresses.</p>
+  <div class="chips" id="chipList"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var b = document.getElementById("copyBtn"), ta = document.getElementById("betterPrompt"), msg = document.getElementById("copyMsg");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    function done(ok) { msg.textContent = ok ? "Copied! Paste it anywhere. ✓" : "Could not copy by itself. The text is selected: press and hold, then Copy."; }
+    function fallback() { var ok = false; try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand("copy"); } catch (e) {} done(ok); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(ta.value).then(function () { done(true); }, fallback); } else fallback();
+  });
+})();
+</script>
+</body>
+</html>

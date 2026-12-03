@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gym Finder</title>
+<meta name="description" content="Compare example prices for gym kit, find gyms near you on Google Maps, and use a workout timer and water tracker.">
+<meta name="theme-color" content="#1f2328">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gym Finder">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<!-- Cartoon pictures, drawn for this app (no brand logos). Used with <use href="#..."> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- The app logo: a map pin with a dumbbell inside -->
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <path d="M32 4C19.8 4 10 13.6 10 25.6 10 41 32 60 32 60s22-19 22-34.4C54 13.6 44.2 4 32 4z" fill="var(--pin)" stroke="var(--ink-line)" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="14" fill="#fff" stroke="var(--ink-line)" stroke-width="3"/>
+      <g fill="var(--ink-line)"><rect x="19" y="19" width="5" height="12" rx="1.5"/><rect x="40" y="19" width="5" height="12" rx="1.5"/><rect x="24" y="23" width="16" height="4" rx="1"/><rect x="16" y="21.5" width="3.5" height="7" rx="1"/><rect x="44.5" y="21.5" width="3.5" height="7" rx="1"/></g>
+    </symbol>
+    <symbol id="i-dumbbells" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round">
+        <rect x="6" y="18" width="10" height="28" rx="3" fill="var(--kit-a)"/><rect x="48" y="18" width="10" height="28" rx="3" fill="var(--kit-a)"/>
+        <rect x="16" y="23" width="6" height="18" rx="2" fill="var(--kit-b)"/><rect x="42" y="23" width="6" height="18" rx="2" fill="var(--kit-b)"/>
+        <rect x="22" y="29" width="20" height="6" rx="2" fill="#d6d9de"/></g>
+    </symbol>
+    <symbol id="i-kettlebell" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round">
+        <path d="M22 26c-2-14 22-14 20 0" fill="none" stroke-width="6"/>
+        <path d="M14 42c0-11 8-18 18-18s18 7 18 18c0 8-4 14-8 15H22c-4-1-8-7-8-15z" fill="var(--kit-a)"/>
+        <ellipse cx="25" cy="38" rx="4" ry="6" fill="#fff" opacity=".35" stroke="none"/></g>
+    </symbol>
+    <symbol id="i-mat" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round">
+        <path d="M6 40 L42 40 L42 52 L6 52 Z" fill="var(--kit-c)"/>
+        <ellipse cx="48" cy="34" rx="10" ry="18" fill="var(--kit-c)"/><ellipse cx="48" cy="34" rx="4" ry="8" fill="#fff"/></g>
+    </symbol>
+    <symbol id="i-bench" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 30 V20 M50 30 V20" fill="none"/><rect x="4" y="14" width="56" height="5" rx="2" fill="#d6d9de"/>
+        <rect x="2" y="9" width="7" height="15" rx="2" fill="var(--kit-a)"/><rect x="55" y="9" width="7" height="15" rx="2" fill="var(--kit-a)"/>
+        <rect x="8" y="32" width="48" height="9" rx="3" fill="var(--kit-b)"/>
+        <path d="M14 41 V56 M50 41 V56 M10 56 H18 M46 56 H54" fill="none"/></g>
+    </symbol>
+    <symbol id="i-bands" viewBox="0 0 64 64">
+      <g fill="none" stroke-width="6" stroke-linecap="round">
+        <ellipse cx="32" cy="32" rx="24" ry="14" stroke="var(--kit-a)"/><ellipse cx="32" cy="32" rx="16" ry="20" stroke="var(--kit-c)"/></g>
+      <g fill="none" stroke="var(--ink-line)" stroke-width="1.5"><ellipse cx="32" cy="32" rx="27" ry="17"/></g>
+    </symbol>
+    <symbol id="i-rope" viewBox="0 0 64 64">
+      <path d="M14 18 C10 50 54 50 50 18" fill="none" stroke="var(--kit-c)" stroke-width="4"/>
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round"><rect x="9" y="6" width="9" height="16" rx="4" fill="var(--kit-a)"/><rect x="46" y="6" width="9" height="16" rx="4" fill="var(--kit-a)"/></g>
+    </symbol>
+    <symbol id="i-roller" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round">
+        <path d="M14 20 H50 V44 H14 Z" fill="var(--kit-b)"/><ellipse cx="14" cy="32" rx="6" ry="12" fill="var(--kit-a)"/><ellipse cx="50" cy="32" rx="6" ry="12" fill="var(--kit-b)"/>
+        <path d="M24 20 V44 M34 20 V44 M44 20 V44" fill="none" stroke-width="2"/></g>
+    </symbol>
+    <symbol id="i-bottle" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3" stroke-linejoin="round">
+        <rect x="25" y="4" width="14" height="8" rx="2" fill="var(--kit-a)"/>
+        <path d="M22 16 Q22 12 26 12 H38 Q42 12 42 16 V56 Q42 60 38 60 H26 Q22 60 22 56 Z" fill="var(--water)"/>
+        <path d="M22 30 H42" fill="none" stroke-width="2"/></g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 64 64">
+      <path d="M32 4C20 4 11 13 11 25c0 15 21 35 21 35s21-20 21-35C53 13 44 4 32 4z" fill="var(--pin)" stroke="var(--ink-line)" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="8" fill="#fff" stroke="var(--ink-line)" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-timer" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="26" y="3" width="12" height="7" rx="2" fill="var(--kit-a)"/>
+        <circle cx="32" cy="37" r="23" fill="#fff"/><path d="M32 37 L32 22" fill="none"/><path d="M32 37 L42 42" fill="none"/></g>
+    </symbol>
+    <symbol id="i-moves" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="32" cy="11" r="6" fill="var(--kit-a)"/><path d="M32 18 V38 M32 24 L16 16 M32 24 L48 16 M32 38 L20 58 M32 38 L44 58"/></g>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 64 64">
+      <g stroke="var(--ink-line)" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M6 30 L30 6 H56 V32 L32 56 Z" fill="var(--kit-b)"/><circle cx="45" cy="17" r="5" fill="#fff"/></g>
+      <text x="30" y="40" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="var(--ink-line)">£</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+  <div>
+    <h1>Gym Finder</h1>
+    <p class="tagline">Cheap gym kit. Gyms near you.</p>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. KIT: cheapest prices -->
+  <section id="view-kit" class="view" aria-labelledby="kitTitle">
+    <div class="side">
+    <div class="hero">
+      <h2 id="kitTitle">Cheapest gym kit</h2>
+      <svg class="hero-art" aria-hidden="true"><use href="#i-dumbbells"/></svg>
+    </div>
+    <p class="example-banner" role="note"><strong>Example prices only:</strong> check the shop for real prices.</p>
+
+    <label for="kitSearch" class="lbl">Search for kit</label>
+    <input id="kitSearch" type="search" placeholder="For example: kettlebell" autocomplete="off">
+
+    <label for="kitSort" class="lbl">Sort</label>
+    <select id="kitSort">
+      <option value="cheap">Cheapest first</option>
+      <option value="az">A to Z</option>
+    </select>
+    </div>
+    <div class="mainc">
+    <ul id="kitList" class="cards" aria-live="polite"></ul>
+    <div id="kitEmpty" class="empty" hidden>
+      <svg aria-hidden="true"><use href="#i-dumbbells"/></svg>
+      <p>No kit matches that. Try a shorter word, like <strong>mat</strong>.</p>
+      <button type="button" class="btn ghost" id="kitClear">Show all kit</button>
+    </div>
+    </div>
+  </section>
+
+  <!-- 2. GYMS: find on Google Maps -->
+  <section id="view-gyms" class="view" aria-labelledby="gymsTitle" hidden>
+    <div class="side">
+    <div class="hero">
+      <h2 id="gymsTitle">Find gyms near you</h2>
+      <svg class="hero-art" aria-hidden="true"><use href="#i-pin"/></svg>
+    </div>
+    <form id="gymForm" class="box" novalidate>
+      <label for="place" class="lbl">Your town or postcode</label>
+      <input id="place" type="text" inputmode="text" autocomplete="address-level2" placeholder="For example: Leeds" maxlength="60" aria-describedby="placeMsg">
+      <p id="placeMsg" class="msg" aria-live="polite"></p>
+      <button type="submit" class="btn">
+        <svg aria-hidden="true"><use href="#i-pin"/></svg> Find gyms <span class="small">(opens Google Maps)</span>
+      </button>
+    </form>
+    <p class="or">or</p>
+    <button type="button" class="btn ghost" id="useLoc">Use my location</button>
+    <p id="locMsg" class="msg" aria-live="polite"></p>
+    </div>
+    <div class="mainc">
+    <div id="recentWrap" hidden>
+      <h3>Places you searched</h3>
+      <div id="recent" class="chips"></div>
+      <button type="button" class="link" id="clearRecent">Clear this list</button>
+    </div>
+
+    <div class="tip">
+      <p><strong>Tip:</strong> Google Maps shows each gym's opening times. Times can change, so check with the gym before you go.</p>
+      <p class="quiet">Gym Finder never saves your location. Places you type are saved on this phone only.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. TIMER -->
+  <section id="view-timer" class="view" aria-labelledby="timerTitle" hidden>
+    <div class="hero">
+      <h2 id="timerTitle">Workout timer</h2>
+      <svg class="hero-art" aria-hidden="true"><use href="#i-timer"/></svg>
+    </div>
+    <div class="clock-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" class="ring-bg"/>
+        <circle cx="100" cy="100" r="88" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="clock" id="clock" role="timer" aria-live="off">1:00</div>
+    </div>
+    <p id="timerSay" class="sr-only" aria-live="assertive"></p>
+    <p id="timerFor" class="timer-for" hidden></p>
+
+    <div class="row">
+      <button type="button" class="btn big" id="startBtn">Start</button>
+      <button type="button" class="btn ghost big" id="resetBtn">Reset</button>
+    </div>
+
+    <h3>Pick a time</h3>
+    <div class="chips" id="presets">
+      <button type="button" class="chip" data-sec="30">30 sec</button>
+      <button type="button" class="chip" data-sec="60" aria-pressed="true">1 min</button>
+      <button type="button" class="chip" data-sec="120">2 min</button>
+      <button type="button" class="chip" data-sec="300">5 min</button>
+      <button type="button" class="chip" data-sec="600">10 min</button>
+    </div>
+    <details class="box">
+      <summary>Choose my own time</summary>
+      <div class="two">
+        <div><label for="tMin" class="lbl">Minutes</label><input id="tMin" type="number" inputmode="numeric" min="0" max="59" value="1"></div>
+        <div><label for="tSec" class="lbl">Seconds</label><input id="tSec" type="number" inputmode="numeric" min="0" max="59" value="0"></div>
+      </div>
+      <p id="tMsg" class="msg" aria-live="polite"></p>
+      <button type="button" class="btn" id="setOwn">Set time</button>
+    </details>
+    <label class="check"><input type="checkbox" id="beepOn" checked> Beep and buzz when time is up</label>
+  </section>
+
+  <!-- 4. WORKOUTS -->
+  <section id="view-moves" class="view" aria-labelledby="movesTitle" hidden>
+    <div class="hero">
+      <h2 id="movesTitle">Easy workouts</h2>
+      <svg class="hero-art" aria-hidden="true"><use href="#i-moves"/></svg>
+    </div>
+    <p class="safety" role="note">Go at your own pace. Stop if anything hurts. If you are not sure a move is right for you, check with a doctor or a gym trainer first.</p>
+    <ul id="moveList" class="cards"></ul>
+  </section>
+
+  <!-- 5. WATER: bottle measure -->
+  <section id="view-water" class="view" aria-labelledby="waterTitle" hidden>
+    <div class="hero">
+      <h2 id="waterTitle">Water bottle measure</h2>
+      <svg class="hero-art" aria-hidden="true"><use href="#i-bottle"/></svg>
+    </div>
+    <div class="water-top">
+      <div class="big-bottle" aria-hidden="true">
+        <div class="cap"></div>
+        <div class="glass"><div class="fill" id="waterFill"></div></div>
+      </div>
+      <div>
+        <p class="water-num"><span id="waterMl">0</span> ml</p>
+        <p class="quiet">today, of your goal <span id="waterGoalShow">2000</span> ml</p>
+        <p id="waterSay" class="water-say" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <label for="bottleSize" class="lbl">My bottle holds</label>
+    <select id="bottleSize">
+      <option value="330">330 ml (small can size)</option>
+      <option value="500" selected>500 ml</option>
+      <option value="750">750 ml</option>
+      <option value="1000">1 litre</option>
+    </select>
+    <div class="row">
+      <button type="button" class="btn big" id="addBottle">+ 1 bottle</button>
+      <button type="button" class="btn ghost big" id="addHalf">+ half</button>
+    </div>
+    <button type="button" class="link" id="undoWater" disabled>Undo last</button>
+
+    <details class="box">
+      <summary>Change my goal</summary>
+      <label for="waterGoal" class="lbl">My goal for a day (ml)</label>
+      <input id="waterGoal" type="number" inputmode="numeric" min="250" max="6000" step="250" value="2000">
+      <p id="goalMsg" class="msg" aria-live="polite"></p>
+      <button type="button" class="btn" id="saveGoal">Save goal</button>
+      <p class="quiet">2000 ml is just a starting number, not advice. Pick a goal that suits you, or ask a doctor.</p>
+    </details>
+    <p class="quiet">Starts again at 0 each day. Saved on this phone only.</p>
+  </section>
+</main>
+
+<!-- BOTTOM OF THE ORIGINAL PAGE: what a better prompt would have given (22 Oct 2026) -->
+<section class="better" id="better" aria-labelledby="betterTitle">
+  <h2 id="betterTitle">If you had put this in your prompt, you would get this</h2>
+
+  <h3>Your words</h3>
+  <ul class="lines words">
+    <li>"a gym [unclear] app, a [unclear] app."</li>
+    <li>"Shows cheapest prices and locations where the gyms are."</li>
+    <li>"Use a Google Maps logo and dumbbells and fitness equipment as a cartoon imagery and a logo."</li>
+    <li>"a [unclear] have the [unclear]."</li>
+  </ul>
+  <p class="lines-note">[unclear] = we could not read it.</p>
+
+  <h3>The better prompt</h3>
+  <ul class="lines">
+    <li>Name it: Gym Finder.</li>
+    <li>Say who it is for.</li>
+    <li>Put your top 3 things first.</li>
+    <li>1. Find real gyms near me.</li>
+    <li>Use my location or my postcode.</li>
+    <li>Use a free map. No key. No sign-up.</li>
+    <li>Pick how far: 2, 5 or 10 km.</li>
+    <li>Nearest first.</li>
+    <li>2. Prices. No made-up prices.</li>
+    <li>"Check price" opens the gym's own site.</li>
+    <li>Save the gyms I like.</li>
+    <li>3. A workout timer.</li>
+    <li>Rounds.</li>
+    <li>Rest breaks.</li>
+    <li>It beeps.</li>
+    <li>It buzzes.</li>
+    <li>Say what each screen does.</li>
+    <li>Say what happens on each tap.</li>
+    <li>Say what to do when things go wrong.</li>
+    <li>Say how it should look.</li>
+  </ul>
+
+  <h3>What you would get</h3>
+  <ul class="lines good">
+    <li>Real gyms, live.</li>
+    <li>Nearest first.</li>
+    <li>Honest prices.</li>
+    <li>"Open in maps" on every gym.</li>
+    <li>Save the ones you like.</li>
+    <li>Kind help when something fails.</li>
+  </ul>
+
+  <details class="whole">
+    <summary>Show the whole better prompt</summary>
+    <label for="betterPrompt" class="lbl">The better prompt (you can copy it)</label>
+    <textarea id="betterPrompt" readonly rows="12">I want an app called Gym Finder. It helps people like me find a gym near them that doesn't cost too much, so we can start going to the gym.
+
+My top 3 things (most important first):
+1. Find real gyms near me, live. Use my phone's location, or let me type my postcode or town. Use a free map (OpenStreetMap), no key and no sign-up. Let me pick how far: 2, 5 or 10 km. Show the nearest first, with how far away it is, the address, and the phone number or website if the map has them. Each gym has an "Open in maps" button.
+2. Gym prices, but honest. Don't make up any prices. Prices change and aren't in one free place, so each gym gets a "Check price on their website" button. If the map has no website, give a web search for that gym's prices and say clearly it's a search. Let me save the gyms I like on my phone to compare.
+3. Workout timer. A big timer with rounds and rest breaks. It beeps and buzzes when time is up.
+
+Later, not now: a workouts list, a water bottle measure and a calorie counter.
+
+Screens: 3 tabs at the bottom: Near me, Saved and Timer. One job on each screen.
+- Near me: how far, a big "Use my location" button, a postcode box, then a list of gym cards.
+- Saved: the gyms I saved, with the same buttons.
+- Timer: a big clock in a circle, Start and Reset buttons, and buttons to pick the time, the rest and the rounds.
+
+What happens when I tap:
+- "Use my location" asks my phone first, then shows real gyms near me.
+- "Check price" opens that gym's own website (or a clearly labelled web search).
+- "Open in maps" shows the gym on a map so I can get there.
+- "Save" keeps a gym on my list, even after I close the app.
+- "Start" makes the timer count down. It shows "Work" or "Rest" and which round I am on.
+
+If something goes wrong, tell me kindly what to do: location turned off, no internet, the map is busy, or no gyms found.
+
+The first time I open it, show a short hello that says what the 3 things are.
+
+Look: grey and black like my pencil drawing, with one bright orange for the map pin and the buttons. Big cartoon pictures of dumbbells and gym kit. The logo is a map pin with a dumbbell inside. Big writing and big buttons so it is easy to use.</textarea>
+    <button type="button" class="btn" id="copyBtn">Copy the better prompt</button>
+    <p id="copyMsg" class="msg ok" aria-live="polite"></p>
+  </details>
+
+  <a class="ba-flip" id="seeUpgraded" href="/after">See the upgraded version →</a>
+</section>
+
+<nav class="tabs" aria-label="Main">
+  <button type="button" class="tab" data-view="kit" aria-current="page"><svg aria-hidden="true"><use href="#i-tag"/></svg>Kit</button>
+  <button type="button" class="tab" data-view="gyms"><svg aria-hidden="true"><use href="#i-pin"/></svg>Gyms</button>
+  <button type="button" class="tab" data-view="timer"><svg aria-hidden="true"><use href="#i-timer"/></svg>Timer</button>
+  <button type="button" class="tab" data-view="moves"><svg aria-hidden="true"><use href="#i-moves"/></svg>Workouts</button>
+  <button type="button" class="tab" data-view="water"><svg aria-hidden="true"><use href="#i-bottle"/></svg>Water</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
