@@ -2,7 +2,7 @@
   "name": "Random Build Ideas",
   "short_name": "Build Ideas",
   "description": "Random building ideas for your LEGO bricks. Press Surprise me, then build. Not made by or linked to the LEGO Group.",
-  "start_url": ".",
+  "start_url": "/after",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffdf3",

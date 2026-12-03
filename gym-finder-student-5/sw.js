@@ -1,6 +1,6 @@
 // Offline: keep BOTH pages (BEFORE at "/" and AFTER at "/after") on the phone.
 // Bump VERSION when files change.
-const VERSION = "gym-finder-v6-nom";
+const VERSION = "gym-finder-v6-nom-home";
 const FILES = [
   "./", "index.html", "style.css", "app.js",
   "after", "after.html", "after.css", "after.js",

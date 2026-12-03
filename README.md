@@ -17,6 +17,7 @@ These are the websites built from those prompts. **They are yours: download them
 | [Coast Bus Helper](bus-tracker-student/) | a student | [Open](https://class-bus-tracker.vercel.app) |
 | [Voice Game Finder](switch-voices-toby/) | Toby | [Open](https://class-switch-voices.vercel.app) |
 | [My Day: Reminders & Ideas](reminders-ideas-ellie/) | Ellie | [Open](https://class-reminders-ideas.vercel.app) |
+| [Hear & Help](hearing-support-student-7/) | Student 7 | [Open](https://class-hearing-support.vercel.app) |
 | [Photo Studio](photo-studio-class-idea/) | the class | [Open](https://class-photo-studio.vercel.app) |
 | [Walk and Talk](walk-and-talk-class-idea/) | the class | [Open](https://class-walk-and-talk.vercel.app) |
 | [Daily Diary](daily-diary-liam-demo/) | Liam (the class demo) | — |

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hear &amp; Help</title>
+  <meta name="description" content="Hearing support: read text out loud, see speech as big words, show a message, and find real help.">
+  <meta name="theme-color" content="#1b4f9c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the app</a>
+  <header class="bar">
+    <button class="home-btn" id="homeBtn" type="button" aria-label="Home" hidden>⌂ Home</button>
+    <h1><img src="icon-192.png" alt="" width="36" height="36"> Hear &amp; Help</h1>
+    <button class="size-btn" id="sizeBtn" type="button" aria-label="Make the writing bigger">A+</button>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="screen" aria-labelledby="homeTitle">
+      <h2 id="homeTitle">What do you need help with?</h2>
+      <div class="choices">
+        <button class="big pink" type="button" data-go="read"><span aria-hidden="true">🔊</span>Read it to me</button>
+        <button class="big pink" type="button" data-go="captions"><span aria-hidden="true">💬</span>Show me what's said</button>
+        <button class="big pink" type="button" data-go="words"><span aria-hidden="true">🔠</span>Big words</button>
+        <button class="big green" type="button" data-go="help"><span aria-hidden="true">🙋</span>Talk to a real person</button>
+      </div>
+      <p class="small">No sign-up. Nothing is saved online. Works on phones and computers.</p>
+    </section>
+
+    <!-- READ IT TO ME -->
+    <section id="read" class="screen" aria-labelledby="readTitle" hidden>
+      <h2 id="readTitle"><span aria-hidden="true">🔊</span> Read it to me</h2>
+      <p class="hint">Type or paste any writing. Your phone reads it out loud.</p>
+      <label for="readText" class="label">Your writing</label>
+      <textarea id="readText" rows="6" placeholder="Paste or type here…"></textarea>
+      <div class="row">
+        <button class="mid" id="pasteBtn" type="button">📋 Paste</button>
+        <button class="mid" id="clearRead" type="button">✕ Clear</button>
+      </div>
+      <p class="label" id="speedLabel">Speed</p>
+      <div class="chips" role="group" aria-labelledby="speedLabel">
+        <button class="chip" type="button" data-rate="0.7" aria-pressed="false">🐢 Slow</button>
+        <button class="chip" type="button" data-rate="1" aria-pressed="true">Normal</button>
+        <button class="chip" type="button" data-rate="1.3" aria-pressed="false">🐇 Fast</button>
+      </div>
+      <div class="row">
+        <button class="big pink" id="playBtn" type="button">▶ Read it out</button>
+        <button class="big blue" id="stopBtn" type="button" disabled>■ Stop</button>
+      </div>
+      <p class="reading" id="reading" aria-live="polite"></p>
+      <p class="msg" id="readMsg" role="status"></p>
+    </section>
+
+    <!-- CAPTIONS -->
+    <section id="captions" class="screen" aria-labelledby="capTitle" hidden>
+      <h2 id="capTitle"><span aria-hidden="true">💬</span> Show me what's said</h2>
+      <p class="hint">Press Start. Hold your phone near the person talking. Their words show up below.</p>
+      <div class="row">
+        <button class="big pink" id="listenBtn" type="button">🎤 Start listening</button>
+        <button class="big blue" id="unlistenBtn" type="button" disabled>■ Stop</button>
+      </div>
+      <div class="caption-box" id="captionBox" aria-live="polite"><span class="placeholder">Words will show here.</span></div>
+      <div class="row">
+        <button class="mid" id="clearCap" type="button">✕ Clear</button>
+        <button class="mid" id="capBigger" type="button">A+ Bigger</button>
+      </div>
+      <p class="msg" id="capMsg" role="status"></p>
+      <p class="small">Your phone may send the sound to Google or Apple to turn it into words. Nothing is kept by this app.</p>
+    </section>
+
+    <!-- BIG WORDS -->
+    <section id="words" class="screen" aria-labelledby="wordsTitle" hidden>
+      <h2 id="wordsTitle"><span aria-hidden="true">🔠</span> Big words</h2>
+      <p class="hint">Show a message to someone. Tap one, or type your own.</p>
+      <div class="phrases" id="phrases"></div>
+      <label for="ownWords" class="label">Your own message</label>
+      <input id="ownWords" type="text" maxlength="120" placeholder="e.g. Please write it down">
+      <div class="row">
+        <button class="big pink" id="showOwn" type="button">Show it big</button>
+        <button class="mid" id="saveOwn" type="button">☆ Save it</button>
+      </div>
+      <p class="msg" id="wordsMsg" role="status"></p>
+    </section>
+
+    <!-- REAL HELP -->
+    <section id="help" class="screen" aria-labelledby="helpTitle" hidden>
+      <h2 id="helpTitle"><span aria-hidden="true">🙋</span> Talk to a real person</h2>
+      <p class="hint">Real UK help for people who are deaf or have hearing loss. These links open the real websites.</p>
+      <a class="card-link" href="https://rnid.org.uk" target="_blank" rel="noopener">
+        <b>RNID</b><span>The UK charity for deaf people and hearing loss. Free information by phone, text, email or online chat. ↗</span></a>
+      <a class="card-link" href="https://www.relayuk.bt.com" target="_blank" rel="noopener">
+        <b>Relay UK</b><span>Type what you want to say on a phone call; a helper speaks it, and types back what's said. ↗</span></a>
+      <a class="card-link" href="https://www.emergencysms.net" target="_blank" rel="noopener">
+        <b>emergencySMS</b><span>Register your phone so you can text 999 in an emergency. Do it before you need it. ↗</span></a>
+      <div class="urgent"><b>In an emergency:</b> text 999 (after registering with emergencySMS), or call <b>18000</b> to reach 999 by Relay UK.</div>
+    </section>
+  </main>
+
+  <div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Big message">
+    <p id="showText"></p>
+    <button class="big pink" id="closeShow" type="button">✕ Close</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

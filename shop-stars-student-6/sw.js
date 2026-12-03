@@ -1,5 +1,5 @@
 // Offline: keep BOTH pages (BEFORE at "/" and AFTER at "/after") on the phone. Bump VERSION when files change.
-const VERSION = "cheap-shop-v8-round2";
+const VERSION = "cheap-shop-v8-round2-home";
 const FILES = [
   "./", "index.html", "style.css", "app.js",
   "after.html", "after.css", "after-v2.css", "after.js",

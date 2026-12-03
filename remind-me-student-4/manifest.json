@@ -2,7 +2,7 @@
   "name": "Remind me",
   "short_name": "Remind me",
   "description": "My reminder to go to the shop and get chocolate. Comfort food. Works offline. Private to your phone.",
-  "start_url": "./",
+  "start_url": "/after",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -2,7 +2,7 @@
   "name": "Christmas Gift Ideas",
   "short_name": "Gift Ideas",
   "description": "Christmas gift ideas for family and friends. Find them in Sports Direct and send a list link.",
-  "start_url": ".",
+  "start_url": "/after",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffaf2",

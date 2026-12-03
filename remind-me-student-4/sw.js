@@ -4,7 +4,7 @@
 // 3. If the browser allows Periodic Background Sync, wakes up now and then and shows
 //    anything that became due while the app was closed. (No server = no real web push.)
 // Three pages: BEFORE ("./" = index.html), AFTER ("after" = after.html) and SIMPLE ("simple" = simple.html).
-const VERSION = "remind-me-v9-round2";
+const VERSION = "remind-me-v9-round2-home";
 const FILES = ["./", "index.html", "style.css", "app.js", "choc-art.js", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "after", "after.html", "after.css", "after.js", "after-art.js",
   ...["choc", "bag", "moon", "water", "pill", "book", "dog", "phone", "sun", "heart", "star", "cake"].map((a) => "art/" + a + ".png"),   // sticker pictures for pop-ups

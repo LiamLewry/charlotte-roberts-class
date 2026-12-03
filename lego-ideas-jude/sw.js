@@ -1,5 +1,5 @@
 // Offline: keep both pages (BEFORE and AFTER) on the phone. Bump VERSION when files change.
-const VERSION = "lego-ideas-v8-round2";
+const VERSION = "lego-ideas-v8-round2-home";
 const FILES = [
   "./", "index.html", "style.css", "app.js",
   "after", "after.html", "after.css", "after.js", "after-v2.css", "after-v2.js",

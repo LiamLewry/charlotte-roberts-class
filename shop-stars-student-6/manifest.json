@@ -2,7 +2,7 @@
   "name": "Cheap Shop Finder",
   "short_name": "Cheap Shop",
   "description": "Find the cheapest shop for your basket of shopping. Example prices only, not live. Saved on this device.",
-  "start_url": ".",
+  "start_url": "/after",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f8ef",

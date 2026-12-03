@@ -2,7 +2,7 @@
   "name": "Gym Finder",
   "short_name": "Gym Finder",
   "description": "Example prices for cheap gym kit, find gyms on Google Maps, workout timer and water bottle measure.",
-  "start_url": ".",
+  "start_url": "/after",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f3ef",

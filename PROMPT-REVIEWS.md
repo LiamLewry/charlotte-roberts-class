@@ -35,6 +35,7 @@ Spelling does not count. Only the student's own words were scored (not versions 
 | Natalie | [Bridge Circles](bridge-circles-natalie/) | 15 | 9 | 8 | 0 | 0 | 4 | **36** |
 | Alex | [Shape Jump](shape-jump-alex/) | 6 | 0 | 0 | 0 | 0 | 4 | **10** |
 | Callum | [Train & Journey Planner](journey-planner-callum/) | — | — | — | — | — | — | **Not scored** |
+| Student 7 | [Hear & Help](hearing-support-student-7/) | — | — | — | — | — | — | **Not scored** |
 
 ---
 
@@ -148,6 +149,9 @@ Spelling does not count. Only the student's own words were scored (not versions 
 - Naming another company's game isn't enough. Describe **your** game: what the player is, what they jump over, how you score.
 - Add the buttons (Play, Jump, Restart), the colours and the screens.
 - Ask for your own artwork and levels, not a copy.
+
+## Student 7: Hear & Help (not scored)
+Student 7's worksheet was not sent, only the feedback notes. From those notes: a great idea that helps people with hearing loss, with colours picked (blue and green, pink buttons), a drawn help screen asking "What do you need help with?", and talking to a real person. The app was built from those notes. If the worksheet turns up, it can be scored the same way.
 
 ## Callum: Train & Journey Planner (not scored)
 Only the AI-improved version of Callum's prompt was sent, not his own first words. If his worksheet turns up, it can be scored the same way.
