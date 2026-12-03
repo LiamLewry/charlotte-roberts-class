@@ -16,3 +16,6 @@ Not online yet: open it on your computer (see below).
 - It is plain HTML, CSS and JavaScript. No accounts, no keys, nothing to install.
 - Change the colours in the `:root` block at the top of the CSS file.
 - Put it online for free with Vercel or GitHub Pages.
+
+## Your prompt review
+See [PROMPT-REVIEWS.md](../PROMPT-REVIEWS.md) for your score, what you did well, and what to add next time.

@@ -30,8 +30,10 @@ Most folders have two pages. `index.html` is what your first prompt made. `after
 Say who it's for, what it does, how it looks, and what each button does, and you'll get a much better app.
 
 ## Want to take your idea further?
-If you want help taking your website further, or you have a new idea, get in touch with Liam:
-CONTACT_PLACEHOLDER
+If you want help taking your website further, or you have a new idea, ask Charlotte to pass a message to Liam.
+
+## How well was each prompt written?
+See **[PROMPT-REVIEWS.md](PROMPT-REVIEWS.md)**: a score out of 100 for each student's prompt, what they did well, and what to add next time.
 
 ## Good to know
 - No AI chat, no sign-ups and no keys in any site. Data is saved on your own phone only.

@@ -17,3 +17,6 @@ A big-button photo editor: crop, light, filters, words and stickers.
 - Change the colours in the `:root` block at the top of the CSS file.
 - Put it online for free with Vercel or GitHub Pages.
 - More steps: [STUDENT-INSTRUCTIONS.md](STUDENT-INSTRUCTIONS.md)
+
+## Your prompt review
+See [PROMPT-REVIEWS.md](../PROMPT-REVIEWS.md) for your score, what you did well, and what to add next time.
