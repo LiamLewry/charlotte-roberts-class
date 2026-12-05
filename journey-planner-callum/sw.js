@@ -1,6 +1,6 @@
-// Offline: keep the app shell on the phone. Bump VERSION when files change.
+﻿// Offline: keep the app shell on the phone. Bump VERSION when files change.
 // Only this app's own files are cached. Map / postcode lookups always go to the network.
-const VERSION = "journey-v5-round2";
+const VERSION = "journey-v6-az";
 const FILES = ["./", "index.html", "style.css", "trains.css", "app.js", "trains.js", "stations.js", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

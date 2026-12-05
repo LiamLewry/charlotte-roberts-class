@@ -68,3 +68,10 @@ body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .t-toast.show { opacity: 1; }
 @media (min-width: 800px) { .t-grid { grid-template-columns: repeat(4, 1fr); } .st-btns { grid-template-columns: 1fr 1fr; } .t-tabs { left: 50%; right: auto; width: min(680px, 100%); transform: translateX(-50%); border-radius: 18px 18px 0 0; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* A to Z station browser (5 Dec 2026) */
+.az { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin-bottom: 10px; }
+.az-btn { min-height: 44px; border-radius: 10px; border: 2px solid var(--pick-border); background: var(--pick); color: var(--bg); font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.az-btn[aria-pressed="true"] { background: var(--bg); color: #fff; }
+.az-btn:focus-visible { outline: 3px solid var(--rail-red); outline-offset: 2px; }
+#stList { max-height: 60vh; overflow-y: auto; }

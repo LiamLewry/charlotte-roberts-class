@@ -9,8 +9,16 @@
   let T = { station: null, appts: [] };
   try { T = Object.assign(T, JSON.parse(localStorage.getItem(TKEY) || "{}")); } catch (e) { /* fresh */ }
   const tsave = () => { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) { /* blocked */ } };
-  const ST = (typeof STATIONS !== "undefined" ? STATIONS : []).map(([name, crs, lat, lon]) => ({ name, crs, lat, lon }));
-  const byCrs = (c) => ST.find((s) => s.crs === c);
+  // Read the station list when first needed, not at load. Some preview sites (e.g. GitHub
+  // previews used at college) load stations.js late, which made every search come back empty.
+  let stCache = [];
+  const ST = () => {
+    if (!stCache.length && typeof STATIONS !== "undefined")
+      stCache = STATIONS.map(([name, crs, lat, lon]) => ({ name, crs, lat, lon })).sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
+    return stCache;
+  };
+  const byCrs = (c) => ST().find((s) => s.crs === c);
+  const az = (a, b) => a.name.localeCompare(b.name, "en-GB");
   const norm = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
   const RTT = "https://www.realtimetrains.co.uk/search/";
   const links = {
@@ -33,24 +41,32 @@
   function search(q) {
     const n = norm(q); if (n.length < 2) return [];
     const up = q.trim().toUpperCase();
-    const code = /^[A-Z]{3}$/.test(up) ? ST.filter((s) => s.crs === up) : [];
-    const starts = ST.filter((s) => norm(s.name).startsWith(n));
-    const has = ST.filter((s) => !norm(s.name).startsWith(n) && norm(s.name).includes(n));
-    return [...new Set(code.concat(starts, has))].slice(0, 8);
+    const code = /^[A-Z]{3}$/.test(up) ? ST().filter((s) => s.crs === up) : [];
+    // A to Z: names that start with what you typed first, then names that contain it.
+    const starts = ST().filter((s) => norm(s.name).startsWith(n)).sort(az);
+    const has = ST().filter((s) => !norm(s.name).startsWith(n) && norm(s.name).includes(n)).sort(az);
+    return [...new Set(code.concat(starts, has))].slice(0, 12);
   }
+  // Browse by first letter, A to Z
+  const byLetter = (L) => ST().filter((s) => s.name[0].toUpperCase() === L);
   // A station picker: input + matching buttons. onPick(station)
   function picker(input, list, onPick) {
-    const draw = () => {
+    const fill = (items) => {
       list.replaceChildren();
-      search(input.value).forEach((s) => {
+      items.forEach((s) => {
         const b = mk("button", "pick-st"); b.type = "button";
         b.append(mk("strong", null, s.name), mk("span", "crs", s.crs));
         b.addEventListener("click", () => { input.value = s.name; list.replaceChildren(); onPick(s); });
         list.append(b);
       });
+    };
+    const draw = () => {
+      fill(search(input.value));
       if (input.value.trim().length >= 2 && !list.children.length) list.append(mk("p", "hint", "No station found. Check the spelling."));
     };
     input.addEventListener("input", draw);
+    input.addEventListener("keyup", draw); // some phone keyboards are slow to send "input"
+    return { fill };
   }
 
   /* ---------- screens + tabs ---------- */
@@ -89,7 +105,22 @@
     row.append(m, p); box.append(row);
     box.append(mk("p", "hint", "Live times open Realtime Trains or National Rail. They are real and free."));
   }
-  picker(g("stInput"), g("stList"), setStation);
+  const stPick = picker(g("stInput"), g("stList"), setStation);
+  // A to Z buttons: tap a letter to see every station starting with it, in order
+  (() => {
+    const row = g("stAZ"); if (!row) return;
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((L) => {
+      const b = mk("button", "az-btn", L); b.type = "button"; b.setAttribute("aria-label", "Stations starting with " + L);
+      b.addEventListener("click", () => {
+        g("stInput").value = "";
+        const items = byLetter(L);
+        stPick.fill(items);
+        if (!items.length) g("stList").append(mk("p", "hint", "No stations start with " + L + "."));
+        row.querySelectorAll(".az-btn").forEach((x) => x.removeAttribute("aria-pressed")); b.setAttribute("aria-pressed", "true");
+      });
+      row.append(b);
+    });
+  })();
 
   /* ---------- Live Train Map ---------- */
   function renderMap() {
@@ -100,7 +131,7 @@
     const d = 0.025, src = `https://www.openstreetmap.org/export/embed.html?bbox=${(s.lon - d * 1.6).toFixed(4)},${(s.lat - d).toFixed(4)},${(s.lon + d * 1.6).toFixed(4)},${(s.lat + d).toFixed(4)}&layer=mapnik&marker=${s.lat},${s.lon}`;
     const f = g("mapFrame"); if (f.dataset.src !== src) { f.src = src; f.dataset.src = src; }
     g("mapLive").replaceChildren(out(links.pass(s), "🚄 Live trains at " + s.name + " ↗", "btn primary wide"));
-    const near = ST.filter((x) => x.crs !== s.crs).map((x) => ({ x, k: kmBetween(s, x) })).filter((o) => o.k <= 12).sort((a, b) => a.k - b.k).slice(0, 6);
+    const near = ST().filter((x) => x.crs !== s.crs).map((x) => ({ x, k: kmBetween(s, x) })).filter((o) => o.k <= 12).sort((a, b) => a.k - b.k).slice(0, 6);
     const ul = g("nearSt"); ul.replaceChildren();
     near.forEach(({ x, k }) => {
       const b = mk("button", "pick-st"); b.type = "button";
