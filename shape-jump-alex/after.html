@@ -17,7 +17,8 @@
 <section id="home" class="screen" aria-labelledby="hHome">
   <div class="logo" aria-hidden="true"><span class="sq"></span><span class="tri"></span></div>
   <h1 id="hHome">Shape Jump</h1>
-  <button id="playBtn" class="big play">▶ Play</button>
+  <button id="playBtn" class="big play">▶ Play (Easy)</button>
+  <button id="hardBtn" class="big hard">🔥 Hard mode</button>
   <ul class="how">
     <li>You are the blue square.</li>
     <li>Tap the screen to jump.</li>
@@ -25,15 +26,17 @@
     <li>Jump over the triangles.</li>
     <li>You can land on blocks.</li>
     <li>Reach the green flag to finish a level.</li>
+    <li>Hard mode: 5 fast levels. Land on floating platforms. Don't jump into red roofs.</li>
   </ul>
-  <p class="best">Best score: <b id="bestHome">0</b></p>
+  <p class="best">Best (Easy): <b id="bestHome">0</b> · Best (Hard): <b id="bestHard">0</b></p>
   <button id="soundBtn" class="small" aria-pressed="true">🔊 Sound on</button>
 </section>
 
 <!-- GAME SCREEN -->
 <section id="game" class="screen" hidden aria-label="Game">
   <div class="hud">
-    <span>Level <b id="lvl">1</b>/3</span>
+    <span>Level <b id="lvl">1</b>/<span id="lvlCount">3</span> <span id="lvlName" class="lvl-name"></span></span>
+    <span id="attemptWrap" hidden>Attempt <b id="attempt">1</b></span>
     <span>Points <b id="score">0</b></span>
   </div>
   <div class="stage">
@@ -52,10 +55,12 @@
   <p class="final">Best: <b id="bestOver">0</b></p>
   <p id="overMsg" class="msg">You hit an obstacle.</p>
   <button id="restartBtn" class="big play">↻ Restart</button>
+  <button id="hardFromOver" class="big hard" hidden>🔥 Try Hard mode</button>
   <button id="homeBtn" class="big home">🏠 Home</button>
 </section>
 
 <footer class="note">Original shapes, sounds and levels. Not the real Geometry Dash.</footer>
+<script src="levels.js"></script>
 <script src="after.js"></script>
 </body>
 </html>

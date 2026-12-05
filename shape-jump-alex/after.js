@@ -1,31 +1,25 @@
 // Shape Jump - an original shape-jumping game (Alex's improved prompt).
 // Logical world is 800 x 400; the canvas scales to fit the screen.
+// Levels + physics live in levels.js (shared with check-levels.js, which proves every level can be beaten).
+// 5 Dec 2026: Hard mode added (5 new levels, instant retry, attempt counter). Easy = the original 3 levels.
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const cv = $("cv"), ctx = cv.getContext("2d");
-  const W = innerWidth < 600 ? 560 : 800, H = 400, GROUND = 330, SIZE = 36, PX = 150;
+  const { GROUND, SIZE, PX, GRAV, DT, EASY, HARD } = SJ;
+  const W = innerWidth < 600 ? 560 : 800, H = 400;
   cv.width = W; // phones: zoom in so the shapes are bigger
-  const GRAV = 2200, JUMP_V = -700;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MODES = { easy: EASY, hard: HARD };
 
-  // ---- Levels: s = spike (triangle), b = block you can land on. x = distance from the start.
-  const LEVELS = [
-    { speed: 300, items: "s700 s1100 b1500 s1900 s2300 s2336 b2700 s3100 s3500 s3536", end: 3900 },
-    { speed: 360, items: "s700 s1050 s1086 b1400 b1444 s1800 s2150 s2186 b2500 s2760 s3050 s3086 s3122 s3450", end: 3850 },
-    { speed: 420, items: "s700 s1000 s1036 b1300 s1600 s1900 s1936 s1972 b2250 b2294 s2650 s2950 s2986 s3250 s3550 s3586 s3622 b3900 s4250", end: 4650 },
-  ].map((l) => ({ ...l, obs: l.items.split(" ").map((t) => {
-    const type = t[0] === "s" ? "spike" : "block", x = +t.slice(1);
-    return type === "spike" ? { type, x, w: 36, h: 36 } : { type, x, w: 44, h: 44 };
-  }) }));
-
-  // ---- Saved best score (works even if storage is blocked).
+  // ---- Saved bests (works even if storage is blocked).
   const store = {
-    get() { try { return +localStorage.getItem("sj-best") || 0; } catch { return 0; } },
-    set(v) { try { localStorage.setItem("sj-best", String(v)); } catch {} },
+    get(k) { try { return +localStorage.getItem(k) || 0; } catch { return 0; } },
+    set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} },
     sound() { try { return localStorage.getItem("sj-sound") !== "off"; } catch { return true; } },
     setSound(on) { try { localStorage.setItem("sj-sound", on ? "on" : "off"); } catch {} },
   };
+  const bestKey = () => (S.mode === "hard" ? "sj-best-hard" : "sj-best");
 
   // ---- Original sounds made with the Web Audio API (no sound files).
   let ac = null, soundOn = store.sound();
@@ -46,53 +40,63 @@
   };
 
   // ---- Game state
-  const S = { state: "home", level: 0, score: 0, levelStartScore: 0, worldX: 0, passed: 0,
-    player: { y: GROUND - SIZE, vy: 0, onGround: true, angle: 0 }, held: false, buffer: 0, banner: 0, sparks: [] };
-  window.__sj = S; window.__sjObs = LEVELS[0].obs; // used by the test
+  const S = { state: "home", mode: "easy", level: 0, score: 0, levelStartScore: 0, passed: 0, attempts: 1, totalAttempts: 0,
+    phys: SJ.start(), angle: 0, held: false, buffer: 0, banner: 0, sparks: [], acc: 0, steps: 0 };
+  Object.defineProperty(S, "worldX", { get: () => S.phys.worldX }); // used by the test
+  Object.defineProperty(S, "player", { get: () => S.phys });
+  window.__sj = S;
+  const levels = () => MODES[S.mode];
+  const lvl = () => levels()[S.level];
 
-  function show(id) {
-    for (const s of ["home", "game", "over"]) $(s).hidden = s !== id;
-  }
+  function show(id) { for (const s of ["home", "game", "over"]) $(s).hidden = s !== id; }
   function setBanner(text, secs) { $("banner").textContent = text; $("banner").hidden = false; S.banner = secs; }
 
-  function startLevel(i) {
-    S.level = i; window.__sjObs = LEVELS[i].obs; S.worldX = 0; S.passed = 0; S.levelStartScore = S.score;
-    Object.assign(S.player, { y: GROUND - SIZE, vy: 0, onGround: true, angle: 0 });
-    S.buffer = 0; S.sparks = [];
-    $("lvl").textContent = i + 1; $("score").textContent = S.score;
-    setBanner(i === 0 ? "Go!" : "Level " + (i + 1) + "!", 1.1);
+  function startLevel(i, retry) {
+    S.level = i; window.__sjObs = lvl().obs; S.passed = 0; S.levelStartScore = S.score;
+    if (!retry) S.attempts = 1;
+    S.phys = SJ.start(); S.angle = 0; S.buffer = 0; S.sparks = []; S.acc = 0; S.steps = 0; S.held = false;
+    $("lvl").textContent = i + 1; $("lvlCount").textContent = levels().length; $("score").textContent = S.score;
+    $("lvlName").textContent = S.mode === "hard" ? lvl().name : "";
+    $("attempt").textContent = S.attempts; $("attemptWrap").hidden = S.mode !== "hard";
+    setBanner(retry ? "Attempt " + S.attempts : i === 0 && S.mode === "easy" ? "Go!" : (S.mode === "hard" ? lvl().name : "Level " + (i + 1)) + "!", retry ? 0.6 : 1.1);
     S.state = "play"; show("game"); last = 0; if (!running) { running = true; requestAnimationFrame(loop); }
   }
-  function newGame() { S.score = 0; startLevel(0); }
+  function newGame(mode) { S.mode = mode || S.mode; S.score = 0; S.totalAttempts = 1; startLevel(0); }
 
   function gameOver(win) {
     S.state = "over";
-    const best = Math.max(store.get(), S.score); store.set(best);
-    $("finalScore").textContent = S.score; $("bestOver").textContent = best; $("bestHome").textContent = best;
+    const best = Math.max(store.get(bestKey()), S.score); store.set(bestKey(), best);
+    $("finalScore").textContent = S.score; $("bestOver").textContent = best; paintBests();
     $("hOver").textContent = win ? "You win! 🎉" : "Game over";
-    $("overMsg").textContent = win ? "You finished all 3 levels." : "You hit an obstacle. Try again!";
+    $("overMsg").textContent = win
+      ? (S.mode === "hard" ? `You beat Hard mode in ${S.totalAttempts} attempts. Legend.` : "You finished all 3 levels. Ready for Hard mode?")
+      : "You hit an obstacle. Try again!";
     $("restartBtn").dataset.win = win ? "1" : "";
+    $("hardFromOver").hidden = !(win && S.mode === "easy");
     show("over"); $("restartBtn").focus();
   }
 
-  function jump() {
-    const p = S.player;
-    if (p.onGround) { p.vy = JUMP_V; p.onGround = false; S.buffer = 0; sfx.jump(); }
-    else S.buffer = 0.13; // pressed just before landing: jump as soon as we land
+  function press() {
+    if (S.phys.onGround) S.buffer = 0.001; // jump on the next physics step
+    else S.buffer = 0.13;                  // pressed just before landing: jump as soon as we land
   }
 
   function crash() {
     sfx.crash();
-    if (!reduced) for (let i = 0; i < 18; i++) S.sparks.push({ x: PX + SIZE / 2, y: S.player.y + SIZE / 2, vx: (Math.random() - 0.5) * 500, vy: (Math.random() - 0.8) * 500, t: 0.6 });
-    S.state = "crashing"; setTimeout(() => gameOver(false), reduced ? 150 : 550);
+    if (!reduced) for (let i = 0; i < 18; i++) S.sparks.push({ x: PX + SIZE / 2, y: S.phys.y + SIZE / 2, vx: (Math.random() - 0.5) * 500, vy: (Math.random() - 0.8) * 500, t: 0.6 });
+    S.state = "crashing";
+    if (S.mode === "hard") {
+      // Hard mode: straight back in, same level, attempt +1
+      setTimeout(() => { if (S.state !== "crashing") return; S.attempts++; S.totalAttempts++; S.score = S.levelStartScore; startLevel(S.level, true); }, reduced ? 200 : 600);
+    } else setTimeout(() => gameOver(false), reduced ? 150 : 550);
   }
 
-  // ---- Main loop
+  // ---- Main loop: draw every frame, physics in fixed 1/120 s steps
   let last = 0, running = false;
   function loop(ts) {
     if (S.state !== "play" && S.state !== "crashing") { running = false; return; }
-    const dt = last ? Math.min((ts - last) / 1000, 1 / 30) : 0; last = ts;
-    if (S.state === "play") update(dt);
+    const dt = last ? Math.min((ts - last) / 1000, 1 / 20) : 0; last = ts;
+    if (S.state === "play") { S.acc += dt; while (S.acc >= DT && S.state === "play") { S.acc -= DT; update(); } }
     S.sparks.forEach((k) => { k.x += k.vx * dt; k.y += k.vy * dt; k.vy += GRAV * 0.5 * dt; k.t -= dt; });
     S.sparks = S.sparks.filter((k) => k.t > 0);
     if (S.banner > 0) { S.banner -= dt; if (S.banner <= 0) $("banner").hidden = true; }
@@ -100,40 +104,27 @@
     requestAnimationFrame(loop);
   }
 
-  function update(dt) {
-    const L = LEVELS[S.level], p = S.player;
-    S.worldX += L.speed * dt;
-    const prevBottom = p.y + SIZE;
-    p.vy += GRAV * dt; p.y += p.vy * dt; p.onGround = false;
-    if (p.y + SIZE >= GROUND) { p.y = GROUND - SIZE; p.vy = 0; p.onGround = true; }
-    if (S.buffer > 0) S.buffer -= dt;
-
-    const left = S.worldX + PX, right = left + SIZE;
-    for (const o of L.obs) {
-      if (o.x > right + 2 || o.x + o.w < left - 2) continue;
-      if (o.type === "block") {
-        const top = GROUND - o.h, bottom = p.y + SIZE;
-        if (right > o.x + 2 && left < o.x + o.w - 2) {
-          if (prevBottom <= top + 2 && bottom >= top && p.vy >= 0) { p.y = top - SIZE; p.vy = 0; p.onGround = true; }
-          else if (bottom > top + 6) return crash(); // hit the side of the block
-        }
-      } else {
-        // spike: a smaller box inside the triangle, so near-misses feel fair
-        const sx1 = o.x + 11, sx2 = o.x + o.w - 11, sTop = GROUND - o.h + 14;
-        if (right > sx1 && left < sx2 && p.y + SIZE > sTop) return crash();
-      }
-    }
-    if (p.onGround && (S.held || S.buffer > 0)) jump();
-    p.angle = p.onGround ? Math.round(p.angle / 90) * 90 : p.angle + (reduced ? 0 : 420 * dt);
+  function update() {
+    const L = lvl(), p = S.phys;
+    // test hook: a perfect run from check-levels.js (step numbers to jump on)
+    const auto = window.__sjAuto && window.__sjAuto[S.level];
+    const want = auto ? auto.includes(S.steps) : (S.held || S.buffer > 0);
+    SJ.step(p, L, want);
+    S.steps++;
+    if (p.jumped) { S.buffer = 0; sfx.jump(); }
+    else if (S.buffer > 0) S.buffer -= DT;
+    if (p.dead) return crash();
+    S.angle = p.onGround ? Math.round(S.angle / 90) * 90 : S.angle + (reduced ? 0 : 420 * DT);
 
     // points for every obstacle passed
+    const left = p.worldX + PX;
     const passedNow = L.obs.filter((o) => o.x + o.w < left).length;
     if (passedNow > S.passed) { S.score += passedNow - S.passed; S.passed = passedNow; $("score").textContent = S.score; }
-    $("bar").style.width = Math.min(100, (S.worldX / L.end) * 100) + "%";
+    $("bar").style.width = Math.min(100, (p.worldX / L.end) * 100) + "%";
 
-    if (S.worldX >= L.end) {
-      S.score += 10; sfx.level();
-      if (S.level + 1 < LEVELS.length) startLevel(S.level + 1);
+    if (p.won) {
+      S.score += S.mode === "hard" ? 25 : 10; sfx.level();
+      if (S.level + 1 < levels().length) startLevel(S.level + 1);
       else gameOver(true);
     }
   }
@@ -142,75 +133,85 @@
   const stars = Array.from({ length: 40 }, (_, i) => ({ x: (i * 137) % W, y: (i * 61) % 260, r: 1 + (i % 3) }));
   function glow(c, b) { ctx.shadowColor = c; ctx.shadowBlur = b; }
   function draw() {
-    const L = LEVELS[S.level];
+    const L = lvl(), wx = S.phys.worldX, hard = S.mode === "hard";
+    const floorC = hard ? "#ff3d7f" : "#39ff88", spikeC = hard ? "#ffb020" : "#b04bff", spikeEdge = hard ? "#ffe2a8" : "#e3b8ff";
     ctx.clearRect(0, 0, W, H);
-    // stars drift slowly (parallax)
-    ctx.fillStyle = "#6c4bbf";
-    for (const s of stars) { const x = ((s.x - S.worldX * 0.1) % W + W) % W; ctx.fillRect(x, s.y, s.r, s.r); }
-    // grid lines on the floor
-    ctx.strokeStyle = "#2a1260"; ctx.lineWidth = 2;
-    for (let gx = -((S.worldX * 0.6) % 50); gx < W; gx += 50) { ctx.beginPath(); ctx.moveTo(gx, GROUND); ctx.lineTo(gx - 40, H); ctx.stroke(); }
-    ctx.fillStyle = "#1a0b3d"; ctx.fillRect(0, GROUND, W, H - GROUND);
-    glow("#39ff88", 12); ctx.strokeStyle = "#39ff88"; ctx.lineWidth = 4;
+    ctx.fillStyle = hard ? "#8a2b5c" : "#6c4bbf";
+    for (const s of stars) { const x = ((s.x - wx * 0.1) % W + W) % W; ctx.fillRect(x, s.y, s.r, s.r); }
+    ctx.strokeStyle = hard ? "#4a0f2e" : "#2a1260"; ctx.lineWidth = 2;
+    for (let gx = -((wx * 0.6) % 50); gx < W; gx += 50) { ctx.beginPath(); ctx.moveTo(gx, GROUND); ctx.lineTo(gx - 40, H); ctx.stroke(); }
+    ctx.fillStyle = hard ? "#2a0718" : "#1a0b3d"; ctx.fillRect(0, GROUND, W, H - GROUND);
+    glow(floorC, 12); ctx.strokeStyle = floorC; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(W, GROUND); ctx.stroke();
 
-    // obstacles
     for (const o of L.obs) {
-      const x = o.x - S.worldX;
-      if (x < -60 || x > W + 60) continue;
+      const x = o.x - wx;
+      if (x + o.w < -60 || x > W + 60) continue;
       if (o.type === "spike") {
-        glow("#b04bff", 14); ctx.fillStyle = "#b04bff"; ctx.strokeStyle = "#e3b8ff"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(x, GROUND); ctx.lineTo(x + o.w / 2, GROUND - o.h); ctx.lineTo(x + o.w, GROUND); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const base = GROUND - o.lift;
+        glow(spikeC, 14); ctx.fillStyle = spikeC; ctx.strokeStyle = spikeEdge; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + o.w / 2, base - o.h); ctx.lineTo(x + o.w, base); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else {
-        glow("#39ff88", 10); ctx.fillStyle = "#123d2a"; ctx.strokeStyle = "#39ff88"; ctx.lineWidth = 3;
-        ctx.fillRect(x, GROUND - o.h, o.w, o.h); ctx.strokeRect(x + 1.5, GROUND - o.h + 1.5, o.w - 3, o.h - 3);
+        const top = GROUND - o.lift - o.h;
+        if (o.ceiling) {
+          glow("#ff3d3d", 10); ctx.fillStyle = "#3d0a0a"; ctx.strokeStyle = "#ff3d3d"; ctx.lineWidth = 3;
+          ctx.fillRect(x, top, o.w, o.h); ctx.strokeRect(x + 1.5, top + 1.5, o.w - 3, o.h - 3);
+          // hanging chains so it reads as "roof, don't jump"
+          ctx.shadowBlur = 0; ctx.strokeStyle = "#ff3d3d55"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x + 8, 0); ctx.lineTo(x + 8, top); ctx.moveTo(x + o.w - 8, 0); ctx.lineTo(x + o.w - 8, top); ctx.stroke();
+        } else {
+          glow(floorC, 10); ctx.fillStyle = hard ? "#3d1230" : "#123d2a"; ctx.strokeStyle = floorC; ctx.lineWidth = 3;
+          ctx.fillRect(x, top, o.w, o.h); ctx.strokeRect(x + 1.5, top + 1.5, o.w - 3, o.h - 3);
+        }
       }
     }
     // finish flag
-    const fx = L.end - S.worldX + PX;
+    const fx = L.end - wx + PX;
     if (fx < W + 40) {
       glow("#39ff88", 10); ctx.fillStyle = "#39ff88"; ctx.fillRect(fx, GROUND - 110, 6, 110);
       ctx.beginPath(); ctx.moveTo(fx + 6, GROUND - 110); ctx.lineTo(fx + 52, GROUND - 92); ctx.lineTo(fx + 6, GROUND - 74); ctx.fill();
     }
     // player square
     if (S.state === "play") {
-      const p = S.player;
-      ctx.save(); ctx.translate(PX + SIZE / 2, p.y + SIZE / 2); ctx.rotate((p.angle * Math.PI) / 180);
+      const p = S.phys;
+      ctx.save(); ctx.translate(PX + SIZE / 2, p.y + SIZE / 2); ctx.rotate((S.angle * Math.PI) / 180);
       glow("#18d4ff", 18); ctx.fillStyle = "#18d4ff"; ctx.fillRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
       ctx.shadowBlur = 0; ctx.fillStyle = "#0a0118"; ctx.fillRect(-10, -8, 7, 7); ctx.fillRect(4, -8, 7, 7); ctx.fillRect(-9, 6, 18, 4);
       ctx.restore();
     }
-    // crash sparks
-    for (const k of S.sparks) { glow("#18d4ff", 8); ctx.fillStyle = k.t > 0.3 ? "#18d4ff" : "#b04bff"; ctx.fillRect(k.x, k.y, 6, 6); }
+    for (const k of S.sparks) { glow("#18d4ff", 8); ctx.fillStyle = k.t > 0.3 ? "#18d4ff" : spikeC; ctx.fillRect(k.x, k.y, 6, 6); }
     ctx.shadowBlur = 0;
   }
 
   // ---- Controls
-  const press = (e) => { if (S.state !== "play") return; if (e) e.preventDefault(); S.held = true; jump(); };
+  const down = (e) => { if (S.state !== "play") return; if (e) e.preventDefault(); S.held = true; press(); };
   const release = () => { S.held = false; };
   addEventListener("keydown", (e) => {
-    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { if (S.state === "play") { if (!e.repeat) press(e); else e.preventDefault(); } }
+    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { if (S.state === "play") { if (!e.repeat) down(e); else e.preventDefault(); } }
   });
   addEventListener("keyup", (e) => { if (["Space", "ArrowUp", "KeyW"].includes(e.code)) release(); });
   for (const el of [cv, $("jumpBtn")]) {
-    el.addEventListener("pointerdown", press);
+    el.addEventListener("pointerdown", down);
     el.addEventListener("pointerup", release); el.addEventListener("pointercancel", release); el.addEventListener("pointerleave", release);
   }
   $("jumpBtn").addEventListener("click", (e) => e.preventDefault()); // keyboard Enter on the button
-  $("jumpBtn").addEventListener("keydown", (e) => { if (e.key === "Enter") { press(e); setTimeout(release, 80); } });
+  $("jumpBtn").addEventListener("keydown", (e) => { if (e.key === "Enter") { down(e); setTimeout(release, 80); } });
 
-  $("playBtn").addEventListener("click", newGame);
+  $("playBtn").addEventListener("click", () => newGame("easy"));
+  $("hardBtn").addEventListener("click", () => newGame("hard"));
+  $("hardFromOver").addEventListener("click", () => newGame("hard"));
   $("restartBtn").addEventListener("click", () => {
     if ($("restartBtn").dataset.win) return newGame();
     S.score = S.levelStartScore; startLevel(S.level); // try the same level again
   });
-  const goHome = () => { S.state = "home"; $("bestHome").textContent = store.get(); show("home"); $("playBtn").focus(); };
+  const paintBests = () => { $("bestHome").textContent = store.get("sj-best"); $("bestHard").textContent = store.get("sj-best-hard"); };
+  const goHome = () => { S.state = "home"; paintBests(); show("home"); $("playBtn").focus(); };
   $("homeBtn").addEventListener("click", goHome);
   $("homeFromGame").addEventListener("click", goHome);
   const paintSound = () => { $("soundBtn").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
   $("soundBtn").addEventListener("click", () => { soundOn = !soundOn; store.setSound(soundOn); paintSound(); });
   document.addEventListener("visibilitychange", () => { last = 0; }); // no big jump in time after the tab comes back
 
-  $("bestHome").textContent = store.get(); paintSound();
+  paintBests(); paintSound();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 })();

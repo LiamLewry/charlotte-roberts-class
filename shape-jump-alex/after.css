@@ -36,3 +36,10 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;border:2px solid 
 #bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}
 .note{margin-top:auto;padding-top:22px;color:var(--muted);font-size:14px;text-align:center}
 @media (min-width:700px){ .jump{max-width:300px} }
+
+/* Hard mode (5 Dec 2026) */
+.hard{background:#ff3d7f;color:#fff;box-shadow:0 0 22px rgba(255,61,127,.55);margin-top:10px}
+.lvl-name{color:#ffb020;font-weight:800;margin-left:6px}
+#attemptWrap b{color:#ff3d7f}
+
+@media (max-width:500px){.lvl-name{display:none}}
